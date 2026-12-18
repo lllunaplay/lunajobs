@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>루나놀이터 전국 채용 공고 한눈에</title>
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --surface: #FFFFFF;
+    --surface-2: #F2EFE8;
+    --ink: #1C201E;
+    --ink-2: #5A625E;
+    --ink-3: #8C9490;
+    --border: #E5E0D5;
+    --primary: #1E6B52;
+    --primary-soft: #E6F3EE;
+    --primary-ink: #134A38;
+    --accent: #D96B38;
+    --accent-soft: #FDEEE7;
+    --blue: #2563EB;
+    --blue-soft: #EFF6FF;
+    --amber: #B45309;
+    --amber-soft: #FEF3C7;
+    --violet: #6D28D9;
+    --violet-soft: #F3EEFF;
+    --shadow: 0 2px 10px rgba(28, 32, 30, 0.05);
+    --radius: 16px;
+    --tab-h: 60px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141615;
+      --surface: #1D201E;
+      --surface-2: #262A27;
+      --ink: #F2F4F3;
+      --ink-2: #B0B8B3;
+      --ink-3: #7A827D;
+      --border: #2E3430;
+      --primary: #4AC29A;
+      --primary-soft: #1B362C;
+      --primary-ink: #A7F3D0;
+      --accent: #F08A5D;
+      --accent-soft: #38231B;
+      --blue: #60A5FA;
+      --blue-soft: #1E293B;
+      --amber: #FBBF24;
+      --amber-soft: #332712;
+      --violet: #C4B5FD;
+      --violet-soft: #2A2340;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px; line-height: 1.48;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    max-width: 980px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 24px);
+  }
+
+  header.topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 13px 16px 11px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    header.topbar { background: rgba(20, 22, 21, 0.92); }
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 11px;
+    background: var(--primary); color: #fff;
+    display: grid; place-items: center;
+    font-family: Jua, Pretendard, sans-serif; font-size: 17px; flex-shrink: 0;
+  }
+  .brand-text { min-width: 0; }
+  .brand-text h1 {
+    margin: 0; font-family: Jua, Pretendard, sans-serif;
+    font-size: 16px; font-weight: 400; letter-spacing: -0.01em;
+    line-height: 1.25; word-break: keep-all;
+  }
+  .brand-text p {
+    margin: 0; font-size: 11.5px; color: var(--ink-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .proto-badge {
+    font-size: 10.5px; font-weight: 600;
+    padding: 4px 8px; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary-ink);
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  main { padding: 12px 14px; }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.16s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- 검색 ---------- */
+  .search-wrap { position: relative; margin-bottom: 10px; }
+  .search-input {
+    width: 100%; padding: 12px 42px 12px 40px;
+    border: 1px solid var(--border); border-radius: 13px;
+    background: var(--surface); color: var(--ink);
+    font-size: 14px; font-family: inherit;
+    box-shadow: var(--shadow);
+  }
+  .search-input::placeholder { color: var(--ink-3); }
+  .search-input:focus { outline: none; border-color: var(--primary); }
+  .search-ico {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    font-size: 15px; color: var(--ink-3); pointer-events: none;
+  }
+  .search-clear {
+    position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 28px; border-radius: 50%; border: 0;
+    background: var(--surface-2); color: var(--ink-2);
+    font-size: 14px; cursor: pointer; display: none; line-height: 1;
+  }
+  .search-clear.show { display: block; }
+  .search-hint {
+    font-size: 11.5px; color: var(--ink-3); margin: -4px 0 8px 2px;
+    display: none;
+  }
+  .search-hint.show { display: block; }
+
+  /* ---------- 칩 스트립 ---------- */
+  .chip-strip {
+    display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px;
+    scrollbar-width: none; min-width: 0;
+  }
+  .chip-strip::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600;
+    white-space: nowrap; cursor: pointer; transition: 0.15s; flex-shrink: 0;
+  }
+  .chip.active {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+  }
+  .chip .cnt { opacity: 0.62; font-weight: 500; margin-left: 3px; font-size: 11px; }
+  .strip-label {
+    font-size: 11px; font-weight: 700; color: var(--ink-3);
+    letter-spacing: 0.02em; margin: 10px 0 5px 2px;
+  }
+  .chip-strip.small .chip { padding: 5px 10px; font-size: 12px; }
+  .chip-strip.small .chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-ink); }
+  .district-box { display: none; }
+  .district-box.show { display: block; }
+
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 7px; margin: 9px 0 10px; align-items: center;
+  }
+  .select-pill {
+    background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 10px; padding: 6px 9px; font-size: 12.5px; font-weight: 500;
+    font-family: inherit; max-width: 100%;
+  }
+  .view-toggle {
+    margin-left: auto; display: inline-flex; background: var(--surface-2);
+    border-radius: 10px; padding: 3px; border: 1px solid var(--border);
+  }
+  .view-toggle button {
+    border: 0; background: transparent; color: var(--ink-2);
+    padding: 5px 9px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    font-family: inherit;
+  }
+  .view-toggle button.active {
+    background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  /* ---------- 정렬 ---------- */
+  .sort-bar { display: flex; gap: 7px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .sort-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    border-radius: 9px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .sort-btn.active {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+  }
+
+  .stats-line {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 12.5px; color: var(--ink-2); margin: 2px 0 10px; flex-wrap: wrap;
+  }
+  .stats-line strong { color: var(--primary); }
+  .stats-line .cond { color: var(--ink-3); font-size: 11.5px; }
+
+  /* ---------- 시·도 지도 ---------- */
+  .map-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px; margin-bottom: 12px;
+  }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--ink-2); margin-bottom: 8px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+  .map-svg-wrap { width: 100%; border-radius: 12px; overflow: hidden; background: var(--surface-2); padding: 4px; }
+  .map-svg-wrap svg { display: block; width: 100%; height: auto; }
+  .prov-cell { cursor: pointer; }
+  .prov-cell rect { transition: 0.15s; }
+  .prov-cell text { pointer-events: none; font-family: Pretendard, sans-serif; }
+  .prov-cell:hover rect { stroke-width: 2; }
+
+  /* ---------- 공고 카드 ---------- */
+  .job-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+  @media (min-width: 720px) {
+    .job-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow);
+  }
+  .job-card { cursor: pointer; transition: transform 0.12s, border-color 0.12s; position: relative; }
+  .job-card:active { transform: scale(0.99); }
+  .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge {
+    font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px;
+  }
+  .b-public { background: var(--blue-soft); color: var(--blue); }
+  .b-private { background: var(--accent-soft); color: var(--accent); }
+  .b-care { background: var(--primary-soft); color: var(--primary-ink); }
+  .b-free { background: var(--amber-soft); color: var(--amber); }
+  .b-soft { background: var(--surface-2); color: var(--ink-2); }
+  .dday {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 13.5px; font-weight: 700; color: var(--accent);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .dday.soon { color: #C2410C; }
+  .job-title { margin: 2px 0 4px; font-size: 15.5px; font-weight: 700; line-height: 1.35; }
+  .job-org { font-size: 12.5px; color: var(--ink-2); margin-bottom: 9px; }
+
+  .summary-3 {
+    background: var(--surface-2); border-radius: 10px; padding: 8px 10px;
+    display: grid; gap: 3px; font-size: 12px;
+  }
+  .summary-3 div { display: flex; gap: 8px; }
+  .summary-3 span.lbl { color: var(--ink-3); min-width: 42px; font-weight: 600; flex-shrink: 0; }
+  .summary-3 span.val { color: var(--ink); font-weight: 500; }
+
+  .job-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-top: 9px; font-size: 11.5px; color: var(--ink-3);
+  }
+  .job-foot .src { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .star-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    font-family: inherit; flex-shrink: 0;
+  }
+  .star-btn.saved {
+    background: var(--amber-soft); border-color: var(--amber); color: var(--amber);
+  }
+
+  .section-title {
+    font-family: Jua, Pretendard, sans-serif; font-size: 16.5px; font-weight: 400;
+    margin: 16px 0 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .section-title .sub { font-family: Pretendard, sans-serif; font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+
+  .empty-card {
+    text-align: center; color: var(--ink-2); font-size: 13px; padding: 22px 14px;
+  }
+
+  /* ---------- 공식 사이트 ---------- */
+  .site-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  @media (min-width: 720px) { .site-grid { grid-template-columns: 1fr 1fr; } }
+  .site-card {
+    display: flex; gap: 11px; align-items: flex-start;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+    padding: 12px; text-decoration: none; color: inherit; box-shadow: var(--shadow);
+  }
+  .site-card:active { transform: scale(0.995); }
+  .site-mark {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 16px;
+    background: var(--surface-2);
+  }
+  .site-body { min-width: 0; flex: 1; }
+  .site-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .site-note { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+  .site-host { font-size: 10.5px; color: var(--ink-3); margin-top: 3px; word-break: break-all; }
+  .site-go { font-size: 15px; color: var(--ink-3); flex-shrink: 0; align-self: center; }
+  .cat-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px; }
+  .c-edu { background: var(--blue-soft); color: var(--blue); }
+  .c-care { background: var(--primary-soft); color: var(--primary-ink); }
+  .c-found { background: var(--violet-soft); color: var(--violet); }
+  .c-portal { background: var(--accent-soft); color: var(--accent); }
+
+  /* ---------- 대체교사 매칭 ---------- */
+  .mode-banner {
+    border-radius: 12px; padding: 11px 12px; font-size: 12px; line-height: 1.5;
+    background: var(--amber-soft); color: var(--ink);
+    border: 1px solid rgba(180, 83, 9, 0.28); margin-bottom: 11px;
+  }
+  .mode-banner strong { color: var(--amber); }
+  .mode-banner.ok {
+    background: var(--primary-soft); border-color: rgba(30, 107, 82, 0.3);
+  }
+  .mode-banner.ok strong { color: var(--primary-ink); }
+  .mode-banner .tiny { display: block; font-size: 11px; color: var(--ink-2); margin-top: 4px; }
+
+  .seg {
+    display: flex; gap: 4px; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 4px; margin-bottom: 12px;
+  }
+  .seg button {
+    flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--ink-2);
+    padding: 8px 4px; border-radius: 9px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  .seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+  .match-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #2C8C6D 100%);
+    color: #fff; border-radius: var(--radius); padding: 15px 16px; margin-bottom: 12px;
+  }
+  .match-hero .num {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 34px; font-weight: 700; line-height: 1;
+  }
+  .match-hero .lbl { font-size: 12.5px; opacity: 0.93; margin-top: 3px; }
+  .match-hero .hint { font-size: 11.5px; opacity: 0.8; margin-top: 7px; }
+
+  .sub-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+    padding: 12px; margin-bottom: 9px; box-shadow: var(--shadow);
+  }
+  .sub-card.mine { border-color: var(--primary); }
+  .sub-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .sub-who { font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .sub-meta { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+  .date-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .date-chip {
+    font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px;
+    background: var(--primary-soft); color: var(--primary-ink);
+    font-family: "Barlow Condensed", Pretendard, sans-serif; letter-spacing: 0.01em;
+  }
+  .date-chip.mutual { background: var(--accent); color: #fff; }
+  .sub-note { font-size: 12px; color: var(--ink-2); margin-top: 7px; white-space: pre-wrap; }
+  .del-btn {
+    border: 0; background: var(--surface-2); color: var(--ink-3);
+    border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    font-family: inherit; flex-shrink: 0;
+  }
+
+  .match-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+    padding: 12px; margin-bottom: 9px; border-left: 4px solid var(--primary);
+  }
+  .match-pair { display: flex; align-items: center; gap: 7px; font-size: 12.5px; flex-wrap: wrap; }
+  .match-pair .who { font-weight: 700; }
+  .match-pair .arrow { color: var(--primary); font-weight: 700; }
+  .match-info { font-size: 11.5px; color: var(--ink-2); margin-top: 5px; }
+
+  /* ---------- 달력 ---------- */
+  .cal-wrap { background: var(--surface-2); border-radius: 12px; padding: 9px; margin-top: 6px; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .cal-title { font-size: 13px; font-weight: 700; }
+  .cal-nav {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font-size: 12px;
+    font-family: inherit; line-height: 1;
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-dow { text-align: center; font-size: 10px; font-weight: 700; color: var(--ink-3); padding: 2px 0; }
+  .cal-day {
+    aspect-ratio: 1 / 1; min-width: 0; border: 0; background: var(--surface); color: var(--ink);
+    border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+    display: grid; place-items: center; padding: 0;
+  }
+  .cal-day.empty { background: transparent; cursor: default; }
+  .cal-day.sun { color: var(--accent); }
+  .cal-day.sat { color: var(--blue); }
+  .cal-day.on { background: var(--primary); color: #fff; }
+  .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--primary); }
+  .cal-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; gap: 8px; flex-wrap: wrap; }
+  .cal-count { font-size: 11.5px; color: var(--ink-2); }
+  .cal-quick { display: flex; gap: 5px; flex-wrap: wrap; }
+  .cal-quick button {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    border-radius: 7px; padding: 3px 7px; font-size: 11px; font-weight: 600; cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* ---------- 폼 ---------- */
+  .form-row { margin-bottom: 10px; }
+  .form-label { font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; display: block; }
+  .form-label .req { color: var(--accent); }
+  .fld {
+    width: 100%; padding: 10px 11px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--surface); color: var(--ink);
+    font-size: 13.5px; font-family: inherit;
+  }
+  .fld:focus { outline: none; border-color: var(--primary); }
+  textarea.fld { resize: vertical; min-height: 62px; }
+  .fld-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pick-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pick-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+    border-radius: 9px; padding: 7px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    font-family: inherit;
+  }
+  .pick-btn.on {
+    background: var(--primary-soft); border-color: var(--primary); color: var(--primary-ink);
+  }
+  .btn-primary {
+    border: 0; background: var(--primary); color: #fff;
+    padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 700;
+    text-align: center; text-decoration: none; cursor: pointer; font-family: inherit;
+    width: 100%;
+  }
+  .btn-primary:disabled { opacity: 0.55; }
+  .btn-ghost {
+    flex: 1; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 700;
+    text-align: center; text-decoration: none; cursor: pointer; font-family: inherit;
+  }
+  .form-hint { font-size: 11px; color: var(--ink-3); margin-top: 4px; line-height: 1.45; }
+  .form-msg { font-size: 12px; margin-top: 8px; min-height: 16px; }
+  .form-msg.ok { color: var(--primary); font-weight: 700; }
+  .form-msg.err { color: var(--accent); font-weight: 700; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+  /* ---------- 진로 · 서류 ---------- */
+  .alert-banner {
+    margin-top: 11px; padding: 11px 13px; border-radius: 11px;
+    background: var(--accent-soft); border: 1px solid rgba(217, 107, 56, 0.35);
+    font-size: 12.5px; color: var(--ink);
+  }
+  .alert-banner strong { color: var(--accent); }
+  .career-group { margin-top: 10px; display: grid; gap: 9px; }
+  .career-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
+  }
+  .career-item h4 { margin: 0 0 3px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .career-item p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+  .tag-ok { font-size: 10.5px; padding: 2px 6px; border-radius: 6px; background: var(--primary-soft); color: var(--primary-ink); white-space: nowrap; }
+  .tag-tip { font-size: 10.5px; padding: 2px 6px; border-radius: 6px; background: var(--amber-soft); color: var(--amber); white-space: nowrap; }
+
+  .check-row {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 0;
+    border-bottom: 1px solid var(--border); cursor: pointer;
+  }
+  .check-row:last-child { border-bottom: 0; }
+  .check-box {
+    width: 21px; height: 21px; border-radius: 7px; border: 2px solid var(--border);
+    display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; font-size: 12px;
+  }
+  .check-row.done .check-box { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .check-row.done .check-text strong { text-decoration: line-through; color: var(--ink-3); }
+  .check-text { min-width: 0; }
+  .check-text strong { display: block; font-size: 13.5px; }
+  .check-text span { font-size: 12px; color: var(--ink-2); }
+
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 9px 0; }
+  .calc-result {
+    background: var(--primary-soft); border-radius: 12px; padding: 13px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .calc-result .big {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 24px; font-weight: 700; color: var(--primary-ink); white-space: nowrap;
+  }
+
+  /* ---------- 스크랩 ---------- */
+  .preset-box {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 11px; background: var(--surface-2); border-radius: 10px; margin-bottom: 8px;
+  }
+  .luna-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, #2C8C6D 100%);
+    color: #fff; border-radius: var(--radius); padding: 15px; margin-top: 14px;
+  }
+  .luna-banner h3 { margin: 0 0 6px; font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 17px; }
+  .luna-banner p { margin: 0 0 11px; font-size: 12.5px; opacity: 0.92; }
+  .cta-link {
+    display: inline-block; background: #fff; color: #134A38; font-weight: 700;
+    font-size: 12.5px; padding: 9px 13px; border-radius: 10px; text-decoration: none;
+  }
+
+  /* ---------- 하단 탭 ---------- */
+  nav.bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+    display: flex; justify-content: space-around; gap: 2px;
+  }
+  .nav-btn {
+    flex: 1 1 0; min-width: 0;
+    border: 0; background: transparent; color: var(--ink-3);
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    font-size: 10px; font-weight: 600; padding: 5px 1px; cursor: pointer;
+    border-radius: 9px; font-family: inherit; line-height: 1.2;
+  }
+  .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+  .nav-btn .ico { font-size: 17px; line-height: 1.1; }
+  .nav-btn .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+  /* ---------- 모달 ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.48);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    width: 100%; max-width: 600px; max-height: 86vh; overflow-y: auto;
+    background: var(--surface); border-radius: 20px 20px 0 0;
+    padding: 17px 16px calc(22px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 720px) {
+    .modal-backdrop { align-items: center; }
+    .modal-sheet { border-radius: 20px; }
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .close-btn {
+    border: 0; background: var(--surface-2); color: var(--ink); width: 32px; height: 32px;
+    border-radius: 50%; font-size: 15px; cursor: pointer; flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🌙</div>
+      <div class="brand-text">
+        <h1>루나놀이터 전국 채용 공고 한눈에</h1>
+        <p>유치원·어린이집 정교사·보조·대체교사 전국 한눈에</p>
+      </div>
+    </div>
+    <span class="proto-badge">12.18 14:41 업데이트</span>
+  </header>
+
+  <main>
+    <!-- ============ TAB 1: 전국 공고 ============ -->
+    <section id="tab-home" class="panel active">
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input class="search-input" id="searchInput" type="text" inputmode="search"
+               placeholder="판교 · 삼성 · 병설 · 오전 보조교사 …" autocomplete="off">
+        <button class="search-clear" id="searchClear" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="search-hint" id="searchHint"></div>
+
+      <div class="chip-strip" id="roleChips">
+        <button class="chip active" data-role="all">전체</button>
+        <button class="chip" data-role="유치원">유치원(정교사·병설)</button>
+        <button class="chip" data-role="직장어린이집">직장·삼성/한솔/푸르니</button>
+        <button class="chip" data-role="정교사">정교사·담임</button>
+        <button class="chip" data-role="보조교사">보조·누리</button>
+        <button class="chip" data-role="연장·방과후">연장·방과후</button>
+        <button class="chip" data-role="대체교사">대체교사</button>
+        <button class="chip" data-role="돌봄·프리랜서">돌봄·늘봄·프리</button>
+      </div>
+
+      <div class="strip-label">시·도 (전국 17개)</div>
+      <div class="chip-strip small" id="provChips"></div>
+
+      <div class="district-box" id="districtBox">
+        <div class="strip-label" id="districtLabel">세부 지역</div>
+        <div class="chip-strip small" id="districtChips"></div>
+      </div>
+
+      <div class="filter-bar">
+        <select class="select-pill" id="hoursFilter">
+          <option value="all">근무시간 전체</option>
+          <option value="8시간">종일 8시간</option>
+          <option value="6시간">6시간</option>
+          <option value="4시간">파트 4시간대</option>
+          <option value="자유·단기">단기·자유시간</option>
+        </select>
+        <select class="select-pill" id="brandFilter">
+          <option value="all">전체 기관·재단</option>
+          <option value="유치원">유치원 (공립·사립)</option>
+          <option value="삼성">삼성어린이집</option>
+          <option value="한솔">한솔어린이보육재단</option>
+          <option value="푸르니">푸르니보육지원재단</option>
+          <option value="모아맘">모아맘보육재단</option>
+        </select>
+        <div class="view-toggle">
+          <button class="active" id="btnList">리스트</button>
+          <button id="btnMap">지도</button>
+        </div>
+      </div>
+
+      <div class="sort-bar">
+        <button class="sort-btn active" id="sortDeadline">⏰ 마감 임박순</button>
+        <button class="sort-btn" id="sortLatest">🆕 최신 등록순</button>
+        <span class="cond" id="sortHint"></span>
+      </div>
+
+      <div class="stats-line">
+        <span>검색된 공고 <strong id="jobCount">0</strong>건</span>
+        <span class="cond" id="activeConditionLabel">전국 · 전체 시간</span>
+      </div>
+
+      <div id="mapContainer" class="map-box" style="display:none;">
+        <div class="map-legend">
+          <span>시·도를 누르면 그 지역 공고만 골라 볼 수 있어요</span>
+        </div>
+        <div class="map-svg-wrap">
+          <svg viewBox="0 0 620 470" id="mapSvg" role="img" aria-label="전국 17개 시·도 공고 지도">
+            <g id="mapCells"></g>
+          </svg>
+        </div>
+        <p style="margin:8px 0 0; font-size:11.5px; color:var(--ink-2);">숫자는 지금 조건에 맞는 공고 수예요. 진한 색일수록 공고가 많습니다.</p>
+      </div>
+
+      <div class="job-grid" id="jobList"></div>
+    </section>
+
+    <!-- ============ TAB 2: 대체교사 매칭 ============ -->
+    <section id="tab-sub" class="panel">
+      <div class="mode-banner" id="subModeBanner">
+        <strong>대체교사 양방향 매칭</strong>
+        <span id="subModeText">원장님이 필요한 날짜를 올리고, 선생님이 가능한 날짜를 올리면 겹치는 날짜를 자동으로 찾아 드려요.</span>
+        <span class="tiny" id="subModeTiny"></span>
+      </div>
+
+      <div class="seg" id="subSeg">
+        <button class="active" data-sub="match">겹치는 매칭</button>
+        <button data-sub="opening">원장 구인 등록</button>
+        <button data-sub="teacher">선생님 일정 등록</button>
+      </div>
+
+      <!-- 매칭 보기 -->
+      <div id="subViewMatch">
+        <div class="match-hero">
+          <div class="num" id="matchCount">0</div>
+          <div class="lbl">겹치는 매칭 (원장 구인 ↔ 선생님 가능 일정)</div>
+          <div class="hint" id="matchHint">날짜가 겹치는 구인과 선생님을 짝지어 보여드려요.</div>
+        </div>
+        <div id="matchList"></div>
+        <div class="section-title" style="margin-top:16px;">🏫 등록된 원장 구인 <span class="sub" id="openingCount">0</span></div>
+        <div id="openingList"></div>
+        <div class="section-title">🙋 가능 일정을 올린 선생님 <span class="sub" id="teacherCount">0</span></div>
+        <div id="teacherList"></div>
+      </div>
+
+      <!-- 원장 구인 등록 -->
+      <div id="subViewOpening" style="display:none;">
+        <div class="card">
+          <div class="section-title" style="margin-top:0;">🏫 원장님 — 필요한 날짜 구인 등록</div>
+          <div class="form-row">
+            <label class="form-label" for="opOrg">기관 이름 <span class="req">*</span></label>
+            <input class="fld" id="opOrg" type="text" placeholder="예) 분당 햇살어린이집" maxlength="40">
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="opProv">지역 <span class="req">*</span></label>
+            <div class="fld-2">
+              <select class="fld" id="opProv"></select>
+              <input class="fld" id="opDist" type="text" placeholder="세부 지역 (예: 성남 분당구)" maxlength="30">
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label">필요한 날짜 <span class="req">*</span> <span class="sub" style="font-size:11px;color:var(--ink-3);">여러 날짜 선택 가능</span></label>
+            <div class="cal-wrap" id="opCal"></div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="opHours">근무 시간 <span class="req">*</span></label>
+            <input class="fld" id="opHours" type="text" placeholder="예) 08:30~17:30 (종일), 오전 4시간" maxlength="40">
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="opPay">일당 / 조건</label>
+            <input class="fld" id="opPay" type="text" placeholder="예) 일당 10만원, 보육사업 지침 준용" maxlength="50">
+          </div>
+          <div class="form-row">
+            <label class="form-label">필요한 자격</label>
+            <div class="pick-row" id="opCertPick">
+              <button class="pick-btn on" data-cert="자격 무관">자격 무관</button>
+              <button class="pick-btn" data-cert="보육교사 2급 이상">보육교사 2급 이상</button>
+              <button class="pick-btn" data-cert="유치원 정교사">유치원 정교사</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="opContact">연락 방법 (선택)</label>
+            <input class="fld" id="opContact" type="text" placeholder="예) 010-0000-0000 / 오픈채팅 링크" maxlength="60">
+            <div class="form-hint">연락처는 이 앱을 보는 사람에게 그대로 보입니다. 매칭된 선생님에게만 알려 주세요.</div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="opMemo">메모 (선택)</label>
+            <textarea class="fld" id="opMemo" placeholder="예) 1세반 담임 결원, 오전 보조 인력 필요" maxlength="200"></textarea>
+          </div>
+          <button class="btn-primary" id="opSubmit">구인 등록하기</button>
+          <div class="form-msg" id="opMsg"></div>
+        </div>
+      </div>
+
+      <!-- 선생님 일정 등록 -->
+      <div id="subViewTeacher" style="display:none;">
+        <div class="card">
+          <div class="section-title" style="margin-top:0;">🙋 선생님 — 가능한 날짜 등록</div>
+          <div class="form-row">
+            <label class="form-label" for="tcName">이름 / 닉네임 <span class="req">*</span></label>
+            <input class="fld" id="tcName" type="text" placeholder="예) 김선생님 (분당)" maxlength="30">
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="tcProv">지역 <span class="req">*</span></label>
+            <div class="fld-2">
+              <select class="fld" id="tcProv"></select>
+              <input class="fld" id="tcDist" type="text" placeholder="세부 지역 (예: 성남 분당구)" maxlength="30">
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label">가능한 날짜 <span class="req">*</span></label>
+            <div class="cal-wrap" id="tcCal"></div>
+          </div>
+          <div class="form-row">
+            <label class="form-label">보유 자격 <span class="req">*</span></label>
+            <div class="pick-row" id="tcCertPick">
+              <button class="pick-btn on" data-cert="자격 무관">자격 무관</button>
+              <button class="pick-btn" data-cert="보육교사 2급 이상">보육교사 2급 이상</button>
+              <button class="pick-btn" data-cert="유치원 정교사">유치원 정교사</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="tcHours">가능한 근무 시간</label>
+            <input class="fld" id="tcHours" type="text" placeholder="예) 오전 4시간, 종일 가능" maxlength="40">
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="tcContact">연락 방법 (선택)</label>
+            <input class="fld" id="tcContact" type="text" placeholder="예) 010-0000-0000 / 오픈채팅 링크" maxlength="60">
+            <div class="form-hint">연락처는 이 앱을 보는 사람에게 그대로 보입니다.</div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="tcMemo">메모 (선택)</label>
+            <textarea class="fld" id="tcMemo" placeholder="예) 방학 기간 대체 가능, 주 3일 희망" maxlength="200"></textarea>
+          </div>
+          <button class="btn-primary" id="tcSubmit">가능 일정 등록하기</button>
+          <div class="form-msg" id="tcMsg"></div>
+        </div>
+      </div>
+
+      <p class="form-hint" style="margin:10px 2px 0;" id="subFootNote"></p>
+    </section>
+
+    <!-- ============ TAB 3: 공식 채용 사이트 ============ -->
+    <section id="tab-sites" class="panel">
+      <div class="search-wrap">
+        <span class="search-ico">🔗</span>
+        <input class="search-input" id="siteSearch" type="text" inputmode="search"
+               placeholder="교육청 · 육아종합지원센터 · 키드키즈 …" autocomplete="off">
+        <button class="search-clear" id="siteSearchClear" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="chip-strip" id="siteCatChips">
+        <button class="chip active" data-cat="all">전체</button>
+        <button class="chip" data-cat="edu">시·도 교육청</button>
+        <button class="chip" data-cat="care">육아종합지원센터</button>
+        <button class="chip" data-cat="found">보육재단</button>
+        <button class="chip" data-cat="portal">민간 채용 포털</button>
+      </div>
+      <div class="strip-label">지역</div>
+      <div class="chip-strip small" id="siteRegionChips"></div>
+      <div class="stats-line" style="margin-top:10px;">
+        <span>공식 사이트 <strong id="siteCount">0</strong>곳</span>
+        <span class="cond">링크는 새 창에서 열립니다</span>
+      </div>
+      <div class="site-grid" id="siteList"></div>
+    </section>
+
+    <!-- ============ TAB 4: 진로 · 서류 ============ -->
+    <section id="tab-tools" class="panel">
+      <div class="seg" id="toolsSeg">
+        <button class="active" data-tool="career">🎓 자격증 진로</button>
+        <button data-tool="docs">🧮 서류·계산기</button>
+      </div>
+
+      <div id="toolViewCareer">
+        <div class="card">
+          <div class="section-title" style="margin-top:0;">내 자격증 · 경력 선택</div>
+          <div class="pick-row" id="certButtons">
+            <button class="pick-btn on" data-cert="kinder">유치원 정교사 1·2급</button>
+            <button class="pick-btn on" data-cert="care2">보육교사 2급</button>
+            <button class="pick-btn" data-cert="care1">보육교사 1급</button>
+            <button class="pick-btn" data-cert="special">장애영유아·특수</button>
+          </div>
+
+          <div class="section-title">⏳ 보육 공백 &amp; 경력</div>
+          <div class="pick-row">
+            <button class="pick-btn on" id="btnGap" data-gap="no">재직중 / 2년 미만</button>
+            <button class="pick-btn" id="btnGapYes" data-gap="yes">만 2년 이상 공백</button>
+            <button class="pick-btn" id="btnExp3" data-exp="3plus">보육경력 3년 이상</button>
+          </div>
+
+          <div id="gapAlert" class="alert-banner" style="display:none;">
+            <strong>복귀 전 필수 확인:</strong> 어린이집 기준 만 2년 이상 보육업무 공백이 있으면 임용 전 <strong>‘장기 미종사자 직무교육’</strong> 이수가 필요합니다. (초등돌봄·방문돌봄은 해당 없음)
+          </div>
+        </div>
+
+        <div class="section-title">✅ 지금 바로 지원 가능한 일자리 전체</div>
+        <div class="career-group" id="careerResults"></div>
+      </div>
+
+      <div id="toolViewDocs" style="display:none;">
+        <div class="card">
+          <div class="section-title" style="margin-top:0;">📋 취업·복귀 필수 서류 체크리스트</div>
+          <div id="checklistWrap"></div>
+        </div>
+
+        <div class="card" style="margin-top:11px;">
+          <div class="section-title" style="margin-top:0;">🧮 국공립 호봉 기준 간단 급여·퇴직금 계산</div>
+          <div class="calc-grid">
+            <select class="select-pill" id="calcStep">
+              <option value="1">1호봉 (신입)</option>
+              <option value="2">2호봉</option>
+              <option value="3" selected>3호봉</option>
+              <option value="5">5호봉</option>
+              <option value="7">7호봉</option>
+              <option value="10">10호봉</option>
+            </select>
+            <select class="select-pill" id="calcType">
+              <option value="full">담임정교사 (8시간)</option>
+              <option value="part">보조·연장교사 (4시간)</option>
+            </select>
+          </div>
+          <div class="calc-result">
+            <div>
+              <div style="font-size:11.5px; color:var(--primary-ink); font-weight:600;">예상 월 기본급+수당 가이드</div>
+              <div style="font-size:11px; color:var(--ink-2);">지자체 처우개선비·근무환경개선비 별도 확인</div>
+            </div>
+            <div class="big" id="calcSalary">약 235만원</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 5: 스크랩 ============ -->
+    <section id="tab-saved" class="panel">
+      <div class="card">
+        <div class="section-title" style="margin-top:0;">🔔 내 맞춤 공고 알림 조건</div>
+        <div class="preset-box">
+          <div>
+            <strong style="font-size:13.5px;">성남 분당구 · 보조교사 · 4시간</strong>
+            <div style="font-size:11.5px; color:var(--ink-2);">새 공고 등록 즉시 + 마감 D-3 알림</div>
+          </div>
+          <span class="badge b-care">ON</span>
+        </div>
+        <div class="preset-box" style="margin-bottom:0;">
+          <div>
+            <strong style="font-size:13.5px;">강남·판교 · 초등돌봄 / 방과후과정</strong>
+            <div style="font-size:11.5px; color:var(--ink-2);">교육청 포털 공고 모아보기</div>
+          </div>
+          <span class="badge b-care">ON</span>
+        </div>
+      </div>
+
+      <div class="section-title">⭐ 스크랩한 공고 (<span id="savedCount">0</span>)</div>
+      <div class="job-grid" id="savedList"></div>
+
+      <div class="luna-banner">
+        <h3>🌙 루나놀이터 수업 자료실</h3>
+        <p>채용 준비부터 새 학기 수업까지! 루나놀이터 블로그에서 겨울 이야기나누기 PPT와 놀이 도안도 바로 보실 수 있어요.</p>
+        <a class="cta-link" href="https://m.blog.naver.com/lllunaplay" target="_blank" rel="noopener">루나놀이터 블로그 가기 →</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-home"><span class="ico">🗺️</span><span class="lbl">공고</span></button>
+    <button class="nav-btn" data-tab="tab-sub"><span class="ico">🤝</span><span class="lbl">대체매칭</span></button>
+    <button class="nav-btn" data-tab="tab-sites"><span class="ico">🔗</span><span class="lbl">공식사이트</span></button>
+    <button class="nav-btn" data-tab="tab-tools"><span class="ico">🎓</span><span class="lbl">진로·서류</span></button>
+    <button class="nav-btn" data-tab="tab-saved"><span class="ico">⭐</span><span class="lbl">스크랩</span></button>
+  </nav>
+</div>
+
+<div class="modal-backdrop" id="jobModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <div class="badges" id="mBadges"></div>
+        <h3 id="mTitle" style="margin:6px 0 2px; font-size:17px;"></h3>
+        <div id="mOrg" style="font-size:12.5px; color:var(--ink-2);"></div>
+      </div>
+      <button class="close-btn" id="closeModal">✕</button>
+    </div>
+    <div class="summary-3" id="mSummary" style="margin:12px 0;"></div>
+    <p id="mDesc" style="font-size:13px; color:var(--ink-2); margin:0;"></p>
+    <div class="modal-actions">
+      <button class="star-btn" id="mStarBtn" style="padding:12px 14px;">⭐ 스크랩</button>
+      <a class="btn-primary" id="mPromptLink" href="prompt:루나놀이터 전국 채용 공고 한눈에 미니앱에서 본 공고와 비슷한 실제 채용 공고 더 찾아줘.">비슷한 실제 공고 찾기</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"JOBS": [{"id": "h16", "role": "담임교사", "brand": "한솔", "workplace": "경찰청어린이집", "region": "서울·수도권", "hours": "전일제", "type": "corp", "typeLabel": "직장어린이집", "org": "한솔어린이보육재단", "loc": "서울 서대문구 미근동", "title": "담임교사(정규직) 채용 공고", "cert": "보육교사 자격증", "workTime": "전일제 (재단 채용공고 확인)", "pay": "재단 급여 기준", "dday": "12/31 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "한솔어린이보육재단 수시채용 공고. 경찰청어린이집 담임교사(정규직) 모집(2026-12-18 ~ 2026-12-31).", "prov": ["서울"], "dist": ["마포·서대문·은평"], "areas": [["서울", "마포·서대문·은평"]], "nation": false, "posted": "2026-12-18"}, {"id": "s20", "role": "보조교사", "brand": "삼성", "workplace": "삼성전자2어린이집", "region": "경기·수원", "hours": "파트·보조", "type": "corp", "typeLabel": "직장어린이집", "org": "삼성전자2어린이집", "loc": "경기 수원시 영통구 매탄동", "title": "누리과정 보조교사 채용", "cert": "보육교사 자격증", "workTime": "수원시육아종합지원센터 공고 확인", "pay": "보육사업지침 준용", "dday": "채용시까지", "source": "수원시육아종합지원센터", "url": "https://www.suwonscc.or.kr/edu/job/job_list.asp", "desc": "수원시육아종합지원센터 등록 직장어린이집 구인 공고. 매탄동 삼성전자2어린이집 누리과정 보조교사 모집.", "prov": ["경기"], "dist": ["수원"], "areas": [["경기", "수원"]], "nation": false, "posted": "2026-12-18"}, {"id": "j74", "role": "보조교사", "brand": "어린이집", "workplace": "시립영화어린이집", "region": "경기·수원", "hours": "파트·보조", "type": "public", "typeLabel": "국공립", "org": "시립영화어린이집", "loc": "경기 수원시 장안구 영화동", "title": "보조교사 채용 공고", "cert": "보육교사 자격증", "workTime": "수원시육아종합지원센터 공고 확인", "pay": "보육사업지침 준용", "dday": "채용시까지", "source": "수원시육아종합지원센터", "url": "https://www.suwonscc.or.kr/edu/job/job_list.asp", "desc": "수원시육아종합지원센터 등록 국공립 시립영화어린이집 보조교사 모집.", "prov": ["경기"], "dist": ["수원"], "areas": [["경기", "수원"]], "nation": false, "posted": "2026-12-18"}, {"id": "j75", "role": "담임교사", "brand": "어린이집", "workplace": "시립라포리엘어린이집", "region": "경기·수원", "hours": "전일제", "type": "public", "typeLabel": "국공립", "org": "시립라포리엘어린이집", "loc": "경기 수원시 권선구 당수동", "title": "2027년 담임교사 모집 공고", "cert": "보육교사 자격증", "workTime": "전일제 (수원시육아종합지원센터 확인)", "pay": "보육사업지침 준용", "dday": "채용시까지", "source": "수원시육아종합지원센터", "url": "https://www.suwonscc.or.kr/edu/job/job_list.asp", "desc": "수원시육아종합지원센터 등록 국공립 시립라포리엘어린이집 2027년 담임교사 모집.", "prov": ["경기"], "dist": ["수원"], "areas": [["경기", "수원"]], "nation": false, "posted": "2026-12-18"}, {"id": "j76", "role": "대체교사", "brand": "어린이집", "workplace": "구립둔촌어린이집", "region": "서울·강동", "hours": "전일제", "type": "public", "typeLabel": "국공립", "org": "구립둔촌어린이집", "loc": "서울 강동구", "title": "국공립어린이집 대체교사 모집", "cert": "보육교사 자격증", "workTime": "보육인력뱅크 공고 확인", "pay": "보육사업지침 준용", "dday": "12/31 마감", "source": "베이비뉴스·보육인력뱅크", "url": "https://www.ibabynews.com/news/articleView.html?idxno=158480", "desc": "서울 강동구 국공립 구립둔촌어린이집 대체교사 모집 (마감 12월 31일).", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-18"}, {"id": "j77", "role": "담임교사", "brand": "어린이집", "workplace": "구립다움어린이집", "region": "서울·동작", "hours": "전일제", "type": "public", "typeLabel": "국공립", "org": "구립다움어린이집", "loc": "서울 동작구", "title": "국공립어린이집 보육교사 모집", "cert": "보육교사 자격증", "workTime": "전일제 (보육인력뱅크 확인)", "pay": "보육사업지침 준용", "dday": "12/31 마감", "source": "베이비뉴스·보육인력뱅크", "url": "https://www.ibabynews.com/news/articleView.html?idxno=158480", "desc": "서울 동작구 국공립 구립다움어린이집 보육교사 모집 (마감 12월 31일).", "prov": ["서울"], "dist": ["동작·관악"], "areas": [["서울", "동작·관악"]], "nation": false, "posted": "2026-12-18"}, {"id": "j78", "role": "담임교사", "brand": "어린이집", "workplace": "노원연두어린이집", "region": "서울·노원", "hours": "전일제", "type": "public", "typeLabel": "국공립", "org": "노원연두어린이집", "loc": "서울 노원구", "title": "국공립어린이집 보육교사 모집", "cert": "보육교사 자격증", "workTime": "전일제 (보육인력뱅크 확인)", "pay": "보육사업지침 준용", "dday": "12/31 마감", "source": "베이비뉴스·보육인력뱅크", "url": "https://www.ibabynews.com/news/articleView.html?idxno=158480", "desc": "서울 노원구 국공립 노원연두어린이집 보육교사 모집 (마감 12월 31일).", "prov": ["서울"], "dist": ["노원·도봉"], "areas": [["서울", "노원·도봉"]], "nation": false, "posted": "2026-12-18"}, {"id": "j79", "role": "담임교사", "brand": "어린이집", "workplace": "구립꿈의숲해링턴어린이집", "region": "서울·강북", "hours": "전일제", "type": "public", "typeLabel": "국공립", "org": "구립꿈의숲해링턴어린이집", "loc": "서울 강북구", "title": "국공립어린이집 보육교사·기타 직종 모집", "cert": "보육교사 자격증", "workTime": "전일제 (보육인력뱅크 확인)", "pay": "보육사업지침 준용", "dday": "12/31 마감", "source": "베이비뉴스·보육인력뱅크", "url": "https://www.ibabynews.com/news/articleView.html?idxno=158480", "desc": "서울 강북구 국공립 구립꿈의숲해링턴어린이집 보육교사 및 기타 직종 모집 (마감 12월 31일).", "prov": ["서울"], "dist": ["노원·도봉"], "areas": [["서울", "노원·도봉"]], "nation": false, "posted": "2026-12-18"}, {"id": "j80", "role": "담임교사", "brand": "어린이집", "workplace": "구립금강어린이집", "region": "서울·관악", "hours": "전일제", "type": "public", "typeLabel": "국공립", "org": "구립금강어린이집", "loc": "서울 관악구", "title": "국공립어린이집 보육교사 모집", "cert": "보육교사 자격증", "workTime": "전일제 (보육인력뱅크 확인)", "pay": "보육사업지침 준용", "dday": "01/01 마감", "source": "베이비뉴스·보육인력뱅크", "url": "https://www.ibabynews.com/news/articleView.html?idxno=158480", "desc": "서울 관악구 국공립 구립금강어린이집 보육교사 모집 (마감 2027년 1월 1일).", "prov": ["서울"], "dist": ["동작·관악"], "areas": [["서울", "동작·관악"]], "nation": false, "posted": "2026-12-18"}, {"id": "h15", "role": "대체교사", "brand": "한솔", "workplace": "CJ키즈빌어린이집", "region": "서울·수도권", "hours": "전일제", "type": "corp", "typeLabel": "직장어린이집", "org": "한솔어린이보육재단", "loc": "CJ키즈빌어린이집", "title": "육아휴직대체교사 채용", "cert": "보육교사 자격증", "workTime": "전일제 (재단 채용공고 확인)", "pay": "재단 급여 기준", "dday": "01/01 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "한솔어린이보육재단 수시채용 공고. CJ키즈빌어린이집 육아휴직대체교사 모집(2026-12-18 ~ 2027-01-01).", "prov": ["서울"], "dist": ["서울 전체"], "areas": [["서울", "서울 전체"]], "nation": false, "posted": "2026-12-18"}, {"id": "j71", "role": "보육교사", "brand": "", "workplace": "위례 3 어린이집", "region": "경기 성남 수정구", "hours": "전일제", "type": "daycare", "typeLabel": "국공립", "org": "국공립 위례 3 어린이집", "loc": "성남시 수정구 위례순환로 53", "title": "담임교사·보조교사·연장반교사 모집 (겸직 가능)", "cert": "보육교사 자격증", "workTime": "1일 9시간 (휴게 1시간 포함)", "pay": "27년도 보육사업 보수기준", "dday": "01/31 마감", "source": "송파구육아종합지원센터", "url": "https://www.spscc.or.kr/bbs/board.php?bo_table=s5_4_1&wr_id=4459", "desc": "성남시 수정구 위례 LH36단지 내 장애아통합 국공립어린이집. 이메일(ksunju67@naver.com) 접수.", "prov": ["경기"], "dist": ["성남·분당·판교"], "areas": [["경기", "성남·분당·판교"]], "nation": false, "posted": "2026-12-18"}, {"id": "s19", "role": "보육교사", "brand": "삼성", "workplace": "구로삼성어린이집", "region": "서울 구로구", "hours": "전일제", "type": "corp", "typeLabel": "직장어린이집", "org": "구로삼성어린이집", "loc": "서울 구로구 가마산로 174 (구로동)", "title": "어린이집 보육교사(계약직) 채용", "cert": "보육교사 1·2급", "workTime": "09:00 ~ 18:00 (주 5일)", "pay": "월 250만 ~ 260만 원", "dday": "12/31 마감", "source": "고용24", "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=K120612612180008", "desc": "계약기간 2027.01.01 ~ 2027.08.31. 고용24 온라인 입사지원.", "prov": ["서울"], "dist": ["영등포·구로·금천"], "areas": [["서울", "영등포·구로·금천"]], "nation": false, "posted": "2026-12-18"}, {"id": "j72", "role": "연장보육", "brand": "", "workplace": "오렌지나무어린이집", "region": "경기 용인 기흥구", "hours": "연장반", "type": "daycare", "typeLabel": "가정어린이집", "org": "가정 오렌지나무어린이집", "loc": "경기 용인시 기흥구 한보라2로 93", "title": "2027학년도 보조교사·연장전담교사 정규직 채용", "cert": "보육교사 2급", "workTime": "10:30 ~ 19:30 (주 5일)", "pay": "월 227.8만 원 (27년 인상 예정)", "dday": "02/18 마감", "source": "키드키즈", "url": "https://job.kidkids.net/offer/offer_view.htm?o_id=907350", "desc": "보조&연장 겸직 교사 모집. 지자체 수당·원 자체 근속수당 지급.", "prov": ["경기"], "dist": ["용인·수원·화성"], "areas": [["경기", "용인·수원·화성"]], "nation": false, "posted": "2026-12-18"}, {"id": "j73", "role": "연장보육", "brand": "", "workplace": "사임당어린이집", "region": "경기 구리 수택동", "hours": "연장반", "type": "daycare", "typeLabel": "민간어린이집", "org": "민간 사임당어린이집", "loc": "경기 구리시 검배로72번길 92 (수택동)", "title": "연장전담 교사 공개채용 (27년 1월 근무)", "cert": "보육교사 1·2급", "workTime": "15:00 ~ 19:30 (휴게 30분)", "pay": "면접 시 협의", "dday": "상시채용", "source": "키드키즈", "url": "https://job.kidkids.net/offer/offer_view.htm?o_id=904743&page=3&sbkind=area", "desc": "구리시 영아전담 어린이집. 1차 이메일(springmee@hanmail.net) 접수.", "prov": ["경기"], "dist": ["남양주·구리·하남"], "areas": [["경기", "남양주·구리·하남"]], "nation": false, "posted": "2026-12-18"}, {"id": "j64", "role": "어린이집·보조·연장", "region": "경기 화성", "hours": "단시간·연장", "type": "daycare", "typeLabel": "어린이집 · 담임·연장", "org": "루나포레어린이집", "loc": "경기도 화성시 만세구", "title": "오후 연장반 담임교사 모집", "cert": "보육교사 자격증 소지자", "workTime": "주 5일 15:00~19:30 (20시간)", "pay": "월급 1,139,000원 이상", "dday": "채용시 마감", "source": "고용24", "url": "https://rolewatch.irfanmiral.com/jobs/ohu-yeonjangban-damimseonsaengnimeul-mojibhabnida-runaporeeorinijib-runaporeeorinijib-paf2ufza", "desc": "경기도 화성시 만세구 루나포레어린이집 오후 연장반 담임교사 모집(고용24·이메일 접수).", "prov": ["경기"], "dist": ["화성"], "areas": [["경기", "화성"]], "nation": false, "posted": "2026-12-18"}, {"id": "j65", "role": "어린이집·담임", "region": "경기 평택", "hours": "종일·정규", "type": "daycare", "typeLabel": "국공립어린이집 · 담임", "org": "시립고덕신안별빛어린이집", "loc": "경기도 평택시", "title": "만2세 영아반 담임교사 모집 (정규직)", "cert": "보육교사 2급 이상 자격증 소지자", "workTime": "주 5일 09:00~18:00 (2027.3.1 임용)", "pay": "월급 2,316,100원 이상 (보육사업안내 기준)", "dday": "채용시 마감", "source": "고용24", "url": "https://rolewatch.irfanmiral.com/jobs/siribgodeogsinanbyeolbiceorinijib-man2se-damimgyosa-mojib-siribgodeogsinanbyeolbiceorinijib-puiaqrri", "desc": "평택시 시립고덕신안별빛어린이집 2027년 3월 임용 만2세 정규직 담임교사 모집.", "prov": ["경기"], "dist": ["평택"], "areas": [["경기", "평택"]], "nation": false, "posted": "2026-12-18"}, {"id": "j66", "role": "어린이집·보조·연장", "region": "충남 당진·서산", "hours": "단시간·연장", "type": "daycare", "typeLabel": "어린이집 · 담임·연장", "org": "중흥S클래스어린이집", "loc": "충청남도 당진시", "title": "연장전담교사 채용 (2027년 3월 임용)", "cert": "보육교사 2급 이상 (영아보육 경력 1년 이상)", "workTime": "주 5일 15:00~19:30 (휴게 14:30~15:00)", "pay": "보육사업안내 기준", "dday": "채용시 마감", "source": "사람인", "url": "https://rolewatch.irfanmiral.com/jobs/aejeong-gadeughan-boyug-hwangyeongeul-joseonghaneun-yeonjangjeondamgyosareul-cajseubnida-jungheungskeulraeseueorinijib-osfh7yvx", "desc": "충남 당진시 중흥S클래스어린이집 2027년 3월 근무 연장전담교사 모집.", "prov": ["충남"], "dist": ["당진·서산"], "areas": [["충남", "당진·서산"]], "nation": false, "posted": "2026-12-18"}, {"id": "j67", "role": "어린이집·보조·연장", "region": "전북 전주·완산", "hours": "단시간·보조", "type": "daycare", "typeLabel": "어린이집 · 담임·연장", "org": "예스맘어린이집", "loc": "전북특별자치도 전주시 완산구", "title": "영아반 보조 및 연장교사 모집", "cert": "보육교사 자격증 소지자 (경력 3년 이상 우대)", "workTime": "보조·연장 근무시간 협의", "pay": "어린이집 내규 및 보육사업안내 기준", "dday": "12/28 마감", "source": "사람인", "url": "https://rolewatch.irfanmiral.com/jobs/bojo-mic-yeonjanggyosa-guhabnida-yeseumameorinijib-jponhmxq", "desc": "전주시 완산구 예스맘어린이집 영아반 보조 및 연장교사 모집(마감 12/28).", "prov": ["전북"], "dist": ["전주·완산"], "areas": [["전북", "전주·완산"]], "nation": false, "posted": "2026-12-18"}, {"id": "j68", "role": "어린이집·담임", "region": "경북 구미·경산", "hours": "단시간·육아단축", "type": "daycare", "typeLabel": "민간어린이집 · 담임", "org": "센트럴파크어린이집", "loc": "경상북도 구미시", "title": "영아반 보육교사 (육아단축교사) 모집", "cert": "보육교사 자격증 소지자 (경력 2년 이상)", "workTime": "09:00~16:00", "pay": "기본급 + 교사근무환경개선비 26만 등 수당 별도", "dday": "12/31 마감", "source": "사람인", "url": "https://rolewatch.irfanmiral.com/jobs/yeongaban-boyuggyosa-mojibhabnida-senteureolpakeueorinijib-o3idipyy", "desc": "경북 구미시 센트럴파크어린이집 영아반 육아단축 보육교사 모집(마감 12/31).", "prov": ["경북"], "dist": ["구미·경산"], "areas": [["경북", "구미·경산"]], "nation": false, "posted": "2026-12-18"}, {"id": "j69", "role": "어린이집·담임", "region": "대전 서구·유성", "hours": "종일·정규", "type": "daycare", "typeLabel": "민간어린이집 · 담임", "org": "해든어린이집", "loc": "대전광역시 유성구", "title": "민간어린이집 보육교사 모집", "cert": "보육교사 자격증 소지자", "workTime": "종일제 (상세 공고 확인)", "pay": "보육사업안내 기준", "dday": "12/22 마감", "source": "중앙육아종합지원센터·베이비뉴스", "url": "https://www.ibabynews.com/news/articleView.html?idxno=158416", "desc": "대전 유성구 해든어린이집(정원 83명) 보육교사 모집(12월 22일 마감).", "prov": ["대전"], "dist": ["서구·유성"], "areas": [["대전", "서구·유성"]], "nation": false, "posted": "2026-12-18"}, {"id": "j70", "role": "어린이집·담임", "region": "대전 서구·유성", "hours": "종일·정규", "type": "daycare", "typeLabel": "민간어린이집 · 담임", "org": "우미린어린이집", "loc": "대전광역시 서구", "title": "민간어린이집 보육교사 모집", "cert": "보육교사 자격증 소지자", "workTime": "종일제 (상세 공고 확인)", "pay": "보육사업안내 기준", "dday": "12/23 마감", "source": "중앙육아종합지원센터·베이비뉴스", "url": "https://www.ibabynews.com/news/articleView.html?idxno=158416", "desc": "대전 서구 우미린어린이집(정원 53명) 보육교사 모집(12월 23일 마감).", "prov": ["대전"], "dist": ["서구·유성"], "areas": [["대전", "서구·유성"]], "nation": false, "posted": "2026-12-18"}, {"id": "h14", "role": "직장어린이집", "region": "경기 성남·판교", "hours": "종일·계약", "type": "corp", "typeLabel": "직장어린이집 · 한솔어린이보육재단", "org": "판교 HK inno-N 어린이집(개원)", "loc": "경기도 성남시 분당구 판교", "title": "판교 HK inno-N 어린이집(개원) 보육교사 채용 (계약직)", "cert": "보육교사 자격증 소지자", "workTime": "종일제 (상세 모집요강 확인)", "pay": "한솔어린이보육재단 기준", "dday": "01/03 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "한솔어린이보육재단 신규 개원 판교 HK inno-N 어린이집 계약직 보육교사 모집(2026-12-18~2027-01-03).", "prov": ["경기"], "dist": ["성남·분당·판교"], "areas": [["경기", "성남·분당·판교"]], "nation": false, "posted": "2026-12-18"}, {"id": "k31", "role": "유치원·기간제", "region": "서울 성북구", "hours": "종일·기간제", "type": "public", "typeLabel": "공립병설유치원", "org": "서울삼선초등학교병설유치원", "loc": "서울특별시 성북구", "title": "유치원 기간제교원(교육과정 담임) 채용공고", "cert": "유치원 정교사 자격증 소지자", "workTime": "2027.03.01 ~ 2027.08.31", "pay": "교육청 기간제교원 호봉 기준", "dday": "12/20 마감", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr", "desc": "서울삼선초등학교병설유치원 2027학년도 1학기 유치원 교육과정 담임 기간제교원 1명 모집.", "prov": ["서울"], "dist": ["중랑·동대문·성북"], "areas": [["서울", "중랑·동대문·성북"]], "nation": false, "posted": "2026-12-17"}, {"id": "j58", "role": "어린이집·담임", "region": "서울 성북구", "hours": "종일·정규", "type": "public", "typeLabel": "서울형어린이집", "org": "우주래미안어린이집", "loc": "서울특별시 성북구 종암동", "title": "<서울형어린이집> 2027년 보육교직원 채용 (3반 증설)", "cert": "보육교사 3급 이상", "workTime": "08:30 ~ 17:30 (탄력·휴게 1시간)", "pay": "호봉 + 명절·자기계발비(10만)·체력단력비(10만)", "dday": "12/31 마감", "source": "서울육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2370851&flag=Sl", "desc": "3반 증설에 따른 보육교사 모집. 교사 대 아동비율 0세 1:2, 1세 1:4, 2세 1:6 운영.", "prov": ["서울"], "dist": ["중랑·동대문·성북"], "areas": [["서울", "중랑·동대문·성북"]], "nation": false, "posted": "2026-12-17"}, {"id": "j59", "role": "어린이집·보조·연장", "region": "경기 하남·위례", "hours": "오전·오후", "type": "public", "typeLabel": "국공립어린이집", "org": "시립위례지웰푸르지오어린이집", "loc": "경기도 하남시 위례대로 220-1", "title": "2027년 새학기 연장전담+보조교사 / 오전보조교사 채용", "cert": "보육교사 1·2·3급 자격증 소지자", "workTime": "10:30 ~ 19:30 등", "pay": "보육사업 지침 준용", "dday": "12/29 마감", "source": "송파구육아종합지원센터", "url": "https://www.spscc.or.kr/bbs/board.php?bo_table=s5_4_1&wr_id=4449", "desc": "연장전담+보조교사 1명, 오전보조교사 1명 모집(이메일 youngok7511@hanmail.net 접수).", "prov": ["경기"], "dist": ["하남·위례"], "areas": [["경기", "하남·위례"]], "nation": false, "posted": "2026-12-17"}, {"id": "j60", "role": "어린이집·담임", "region": "경기 화성", "hours": "종일·계약", "type": "public", "typeLabel": "국공립어린이집", "org": "시립금강새봄어린이집", "loc": "경기도 화성시 동탄구 동탄신리천로8길 17", "title": "2027년 보육교사(담임교사 2명) 채용 공고", "cert": "보육교사 필수 · 유치원정교사 2급 우대", "workTime": "주 40시간 로테이션(07:30~18:10)", "pay": "월급 240만원 이상", "dday": "채용시까지", "source": "고용24", "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=K180012612170001", "desc": "2027년 3월 임용 담임교사 2명 모집(12개월 후 상용직 전환 검토, kum2026@naver.com).", "prov": ["경기"], "dist": ["화성"], "areas": [["경기", "화성"]], "nation": false, "posted": "2026-12-17"}, {"id": "j61", "role": "어린이집·담임", "region": "경기 남양주·구리", "hours": "종일·정규", "type": "public", "typeLabel": "국공립어린이집", "org": "시립다산한내들어린이집", "loc": "경기도 남양주시 다산중앙로81번길 12", "title": "2027년 영아반 증설 보육교사(만 1세 담임) 채용공고", "cert": "보육교사 2급 이상 또는 유아교육 전공자", "workTime": "09:00 ~ 18:00", "pay": "국공립 인건비 호봉표 기준", "dday": "12/31 마감", "source": "잡키드키즈", "url": "https://job.kidkids.net/offer/offer_view.htm?o_id=907335", "desc": "다산1동 시립다산한내들어린이집 2027년 3월 만 1세 영아반 담임교사 1명 모집.", "prov": ["경기"], "dist": ["남양주·구리"], "areas": [["경기", "남양주·구리"]], "nation": false, "posted": "2026-12-17"}, {"id": "j62", "role": "어린이집·담임", "region": "경기 남양주·구리", "hours": "종일·정규", "type": "daycare", "typeLabel": "어린이집 · 담임·연장", "org": "다산사랑숲어린이집", "loc": "경기도 남양주시 다산2동", "title": "27년 3월 새학기 담임교사·연장전담교사 모집", "cert": "보육교사 자격증 소지자", "workTime": "어린이집 운영 기준(육아 단축 근무 가능)", "pay": "관련 법령 및 내부 기준", "dday": "채용시까지", "source": "남양주시육아종합지원센터", "url": "https://child.nyjscc.kr/board/postView.do?boardUuid=20211227145011712500&parentPostUuid=*&postUuid=20261217160031059327", "desc": "담임교사 1명(육아 단축 근무 가능), 연장전담교사 1명 정규직 모집(blueda79@naver.com).", "prov": ["경기"], "dist": ["남양주·구리"], "areas": [["경기", "남양주·구리"]], "nation": false, "posted": "2026-12-17"}, {"id": "j63", "role": "어린이집·담임·보조", "region": "경기 이천", "hours": "종일·연장", "type": "daycare", "typeLabel": "가정어린이집 · 담임·보조", "org": "미래연수자인어린이집", "loc": "경기도 이천시 증포동", "title": "27년 3월 영아담임(2명)·영아보조(1명)·연장담임(1명) 모집", "cert": "보육교사 자격증 소지자", "workTime": "보직별 상이", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "이천시육아종합지원센터", "url": "https://www.goodcare.or.kr/community/job_view.asp?SearchString=&category=%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%A7%91&page=1&search=title&search_address=&search_position=&search_type=&sn=48447X323833307X534U4654", "desc": "2027년 3월 임용 영아담임·영아보조·연장담임 교사 모집(7411duck@hanmail.net).", "prov": ["경기"], "dist": ["이천"], "areas": [["경기", "이천"]], "nation": false, "posted": "2026-12-17"}, {"id": "p6", "role": "직장어린이집", "region": "전남 순천", "hours": "종일·연장", "type": "public", "typeLabel": "푸르니 · 직장어린이집", "org": "신대푸르니 어린이집", "loc": "전라남도 순천시 해룡면 매안로 162", "title": "27년 공립 신대푸르니 어린이집 담임·대체·연장반 교사 채용", "cert": "보육교사 2급 이상(연장반 3급)", "workTime": "담임 08:30~17:30 / 연장 15:00~19:30", "pay": "월급 231만원 이상(연장반 113만원~)", "dday": "12/31 마감", "source": "고용24", "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=K162212612170009", "desc": "신대행정복합시설 내 공립 신대푸르니 어린이집 27년 담임 2명·육아휴직 대체 2명·연장반 1명 모집.", "prov": ["전남"], "dist": ["순천·나주"], "areas": [["전남", "순천·나주"]], "nation": false, "posted": "2026-12-17"}, {"id": "j57", "role": "어린이집·담임", "region": "인천", "hours": "종일·정규", "type": "daycare", "typeLabel": "민간어린이집 · 담임", "org": "팬더어린이집", "loc": "인천 부평구", "title": "2027년 함께 근무하실 선생님 모집", "cert": "보육교사 자격 소지자", "workTime": "종일제 담임", "pay": "보육교직원 인건비 기준", "dday": "01/29 마감", "source": "중앙육아종합지원센터", "url": "https://central.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "desc": "12월 18일 등록된 인천 부평구 팬더어린이집 2027년 보육교사 채용 공고예요.", "prov": ["인천"], "dist": ["부평·서구"], "areas": [["인천", "부평·서구"]], "nation": false, "posted": "2026-12-18"}, {"id": "j56", "role": "어린이집·담임", "region": "경기", "hours": "종일·정규", "type": "daycare", "typeLabel": "가정어린이집 · 담임", "org": "센트럴키즈어린이집", "loc": "경기 수원시 영통구", "title": "보육교사 구인", "cert": "보육교사 자격 소지자", "workTime": "보육교사 근무", "pay": "보육교직원 인건비 기준", "dday": "12/31 마감", "source": "중앙육아종합지원센터", "url": "https://central.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "desc": "수원 영통구 센트럴키즈어린이집 보육교사 채용 공고예요.", "prov": ["경기"], "dist": ["수원"], "areas": [["경기", "수원"]], "nation": false, "posted": "2026-12-17"}, {"id": "j55", "role": "어린이집·담임", "region": "서울", "hours": "종일·정규", "type": "daycare", "typeLabel": "국공립어린이집 · 담임", "org": "서초구립 서초4동써밋2어린이집", "loc": "서울 서초구 (신논현역)", "title": "2027년도 담임교사 모집", "cert": "보육교사 자격 소지자", "workTime": "종일제 담임", "pay": "국공립 보육교직원 호봉 기준", "dday": "12/31 마감", "source": "중앙육아종합지원센터", "url": "https://central.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "desc": "신논현역 인근 서초구립 국공립 어린이집 2027학년도 담임교사 채용 공고예요.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-17"}, {"id": "j54", "role": "어린이집·대체", "region": "서울", "hours": "자유·단기", "type": "daycare", "typeLabel": "국공립어린이집 · 대체교사", "org": "구립양지어린이집", "loc": "서울 동작구", "title": "1월 대체교사 채용 공고", "cert": "보육교사 자격 소지자", "workTime": "단기 대체 근무 (1월)", "pay": "보육교직원 인건비 기준", "dday": "01/09 마감", "source": "중앙육아종합지원센터", "url": "https://central.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "desc": "서울 동작구 국공립 구립양지어린이집 1월 대체교사 채용 공고예요.", "prov": ["서울"], "dist": ["동작·관악"], "areas": [["서울", "동작·관악"]], "nation": false, "posted": "2026-12-17"}, {"id": "k30", "role": "유치원·방과후", "region": "서울", "hours": "종일·정규", "type": "kinder", "typeLabel": "사립유치원 · 방과후과정", "org": "동안유치원", "loc": "서울 동대문구 회기로25길 67", "title": "2027학년도 방과후과정 담임 교사 채용 공고", "cert": "유치원정교사 2급", "workTime": "09:00 ~ 18:00 (방과후과정 담임)", "pay": "국가호봉 + 교원기본급 + 명절수당(2회)", "dday": "12/22 마감", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116603", "desc": "이메일 접수(yjs-1017@hanmail.net) 후 문자 안내가 필요한 사립유치원 방과후과정 담임 공고예요.", "prov": ["서울"], "dist": ["중랑·동대문·성북"], "areas": [["서울", "중랑·동대문·성북"]], "nation": false, "posted": "2026-12-17"}, {"id": "h13", "role": "어린이집·보조", "brand": "한솔", "region": "경북", "hours": "연장·오후", "type": "corp", "typeLabel": "직장어린이집 · 한솔어린이보육재단", "org": "포항남부경찰서어린이집", "loc": "경북 포항시 남구", "title": "연장보육반 전담교사 채용 공고", "cert": "보육교사 자격 소지자", "workTime": "연장보육 전담 (오후)", "pay": "보육교직원 인건비 기준", "dday": "12/31 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "12월 17일 등록된 한솔어린이보육재단 포항남부경찰서어린이집 연장보육반 전담교사 공고예요.", "prov": ["경북"], "dist": ["포항"], "areas": [["경북", "포항"]], "nation": false, "posted": "2026-12-17"}, {"id": "s18", "role": "어린이집·보조", "brand": "삼성", "region": "경기", "hours": "단시간·파트", "type": "corp", "typeLabel": "직장어린이집 · 삼성복지재단", "org": "삼성전자4어린이집", "loc": "경기도 수원시 영통구", "title": "보조교사 (계약직) 채용", "cert": "보육교사 자격 소지자", "workTime": "보조교사 근무 (상세 공고 확인)", "pay": "삼성복지재단 보수 기준", "dday": "12/24 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "12월 17일 등록된 삼성전자4어린이집 보조교사 계약직 채용 공고예요.", "prov": ["경기"], "dist": ["수원"], "areas": [["경기", "수원"]], "nation": false, "posted": "2026-12-17"}, {"id": "s1", "role": "보조교사", "brand": "삼성", "workplace": true, "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "삼성어린이집 · 직장", "org": "서초1삼성어린이집", "loc": "서울 서초구", "title": "보조교사(계약직) · 누리/연장전담 채용", "cert": "보육교사 2급 이상", "workTime": "보조·누리·연장전담 (4시간/파트)", "pay": "보육사업 지침 준용", "dday": "12/25 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "2026-12-11 삼성복지재단 교직원 채용 게시판에 올라온 신규 공고입니다. 서초구 내 보조교사 및 누리·연장전담 계약직 모집.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-11"}, {"id": "s2", "role": "정교사", "brand": "삼성", "workplace": true, "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "삼성어린이집 · 직장", "org": "선릉삼성어린이집", "loc": "서울 강남구", "title": "보육교사(계약직) 채용 공고", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/20 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "2026-12-09 등록된 강남구 선릉삼성어린이집 계약직 보육교사 공고입니다. 삼성복지재단 채용 게시판에서 원문 확인.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-09"}, {"id": "s4", "role": "대체교사", "brand": "삼성", "workplace": true, "region": "경기", "hours": "8시간", "type": "public", "typeLabel": "삼성어린이집 · 직장", "org": "기흥삼성어린이집 · 화성삼성어린이집", "loc": "경기 용인시 기흥구 / 화성시 반월동", "title": "출산·육아휴직 대체보육교사(계약직) 모집", "cert": "보육교사 2급 이상", "workTime": "종일 8시간 (27.03 임용)", "pay": "보육사업 지침 준용", "dday": "12/20 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "삼성복지재단 소속 기흥삼성·화성삼성어린이집(H1 반월동)에서 12월 8일 등록한 출산·육아휴직 대체보육교사 공고입니다.", "prov": ["경기"], "dist": ["용인", "화성"], "areas": [["경기", "용인"], ["경기", "화성"]], "nation": false, "posted": "2026-12-08"}, {"id": "s5", "role": "보조교사", "brand": "삼성", "workplace": true, "region": "인천", "hours": "4시간", "type": "public", "typeLabel": "삼성어린이집 · 직장", "org": "삼성바이오드림파크어린이집", "loc": "인천 연수구 송도", "title": "보조교사 (4시간 · 8시간 · 연장전담) 채용", "cert": "보육교사 2급 이상", "workTime": "4시간 / 8시간 / 연장전담 선택", "pay": "보육사업 지침 준용", "dday": "01/08 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "4시간 보조, 8시간 보조, 연장전담 중 원하는 근무시간을 선택해 지원할 수 있는 송도 직장어린이집 공고입니다.", "prov": ["인천"], "dist": ["연수·송도"], "areas": [["인천", "연수·송도"]], "nation": false, "posted": "2026-12-11"}, {"id": "s6", "role": "보조교사", "brand": "삼성", "workplace": true, "region": "강원/인천", "hours": "4시간", "type": "public", "typeLabel": "삼성어린이집 · 직장", "org": "원주삼성어린이집 · 인천삼성어린이집", "loc": "강원 원주시 / 인천", "title": "보조·누리보조·연장전담 & 3월 임용 보육교사", "cert": "보육교사 2급 이상", "workTime": "보조 4시간 / 정교사 8시간", "pay": "보육사업 지침 준용", "dday": "12/18~21", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "원주삼성어린이집(12/11 등록, ~12/21)과 인천삼성어린이집(정규직·대체, ~12/18)의 최신 공고입니다.", "prov": ["강원", "인천"], "dist": ["원주", "연수·송도"], "areas": [["강원", "원주"], ["인천", "연수·송도"]], "nation": false, "posted": "2026-12-11"}, {"id": "p1", "role": "보조교사", "brand": "푸르니", "workplace": true, "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "푸르니 · 직장어린이집", "org": "한국증권금융 푸르니 어린이집", "loc": "서울 영등포구 여의도", "title": "보조교사 2명 모집 (10:30~15:00, 4시간 근무)", "cert": "보육교사 자격증 (장기미종사자 해당 시 이수)", "workTime": "10:30~15:00 (휴게 30분 포함)", "pay": "교육부 기준 + 명절·스승의날 수당", "dday": "02/28 마감", "source": "영등포구육아종합지원센터", "url": "https://www.ydpccic.or.kr/bbs/board.php?bo_table=s4_4_2&page=1&wr_id=7555", "desc": "2026-12-10 등록된 푸르니보육지원재단 위탁 직장어린이집 보조교사 공고입니다. 27년 3월~28년 2월 근무, 이메일 접수.", "prov": ["서울"], "dist": ["영등포·구로"], "areas": [["서울", "영등포·구로"]], "nation": false, "posted": "2026-12-10"}, {"id": "h1", "role": "정교사", "brand": "한솔", "workplace": true, "region": "서울/경기", "hours": "8시간", "type": "public", "typeLabel": "한솔 · 직장어린이집", "org": "기아 청계산어린이집", "loc": "서울 서초/경기 성남 인접", "title": "기아 청계산어린이집 담임교사 수시채용", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/24 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "2026-12-09 등록된 한솔어린이보육재단 수시채용 공고입니다. 한솔 희망재단 채용 페이지에서 온라인 지원.", "prov": ["서울", "경기"], "dist": ["강남·서초", "성남·분당·판교"], "areas": [["서울", "강남·서초"], ["경기", "성남·분당·판교"]], "nation": false, "posted": "2026-12-09"}, {"id": "h2", "role": "보조교사", "brand": "한솔", "workplace": true, "region": "경기", "hours": "4시간", "type": "public", "typeLabel": "한솔 · 직장어린이집", "org": "ASML어린이집", "loc": "경기 화성시", "title": "2027년 담임교사 · 보조교사 수시채용", "cert": "보육교사 2급 이상", "workTime": "담임 8시간 / 보조 파트", "pay": "보육사업 지침 준용", "dday": "12/23 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "2026-12-09 등록. ASML어린이집 2027년 담임교사와 보조교사를 한솔어린이보육재단 홈페이지에서 동시 모집 중입니다.", "prov": ["경기"], "dist": ["화성"], "areas": [["경기", "화성"]], "nation": false, "posted": "2026-12-09"}, {"id": "h3", "role": "정교사", "brand": "한솔", "workplace": true, "region": "서울/경기", "hours": "8시간", "type": "public", "typeLabel": "한솔 · 직장어린이집", "org": "종근당키즈벨 · 구리경찰서어린이집", "loc": "서울 / 경기 구리시", "title": "담임교사 · 보육교사 정규직 수시채용", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/18~21", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "종근당키즈벨어린이집(12/11 등록, ~12/21)과 구리경찰서어린이집 정규직(12/18 마감) 공고입니다.", "prov": ["서울", "경기"], "dist": ["남양주·구리"], "areas": [["서울", ""], ["경기", "남양주·구리"]], "nation": false, "posted": "2026-12-11"}, {"id": "h4", "role": "보조교사", "brand": "한솔", "workplace": true, "region": "대구", "hours": "4시간", "type": "public", "typeLabel": "한솔 · 직장어린이집", "org": "대구성서경찰서 · DN오토모티브새싹어린이집", "loc": "대구 / 지방", "title": "2027년도 보조교사 · 담임교사 수시채용", "cert": "보육교사 2급 이상", "workTime": "보조교사 / 담임교사", "pay": "보육사업 지침 준용", "dday": "12/24~27", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "12/10~12/11 등록된 한솔어린이보육재단 비수도권 직장어린이집 수시채용 공고입니다.", "prov": ["대구"], "dist": ["수성·달서"], "areas": [["대구", "수성·달서"]], "nation": false, "posted": "2026-12-11"}, {"id": "m1", "role": "정교사", "brand": "모아맘", "workplace": true, "region": "전국", "hours": "8시간", "type": "public", "typeLabel": "모아맘 · 직장어린이집", "org": "모아맘보육재단 (전국 69개원 위탁)", "loc": "서울 13 · 경기 13 · 강원 10 · 인천 6 등", "title": "27년 정기채용(1차 마감) · 수시 결원 채용 안내", "cert": "보육교사 자격증 소지자", "workTime": "종일 8시간 (최초 1년 계약→2년 후 정규직)", "pay": "보육사업 지침 준용 + 수당", "dday": "수시확인", "source": "모아맘보육재단", "url": "https://recruit.moamom.com", "desc": "2027학년도 정기채용 서류는 11/12 마감되어 면접·전형 진행 중이며, 결원 발생 시 수시채용이 모아맘 채용사이트·육아종합지원센터에 올라옵니다.", "prov": [], "dist": [], "areas": [], "nation": true, "posted": "2026-12-11"}, {"id": "j1", "role": "정교사", "brand": "기타", "workplace": true, "region": "경기", "hours": "8시간", "type": "public", "typeLabel": "직장어린이집", "org": "분당차병원어린이집", "loc": "경기 성남시 분당구", "title": "담임교사 · 출산/육아휴직 대체교사 채용", "cert": "보육교사 2급 이상", "workTime": "08:30~17:30 (8시간)", "pay": "보육사업안내 호봉 준용", "dday": "12/23 마감", "source": "중앙육아종합지원센터", "url": "https://central.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "desc": "분당구 내 직장어린이집 담임 및 대체교사 모집 공고예요. 4대보험·퇴직금 별도이며 원내 대체·담임 트랙을 함께 확인합니다.", "prov": ["경기"], "dist": ["성남·분당·판교"], "areas": [["경기", "성남·분당·판교"]], "nation": false, "posted": "2026-12-11"}, {"id": "j2", "role": "보조교사", "region": "경기", "hours": "4시간", "type": "private", "typeLabel": "민간어린이집", "org": "하늘숲어린이집", "loc": "경기 용인시 수지구 동천로", "title": "2027학년도 정담임 · 누리보조교사 채용", "cert": "유치원 정교사 또는 보육교사", "workTime": "보조 09:30~14:00 (협의)", "pay": "국공립 호봉·누리수당", "dday": "02/07 마감", "source": "키드키즈", "desc": "정담임(8:30~17:30)과 누리보조교사(오전·낮 4시간대)를 함께 모집하는 공고예요. 이메일 접수 후 면접 진행.", "prov": ["경기"], "dist": ["용인"], "areas": [["경기", "용인"]], "nation": false, "posted": "2026-12-11"}, {"id": "k1", "role": "정교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "8시간", "type": "private", "typeLabel": "사립유치원 · 정교사", "org": "살레시오성미유치원", "loc": "서울 영등포구", "title": "2027학년도 유치원 정교사 채용 공고", "cert": "유치원 정교사 자격증", "workTime": "08:30~17:30 (주 5일)", "pay": "월급제", "dday": "12/31 마감", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115662", "desc": "2027년 3월 1일 임용 정규교원 모집입니다. 이메일 접수(본원 양식) 후 전형 진행.", "prov": ["서울"], "dist": ["영등포·구로"], "areas": [["서울", "영등포·구로"]], "nation": false, "posted": "2026-12-11"}, {"id": "k3", "role": "정교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "8시간", "type": "private", "typeLabel": "부속유치원 · 정교사", "org": "상명사대부속유치원", "loc": "서울 종로구 홍지동", "title": "2027학년도 정규직 담임교사 채용", "cert": "유치원 정교사 자격증", "workTime": "09:00~18:00", "pay": "사립학교법 제55조 준용", "dday": "12/22~30", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115357", "desc": "12월 22일 접수 시작하는 상명사대부속유치원 정규직 담임교사 채용 공고입니다.", "prov": ["서울"], "dist": ["종로·용산"], "areas": [["서울", "종로·용산"]], "nation": false, "posted": "2026-12-11"}, {"id": "k4", "role": "정교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "8시간", "type": "private", "typeLabel": "사립유치원 · 정교사", "org": "한양제일유치원", "loc": "서울 서대문구", "title": "2027학년도 교육과정반 정교사 채용", "cert": "유치원 정교사 자격증", "workTime": "주 40시간 (27.03~28.02)", "pay": "월급제", "dday": "01/22 마감", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115664", "desc": "2027학년도 교육과정반 정교사 모집 공고입니다. 공고문 첨부 양식 확인 후 이메일 접수.", "prov": ["서울"], "dist": ["마포·서대문·은평"], "areas": [["서울", "마포·서대문·은평"]], "nation": false, "posted": "2026-12-11"}, {"id": "k5", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "공립단설유치원", "org": "서울남현유치원", "loc": "서울 관악구", "title": "순회시간강사(기간제) & 방학 에듀케어 돌봄인력", "cert": "유치원 정교사 / 돌봄인력 기준", "workTime": "오전 파트 · 시간강사", "pay": "교육청 기준", "dday": "01/09 마감", "source": "동작관악교육지원청", "url": "https://dgedu.sen.go.kr/FUS/JO/JOL11.do", "desc": "12월 9일 등록된 공립단설 서울남현유치원 기간제 순회시간강사 및 겨울방학 오전 돌봄지원인력 공고입니다.", "prov": ["서울"], "dist": ["동작·관악"], "areas": [["서울", "동작·관악"]], "nation": false, "posted": "2026-12-09"}, {"id": "k6", "role": "연장·방과후", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울신명초병설유치원", "loc": "서울 강동구 길동", "title": "겨울방학 중 에듀케어 강사 2명 채용", "cert": "유치원 정교사 · 보육교사 확인", "workTime": "08:40~13:40 (5시간)", "pay": "2026년 생활임금 시급", "dday": "12/20 마감", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114045", "desc": "겨울방학(12/21~1/29, 2/15~2/26) 오전 5시간 방과후과정 학급 담당 및 돌봄 업무입니다.", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-11"}, {"id": "k7", "role": "보조교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울중동초병설유치원 · 불광초병설유치원", "loc": "서울 마포구 / 은평구", "title": "에듀케어 대체강사 및 보조인력 (2시간·4.5시간·8시간)", "cert": "유치원 정교사 · 보육교사 확인", "workTime": "2시간 / 4시간30분 / 8시간 선택", "pay": "시급제", "dday": "12/17~25", "source": "서부교육지원청", "url": "https://sbedu.sen.go.kr/FUS/JO/JOL11.do", "desc": "근무 시간이 다양하게 열려 있어 원하는 시간대(2시간, 4.5시간, 8시간)를 골라 지원할 수 있는 병설유치원 공고입니다.", "prov": ["서울"], "dist": ["마포·서대문·은평"], "areas": [["서울", "마포·서대문·은평"]], "nation": false, "posted": "2026-12-11"}, {"id": "k8", "role": "연장·방과후", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울남부초 · 문창초병설유치원", "loc": "서울 동작·관악구", "title": "방과후과정 보조인력 · 연가/학년말 대체강사", "cert": "유치원 정교사 · 보육교사 확인", "workTime": "단기·오후 파트", "pay": "교육청 시급 기준", "dday": "12/13~26", "source": "동작관악교육지원청", "url": "https://dgedu.sen.go.kr/FUS/JO/JOL11.do", "desc": "12월 8~10일 등록된 병설유치원 방과후과정(에듀케어) 보조인력 및 대체강사 공고 모음입니다.", "prov": ["서울"], "dist": ["동작·관악"], "areas": [["서울", "동작·관악"]], "nation": false, "posted": "2026-12-11"}, {"id": "j4", "role": "대체교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "영은어린이집", "loc": "서울 영등포구", "title": "육아휴직 대체교사 채용공고 (3개월)", "cert": "보육교사 자격증 소지자", "workTime": "종일 8시간 (주 5일)", "pay": "국공립 호봉 기준", "dday": "12/31 마감", "source": "서울육아종합지원센터", "desc": "단기 3개월 경력을 쌓거나 현장 분위기를 먼저 경험하고 싶은 선생님에게 맞는 육아휴직 대체 공고예요.", "prov": ["서울"], "dist": ["영등포·구로"], "areas": [["서울", "영등포·구로"]], "nation": false, "posted": "2026-12-11"}, {"id": "j5", "role": "연장·방과후", "region": "인천", "hours": "4시간", "type": "public", "typeLabel": "국공립어린이집", "org": "구립힐스테이트자이어린이집", "loc": "인천 계양구", "title": "27학년도 담임 · 보조교사 · 연장교사 모집", "cert": "보육교사 2급 이상", "workTime": "종일 8시간 / 연장·보조 4시간", "pay": "정부 인건비 기준 + 수당", "dday": "02/28 마감", "source": "중앙육아종합지원센터", "desc": "담임, 보조(오전), 연장보육 전담(오후 4시간, 2026 기준 월 113.9만원+개선비) 중 내 시간표에 맞춰 골라 지원할 수 있어요.", "prov": ["인천"], "dist": ["계양"], "areas": [["인천", "계양"]], "nation": false, "posted": "2026-12-11"}, {"id": "j6", "role": "정교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "8시간", "type": "private", "typeLabel": "사립유치원 · 정교사", "org": "돈보스꼬유치원", "loc": "서울 영등포구", "title": "2027학년도 사립유치원 정교사 채용", "cert": "유치원 정교사 자격증 필수", "workTime": "종일 (2027.03 임용)", "pay": "월급제 (원 내규)", "dday": "01/01 마감", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115815", "desc": "사립유치원 정교사 공고는 교육청 일자리포털과 키드키즈·꼬망세에 나뉘어 올라와 통합 검색이 꼭 필요한 대표 직무예요.", "prov": ["서울"], "dist": ["영등포·구로"], "areas": [["서울", "영등포·구로"]], "nation": false, "posted": "2026-12-11"}, {"id": "s7", "role": "정교사", "brand": "삼성", "workplace": true, "region": "인천", "hours": "8시간", "type": "public", "typeLabel": "삼성어린이집 · 직장", "org": "삼성바이오드림파크어린이집(증축개원)", "loc": "인천 연수구 송도", "title": "보육교사(증설반 추가 채용 · 27년 3월 임용)", "cert": "보육교사 2급 이상", "workTime": "종일 8시간 (27.03 임용)", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "2026-12-11 삼성복지재단에 새로 올라온 송도 증축개원 증설반 보육교사 추가 채용 공고입니다.", "prov": ["인천"], "dist": ["연수·송도"], "areas": [["인천", "연수·송도"]], "nation": false, "posted": "2026-12-11"}, {"id": "p3", "role": "연장·방과후", "brand": "푸르니", "workplace": true, "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "푸르니 · 국공립위탁", "org": "서초구립하나푸르니반포어린이집", "loc": "서울 서초구 반포4동", "title": "야간연장반 담임교사 채용 공고", "cert": "보육교사 2급 이상", "workTime": "야간연장 파트", "pay": "보육사업 지침 준용", "dday": "12/18 마감", "source": "중앙육아종합지원센터", "url": "https://job.ibabynews.com/j16873", "desc": "서초구 반포동 소재 하나푸르니 위탁 국공립어린이집 야간연장반 담임교사 모집 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-11"}, {"id": "h5", "role": "정교사", "brand": "한솔", "workplace": true, "region": "경기", "hours": "8시간", "type": "public", "typeLabel": "한솔 · 직장어린이집", "org": "현대백화점 · 의왕시청어린이집", "loc": "수도권 / 경기 의왕시", "title": "2027학년도 담임교사 · 보육교사 수시채용", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/27~28", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "2026-12-11 한솔어린이보육재단에 새로 등록된 현대백화점직장어린이집(~12/27) 및 의왕시청어린이집(~12/28) 공고입니다.", "prov": ["경기"], "dist": ["안양·과천·의왕"], "areas": [["경기", "안양·과천·의왕"]], "nation": false, "posted": "2026-12-11"}, {"id": "k9", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울월정초 · 백산초병설유치원", "loc": "서울 강서구 / 금천구", "title": "에듀케어 대체강사(월급제) · 겨울방학 에듀케어강사", "cert": "유치원 정교사 · 보육교사 확인", "workTime": "월급제 / 시급 12,570원", "pay": "교육청 기준", "dday": "12/14~24", "source": "서울교육일자리포털", "url": "https://schooljob.site/feed/seoul", "desc": "12월 10~11일 갱신된 서울월정초병설유치원(월급제, ~12/24) 및 서울백산초병설유치원(겨울방학, ~12/14) 공고입니다.", "prov": ["서울"], "dist": ["강서·양천"], "areas": [["서울", "강서·양천"]], "nation": false, "posted": "2026-12-11"}, {"id": "j9", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "구립 래미안리버젠 · 헬리오바른어린이집", "loc": "서울 성동구 / 송파구", "title": "국공립 보육교사(~12/16) · 연장보육 전담교사(~12/26)", "cert": "보육교사 2급 이상", "workTime": "담임 8시간 / 연장 4시간", "pay": "국공립 호봉 기준", "dday": "12/16~26", "source": "중앙육아종합지원센터", "url": "https://job.ibabynews.com/j15866", "desc": "12월 11일 기준 마감 임박 서울 국공립 보육교사(성동구 래미안리버젠) 및 송파구 헬리오바른 연장보육 전담교사 공고입니다.", "prov": ["서울"], "dist": ["성동·광진", "강동·송파"], "areas": [["서울", "성동·광진"], ["서울", "강동·송파"]], "nation": false, "posted": "2026-12-11"}, {"id": "j10", "role": "보조교사", "region": "경기", "hours": "4시간", "type": "public", "typeLabel": "육아종합지원센터", "org": "남양주시육아종합지원센터", "loc": "경기 남양주시 다산동", "title": "시간제보조교사 채용 공고", "cert": "보육교사 자격증 소지자", "workTime": "시간제 파트", "pay": "센터 내규", "dday": "채용시까지", "source": "남양주시육아종합지원센터", "url": "https://child.nyjscc.kr/board/postView.do?boardUuid=20211213174801000001&postUuid=20261208105106825830", "desc": "남양주시육아종합지원센터에서 직접 채용하는 시간제보조교사 공고입니다.", "prov": ["경기"], "dist": ["남양주·구리"], "areas": [["경기", "남양주·구리"]], "nation": false, "posted": "2026-12-11"}, {"id": "s8", "role": "보조교사", "brand": "삼성", "workplace": true, "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "삼성어린이집 · 직장", "org": "서초1삼성어린이집", "loc": "서울 서초구", "title": "보조교사(계약직) · 누리/연장전담(계약직)", "cert": "보육교사 2급 이상", "workTime": "보조·누리·연장 파트", "pay": "보육사업 지침 준용", "dday": "12/25 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "서초1삼성어린이집에서 보조교사 및 누리·연장전담 계약직 교사를 모집합니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-11"}, {"id": "s9", "role": "정교사", "brand": "삼성", "workplace": true, "region": "강원", "hours": "8시간", "type": "public", "typeLabel": "삼성어린이집 · 직장", "org": "원주삼성어린이집", "loc": "강원 원주시", "title": "보육교사(3월 임용) · 보조/누리보조/연장전담", "cert": "보육교사 2급 이상", "workTime": "종일 8시간 / 파트 선택", "pay": "보육사업 지침 준용", "dday": "12/21 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "원주삼성어린이집 2027년 3월 임용 보육교사 및 보조·누리보조·연장전담교사 모집 공고입니다.", "prov": ["강원"], "dist": ["원주"], "areas": [["강원", "원주"]], "nation": false, "posted": "2026-12-12"}, {"id": "h6", "role": "정교사", "brand": "한솔", "workplace": true, "region": "경북", "hours": "8시간", "type": "public", "typeLabel": "한솔 · 직장어린이집", "org": "코레일영주어린이집", "loc": "경북 영주시", "title": "2027년 담임교사 · 보조교사 수시채용", "cert": "보육교사 2급 이상", "workTime": "종일 8시간 / 보조 4시간", "pay": "보육사업 지침 준용", "dday": "12/26 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "2026-12-12 한솔어린이보육재단에 새로 등록된 코레일영주어린이집 담임교사·보조교사 채용 공고입니다.", "prov": ["경북"], "dist": ["영주"], "areas": [["경북", "영주"]], "nation": false, "posted": "2026-12-12"}, {"id": "j11", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립 · 서울형", "org": "신반포르엘 · 현대아이사랑어린이집", "loc": "서울 서초구 / 서대문구", "title": "2027년 담임교사 모집 (국공립 ~12/28 · 서울형 ~1/31)", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/28~1/31", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?ccode=0201&flag=SlPL", "desc": "12월 12일 서울시육아종합지원센터 인력뱅크에 올라온 국공립 신반포르엘 및 서울형 현대아이사랑어린이집 담임교사 공고입니다.", "prov": ["서울"], "dist": ["강남·서초", "마포·서대문·은평"], "areas": [["서울", "강남·서초"], ["서울", "마포·서대문·은평"]], "nation": false, "posted": "2026-12-12"}, {"id": "k11", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "공립병설·단설유치원", "org": "서울도곡초병설 · 세명 · 경인유치원", "loc": "서울 강남 / 강서", "title": "겨울방학 중 방과후과정 · 에듀케어 대체강사", "cert": "유치원 정교사 · 보육교사 확인", "workTime": "방학 중 단기", "pay": "교육청 시급제", "dday": "12월 수시", "source": "서울교육지원청 구인", "url": "https://gnscedu.sen.go.kr/FUS/JO/JOL11.do", "desc": "강남서초·강서양천 교육지원청에 새로 올라온 겨울방학 방과후과정·에듀케어 대체강사 공고입니다.", "prov": ["서울"], "dist": ["강남·서초", "강서·양천"], "areas": [["서울", "강남·서초"], ["서울", "강서·양천"]], "nation": false, "posted": "2026-12-12"}, {"id": "s10", "role": "정교사", "brand": "삼성", "workplace": true, "region": "경기", "hours": "8시간", "type": "public", "typeLabel": "삼성어린이집 · 직장", "org": "삼성중공업판교어린이집", "loc": "경기 성남시 분당구 판교", "title": "보육교사(27년 3월 임용) · 누리과정 보조교사(계약직)", "cert": "보육교사 2급 이상", "workTime": "종일 8시간 / 보조 파트", "pay": "보육사업 지침 준용", "dday": "12/28~31", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "2026-12-12 삼성복지재단에 새로 올라온 판교 직장어린이집 공고입니다. 보육교사(~12/28) 및 누리과정 보조교사(~12/31) 모집.", "prov": ["경기"], "dist": ["성남·분당·판교"], "areas": [["경기", "성남·분당·판교"]], "nation": false, "posted": "2026-12-12"}, {"id": "p4", "role": "정교사", "brand": "푸르니", "workplace": true, "region": "전남", "hours": "8시간", "type": "public", "typeLabel": "푸르니 · 직장어린이집", "org": "포스코금호어린이집", "loc": "전남 광양시 금호동", "title": "평교사 · 기간제교사 채용 공고", "cert": "보육교사 자격증 (졸업예정자 가능)", "workTime": "종일 8시간", "pay": "교육부 보육교직원 인건비 기준", "dday": "12/24 마감", "source": "푸르니보육지원재단", "url": "https://recruit.puruni.com/recruit/main", "desc": "2026-12-11 등록된 포스코금호어린이집 평교사·기간제교사 모집으로 푸르니 채용 홈페이지에서 온라인 접수합니다.", "prov": ["전남"], "dist": ["광양"], "areas": [["전남", "광양"]], "nation": false, "posted": "2026-12-12"}, {"id": "k12", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울서래초등학교병설유치원", "loc": "서울 서초구 방배로", "title": "2026 겨울방학 방과후 과정 대체강사 7명 모집", "cert": "유치원 정교사 · 보육교사 확인", "workTime": "09:00~20:00 중 3~5시간 협의", "pay": "교육청 시급제", "dday": "12/29 마감", "source": "바로쌤 · 서울교육", "url": "https://barossam.com/jobs/afcd2f18-b3fc-4f77-b7d4-4f1edb673f66", "desc": "12월 11일 등록된 서울서래초병설유치원 겨울방학(12/30~2/26) 방과후 과정 대체강사 7명 대규모 모집 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-12"}, {"id": "j12", "role": "정교사", "region": "경기", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "시립위례포레자이어린이집", "loc": "경기 하남시 위례", "title": "보육교사 · 연장전담교사 채용 공고", "cert": "보육교사 2급 · 유치원 정교사 2급", "workTime": "담임 9시간 / 연장 4.5시간", "pay": "2027 보육사업 안내 준용", "dday": "12/31 마감", "source": "송파구육아종합지원센터", "url": "https://www.spscc.or.kr/bbs/board.php?bo_table=s5_4_1&wr_id=4408", "desc": "위례 신도시 소재 시립위례포레자이어린이집의 보육교사 및 연장전담교사 모집 공고입니다.", "prov": ["경기"], "dist": ["하남·위례"], "areas": [["경기", "하남·위례"]], "nation": false, "posted": "2026-12-12"}, {"id": "j13", "role": "연장·방과후", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "국공립어린이집", "org": "구립성내일어린이집", "loc": "서울 강동구 성내1동", "title": "오후 연장전담 교사 채용 (보육교사 3급 이상)", "cert": "보육교사 3급 이상", "workTime": "오후 연장반 4시간", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366674&flag=Sl", "desc": "2026-12-12 등록된 강동구 구립성내일어린이집 오후 연장반 전담교사 채용 공고입니다.", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-12"}, {"id": "j14", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "파인13 · 은도어린이집", "loc": "서울 송파구 장지동 / 강서구 화곡동", "title": "2027학년도 영아반·유아반 담임교사 채용", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "종일 8시간 (09:00~18:00)", "pay": "국공립 호봉 준용", "dday": "12/31 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366650&flag=Sl", "desc": "송파구 장지역 도보 3분 파인13어린이집과 강서구 화곡동 은도어린이집의 2027학년도 담임교사 채용 공고입니다.", "prov": ["서울"], "dist": ["강동·송파", "강서·양천"], "areas": [["서울", "강동·송파"], ["서울", "강서·양천"]], "nation": false, "posted": "2026-12-12"}, {"id": "j15", "role": "대체교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "육아종합지원센터", "org": "서초구육아종합지원센터", "loc": "서울 서초구 서초동", "title": "센터 대체교사(계약직) 직원 채용 공고", "cert": "보육교사 1~2급 (경력)", "workTime": "주 5일 09:00~18:00", "pay": "연봉 (면접 시 협의)", "dday": "12/28 마감", "source": "키드키즈 · 서초구센터", "url": "https://job.kidkids.net/offer/offer_view.htm?o_id=906952", "desc": "서초구육아종합지원센터 운영지원팀에서 모집하는 대체교사 계약직 채용 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-12"}, {"id": "j16", "role": "연장·방과후", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "국공립어린이집", "org": "파란나라어린이집", "loc": "서울 노원구 상계동", "title": "27년 3월 임용 담임교사(8h) · 연장반교사(4h) 모집", "cert": "보육교사 2급 이상 · 정교사", "workTime": "담임 주40h / 연장 15:30~19:30", "pay": "국공립 급여기준 준용", "dday": "12/22 마감", "source": "노원구육아종합지원센터", "url": "https://www.nwscc.or.kr/new/community/notice_view.php?idx=33760&pno=080601", "desc": "4호선 상계역 도보 7분 거리의 국공립 파란나라어린이집 담임교사 및 연장반 교사 모집 공고입니다.", "prov": ["서울"], "dist": ["노원·도봉"], "areas": [["서울", "노원·도봉"]], "nation": false, "posted": "2026-12-12"}, {"id": "j17", "role": "정교사", "region": "세종", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "세종새롬어린이집", "loc": "세종특별자치시 새롬동", "title": "2027년 보육교사 모집 공고", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "세종육아종합지원센터", "url": "https://sejong.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366459&flag=Sl", "desc": "세종시 새롬동 소재 국공립 세종새롬어린이집 보육교사 채용 공고입니다.", "prov": ["세종"], "dist": ["새롬·아름"], "areas": [["세종", "새롬·아름"]], "nation": false, "posted": "2026-12-12"}, {"id": "k15", "role": "연장·방과후", "brand": "유치원", "kind": "kinder", "region": "충북", "hours": "4시간", "type": "public", "typeLabel": "공립단설유치원", "org": "덕성유치원", "loc": "충북 청주시", "title": "겨울방학 중 방과후과정 강사 2명 채용(2차)", "cert": "유치원 정교사 · 보육교사 자격", "workTime": "1일 5~6시간 (1/4~2/26)", "pay": "시급 18,000원 (주휴별도)", "dday": "채용시까지", "source": "충북교육청 인력풀", "url": "https://after.cbe.go.kr/mpool/na/ntt/selectNttInfo.do?mi=12127&nttSn=1584201", "desc": "충북 청주 덕성유치원 겨울방학 방과후과정 강사 2명(5시간/6시간) 채용 공고입니다.", "prov": ["충북"], "dist": ["청주"], "areas": [["충북", "청주"]], "nation": false, "posted": "2026-12-13"}, {"id": "j18", "role": "대체교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "서초구립 디에이치방배 별마루어린이집", "loc": "서울 서초구 방배2동", "title": "영아반 대체교사 긴급 구인 (1~2월 2개월)", "cert": "보육교사 2급 이상", "workTime": "종일 8시간 (27.1.1~2.28)", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366717&flag=Sl", "desc": "방배2동 디에이치방배 별마루어린이집 1세 2담임반 대체교사(1~2월) 채용 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-13"}, {"id": "j19", "role": "대체교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "서초구립 디에이치방배 이음어린이집", "loc": "서울 서초구 방배2동", "title": "2개월(27년 1·2월) 기간제 교사 채용", "cert": "보육교사 3급 이상 · 정교사 2급", "workTime": "종일 8시간 (1~2월)", "pay": "국공립 호봉 + 처우개선비", "dday": "12/26 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366713&flag=Sl", "desc": "서초구 방배2동 디에이치방배 이음어린이집 1~2월 기간제 교사 모집 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-13"}, {"id": "j20", "role": "정교사", "workplace": true, "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "직장어린이집 · 위탁", "org": "동부법원어린이집", "loc": "서울 송파구 문정2동", "title": "2027년도 담임교사 채용 공고", "cert": "보육교사 1~2급 (4년제 전공)", "workTime": "09:00~18:00 (휴게 1h)", "pay": "보육사업 안내 준용", "dday": "12/31 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366672&flag=Sl", "desc": "덕성여대 유아교육과 위탁 운영 서울동부지방법원 내 동부법원어린이집 2027년 3월 임용 담임교사 공고입니다.", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-13"}, {"id": "j21", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "라그란데꿈별어린이집", "loc": "서울 동대문구 이문1동", "title": "2027학년도 영아반 담임교사 채용", "cert": "보육교사 2급 이상", "workTime": "종일 8시간 (27.3.1~)", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366707&flag=Sl", "desc": "동대문구 이문1동 라그란데 꿈별어린이집 2027학년도 영아반 증설에 따른 담임교사 채용 공고입니다.", "prov": ["서울"], "dist": ["중랑·동대문·성북"], "areas": [["서울", "중랑·동대문·성북"]], "nation": false, "posted": "2026-12-13"}, {"id": "j22", "role": "대체교사", "region": "충남", "hours": "자유·단기", "type": "public", "typeLabel": "국공립어린이집", "org": "헤아림어린이집", "loc": "충남 당진시 수청동", "title": "영아반 대체교사 채용 (날짜 협의 가능)", "cert": "보육교사 2급 이상", "workTime": "12/18, 12/31, 1/11~15 협의", "pay": "일급 99,880원", "dday": "12/31 마감", "source": "충남육아종합지원센터", "url": "https://chungnam.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366690&flag=Sl", "desc": "충남 당진 국공립 헤아림어린이집 영아반 대체교사(근무일 협의 가능) 채용 공고입니다.", "prov": ["충남"], "dist": ["당진·서산"], "areas": [["충남", "당진·서산"]], "nation": false, "posted": "2026-12-13"}, {"id": "j23", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "아기사랑어린이집", "loc": "서울 노원구 상계동", "title": "2027년 3월 담임교사 2명 채용", "cert": "보육교사 자격 소지자", "workTime": "보육사업 지침 준용", "pay": "국공립 인건비 기준", "dday": "12/25 마감", "source": "노원구육아종합지원센터", "url": "https://www.nwscc.or.kr/new/community/notice_view.php?idx=33761&pno=080601", "desc": "노원구 상계동 국공립 아기사랑어린이집 2027년 3월 임용 담임교사 2명 모집 공고입니다.", "prov": ["서울"], "dist": ["노원·도봉"], "areas": [["서울", "노원·도봉"]], "nation": false, "posted": "2026-12-13"}, {"id": "j24", "role": "정교사", "workplace": true, "region": "인천", "hours": "8시간", "type": "public", "typeLabel": "직장어린이집 · 위탁", "org": "정부인천지방합동청사초롱어린이집", "loc": "인천 미추홀구 도화동", "title": "2027년 보육교직원(담임교사) 모집 공고", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "09:00~18:00", "pay": "국공립 기본급 + 수당", "dday": "12/27 마감", "source": "키드키즈", "url": "https://job.kidkids.net/offer/offer_view.htm?o_id=906709", "desc": "킨더슐레보육경영연구소 위탁 운영 정부인천지방합동청사 직장어린이집의 2027년 보육교사 채용 공고입니다.", "prov": ["인천"], "dist": ["미추홀"], "areas": [["인천", "미추홀"]], "nation": false, "posted": "2026-12-13"}, {"id": "j25", "role": "대체교사", "region": "서울", "hours": "8시간", "type": "private", "typeLabel": "가정어린이집", "org": "신명나는어린이집", "loc": "서울 노원구 상계동", "title": "27년 1월·2월 대체교사 채용", "cert": "보육교사 자격 소지자", "workTime": "종일 8시간 (27.1.1~2.28)", "pay": "서울형 호봉 준용", "dday": "12/21 마감", "source": "노원구육아종합지원센터", "url": "https://www.nwscc.or.kr/new/community/notice_view.php?idx=33762&pno=080601", "desc": "상계주공14단지 소재 신명나는어린이집 1~2월 대체교사 모집 공고입니다.", "prov": ["서울"], "dist": ["노원·도봉"], "areas": [["서울", "노원·도봉"]], "nation": false, "posted": "2026-12-13"}, {"id": "j26", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "늘푸른어린이집", "loc": "서울 서대문구 홍은1동", "title": "27년 3월 영아반 담임교사 및 연장전담교사 채용", "cert": "보육교사 3급 이상", "workTime": "담임 08:30~17:30 / 연장 15:00~19:30", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366714&flag=Sl", "desc": "서대문구 홍은1동 국공립 늘푸른어린이집 2027년 3월 임용 영아반 담임 및 연장전담교사 공고입니다.", "prov": ["서울"], "dist": ["마포·서대문·은평"], "areas": [["서울", "마포·서대문·은평"]], "nation": false, "posted": "2026-12-13"}, {"id": "j27", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "성은어린이집", "loc": "서울 구로구 구로2동", "title": "365일 열린어린이집 보육교사 채용", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/19 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366716&flag=Sl", "desc": "구로구 구로2동 365일 열린 국공립 성은어린이집 보육교사 채용 공고입니다.", "prov": ["서울"], "dist": ["영등포·구로"], "areas": [["서울", "영등포·구로"]], "nation": false, "posted": "2026-12-13"}, {"id": "k16", "role": "연장·방과후", "brand": "유치원", "kind": "kinder", "region": "경남", "hours": "자유·단기", "type": "public", "typeLabel": "공립유치원", "org": "거제유치원", "loc": "경남 거제시", "title": "2027학년도 방과후과정 특성화 강사 모집(체육·음악·영어)", "cert": "유아체육·음악·영어 관련 자격", "workTime": "방과후 특성화 시간", "pay": "위탁 계약 조건", "dday": "12/18 마감", "source": "경남교육청 구인·구직포털", "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1816740", "desc": "경남 거제유치원 2027학년도 방과후과정 특성화(유아체육·음악·영어) 개인 위탁 운영자 모집 공고입니다.", "prov": ["경남"], "dist": ["거제·통영"], "areas": [["경남", "거제·통영"]], "nation": false, "posted": "2026-12-13"}, {"id": "j28", "role": "정교사", "brand": "삼성", "workplace": true, "region": "경기", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "기흥2나노시티삼성어린이집", "loc": "경기 용인시 기흥구", "title": "보육교사 채용 (26년 3월 임용)", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "09:00~18:00", "pay": "삼성복지재단 급여 기준", "dday": "12/20 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "용인 기흥2나노시티삼성어린이집 보육교사 수시 채용 공고입니다.", "prov": ["경기"], "dist": ["용인"], "areas": [["경기", "용인"]], "nation": false, "posted": "2026-12-14"}, {"id": "j29", "role": "정교사", "brand": "삼성", "workplace": true, "region": "경기", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "삼성웰스토리어린이집", "loc": "경기 성남시 분당구", "title": "보육교사 및 육아휴직대체보육교사 채용 (27년 3월 임용)", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "종일 8시간", "pay": "삼성복지재단 급여 기준", "dday": "12/31 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "분당 삼성웰스토리어린이집 2027년 3월 임용 담임·육아휴직대체 보육교사 채용 공고입니다.", "prov": ["경기"], "dist": ["성남·분당·판교"], "areas": [["경기", "성남·분당·판교"]], "nation": false, "posted": "2026-12-14"}, {"id": "j30", "role": "정교사", "brand": "삼성", "workplace": true, "region": "서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "삼성GEC어린이집", "loc": "서울 강동구 상일동", "title": "보육교사 채용 (27.3.1 임용)", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "종일 8시간", "pay": "삼성복지재단 급여 기준", "dday": "12/18 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "서울 강동구 상일동 삼성GEC어린이집 2027년 3월 1일 임용 보육교사 채용 공고입니다.", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-14"}, {"id": "j31", "role": "정교사", "brand": "한솔", "workplace": true, "region": "서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 한솔", "org": "중앙그룹직장어린이집", "loc": "서울 마포구 상암동", "title": "담임교사 채용 공고", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "종일 8시간", "pay": "한솔재단 급여 기준", "dday": "12/28 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "한솔어린이보육재단 위탁 운영 상암동 중앙그룹직장어린이집 담임교사 수시 채용 공고입니다.", "prov": ["서울"], "dist": ["마포·서대문·은평"], "areas": [["서울", "마포·서대문·은평"]], "nation": false, "posted": "2026-12-14"}, {"id": "j32", "role": "정교사", "region": "서울", "hours": "8시간", "type": "private", "typeLabel": "민간어린이집", "org": "은빛어린이집", "loc": "서울 송파구 삼전동", "title": "영아반 담임교사 모집 (만 0~2세)", "cert": "보육교사 1~3급", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366793&flag=Sl", "desc": "송파구 삼전동 은빛어린이집 영아반(만 0·1·2세) 담임교사 채용 공고입니다.", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-14"}, {"id": "j33", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "해오름어린이집", "loc": "서울 성북구 월곡1동", "title": "만 0세반 담임교사 모집", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/26 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2366747&flag=Sl", "desc": "성북구 월곡1동 해오름어린이집 만 0세반 담임교사 채용 공고입니다.", "prov": ["서울"], "dist": ["중랑·동대문·성북"], "areas": [["서울", "중랑·동대문·성북"]], "nation": false, "posted": "2026-12-14"}, {"id": "k18", "role": "보조교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울원당초등학교병설유치원", "loc": "서울 관악구 봉천동", "title": "특수에듀케어 지원인력 채용 (방학 중)", "cert": "유치원 정교사 · 보육교사 자격", "workTime": "09:00~13:30 (1일 4.5h)", "pay": "시급 12,570원 (주휴지급)", "dday": "수시확인", "source": "당근알바 · 서울교육", "url": "https://jobs.daangn.com/job-posts/%EC%9B%90%EB%8B%B9%EB%B3%91%EC%84%A4%EC%9C%A0-%ED%8A%B9%EC%88%98%EC%97%90%EB%93%80%EC%BC%80%EC%96%B4-%EC%A7%80%EC%9B%90%EC%9D%B8%EB%A0%A5-%EC%B1%84%EC%9A%A9-gxkwson6yzs8", "desc": "관악구 서울원당초등학교병설유치원 12/22~2/26 특수에듀케어 지원인력(대상 유아 1명) 채용 공고입니다.", "prov": ["서울"], "dist": ["동작·관악"], "areas": [["서울", "동작·관악"]], "nation": false, "posted": "2026-12-14"}, {"id": "j34", "role": "정교사", "brand": "삼성", "workplace": true, "region": "서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "상봉삼성어린이집", "loc": "서울 중랑구 상봉동", "title": "보육교사(27년 3월) · 누리보조교사(27년 1월) 채용", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "담임 8시간 / 보조 4시간", "pay": "삼성복지재단 급여 기준", "dday": "12/21~28", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "중랑구 상봉삼성어린이집 2027년 3월 임용 보육교사(~12/28) 및 1월 임용 누리보조교사(~12/21) 공고입니다.", "prov": ["서울"], "dist": ["중랑·동대문·성북"], "areas": [["서울", "중랑·동대문·성북"]], "nation": false, "posted": "2026-12-14"}, {"id": "j35", "role": "보조교사", "brand": "삼성", "workplace": true, "region": "경기", "hours": "4시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "기흥나노시티삼성어린이집", "loc": "경기 용인시 기흥구", "title": "보조교사 채용 (27.3.1 임용)", "cert": "보육교사 자격 소지자", "workTime": "오전·오후 보조 4시간", "pay": "삼성복지재단 급여 기준", "dday": "12/27 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "용인 기흥나노시티삼성어린이집 2027년 3월 1일 임용 보조교사 채용 공고입니다.", "prov": ["경기"], "dist": ["용인"], "areas": [["경기", "용인"]], "nation": false, "posted": "2026-12-14"}, {"id": "j36", "role": "대체교사", "brand": "한솔", "workplace": true, "region": "서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 한솔", "org": "선릉 쿠키즈어린이집", "loc": "서울 강남구 선릉", "title": "대체교사 구인 공고", "cert": "보육교사 1~2급", "workTime": "종일 8시간", "pay": "한솔재단 급여 기준", "dday": "12/29 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "한솔어린이보육재단 위탁 운영 선릉 쿠키즈어린이집 대체교사 채용 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-14"}, {"id": "j37", "role": "정교사", "brand": "한솔", "workplace": true, "region": "경기", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 한솔", "org": "평택남부경찰서어린이집", "loc": "경기 평택시", "title": "담임교사 채용 공고", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "종일 8시간", "pay": "한솔재단 급여 기준", "dday": "12/25 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "한솔어린이보육재단 위탁 운영 평택남부경찰서 직장어린이집 담임교사 채용 공고입니다.", "prov": ["경기"], "dist": ["평택"], "areas": [["경기", "평택"]], "nation": false, "posted": "2026-12-14"}, {"id": "j38", "role": "정교사", "brand": "한솔", "workplace": true, "region": "경기", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 한솔", "org": "한미약품꿈나무어린이집", "loc": "경기 화성시 팔탄면", "title": "2027년 담임교사 채용 공고", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "종일 8시간", "pay": "한솔재단 급여 기준", "dday": "01/31 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "한솔어린이보육재단 위탁 운영 화성 한미약품꿈나무어린이집 2027년 담임교사 채용 공고입니다.", "prov": ["경기"], "dist": ["화성"], "areas": [["경기", "화성"]], "nation": false, "posted": "2026-12-14"}, {"id": "j39", "role": "대체교사", "region": "경기", "hours": "8시간", "type": "public", "typeLabel": "육아종합지원센터", "org": "이천시육아종합지원센터", "loc": "경기 이천시 중리동", "title": "대체교사 신규 채용공고 (경력 1년 이상)", "cert": "보육교사 2급 이상 (경력 1년+)", "workTime": "기본 09:00~18:00 / 연장반", "pay": "월급 229만원 이상 + 수당", "dday": "12/21 마감", "source": "고용24 · 이천시센터", "url": "https://m.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=KF11372612140005", "desc": "이천시육아종합지원센터 소속 관내 어린이집 파견 대체교사(27.1.4 근무 시작) 모집 공고입니다.", "prov": ["경기"], "dist": ["이천"], "areas": [["경기", "이천"]], "nation": false, "posted": "2026-12-14"}, {"id": "k19", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울일원초등학교병설유치원", "loc": "서울 강남구 영동대로", "title": "겨울방학 방과후과정 대체 강사 2명 채용", "cert": "유치원 정교사 · 보육교사 확인", "workTime": "돌봄 5h / 대체 4~8h", "pay": "교육청 시급제", "dday": "12/31 마감", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=112348", "desc": "강남구 서울일원초병설유치원 겨울방학(12/22~2/26) 방과후과정 돌봄·대체 강사 2명 채용 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-14"}, {"id": "j40", "role": "대체교사", "brand": "삼성", "workplace": true, "region": "충남", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "탕정삼성어린이집", "loc": "충남 아산시 탕정면", "title": "보육교사(출산대체 및 육아휴직자) 채용", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "종일 8시간", "pay": "삼성복지재단 급여 기준", "dday": "12/25 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "12월 15일 등록된 충남 아산 탕정삼성어린이집 출산·육아휴직 대체 보육교사 채용 공고입니다.", "prov": ["충남"], "dist": ["아산"], "areas": [["충남", "아산"]], "nation": false, "posted": "2026-12-15"}, {"id": "j41", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "서초구립 메이플자이 더자람어린이집", "loc": "서울 서초구 잠원동", "title": "2027년 3월 보육교사 채용 공고", "cert": "보육교사 1~2급", "workTime": "종일 8시간", "pay": "국공립 호봉 준용", "dday": "12/25 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "desc": "12월 15일 등록된 서초구립 메이플자이 더자람어린이집 2027년 3월 임용 보육교사 채용 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-15"}, {"id": "j42", "role": "보조교사", "workplace": true, "region": "서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집", "org": "서울대학교병원어린이집", "loc": "서울 종로구 대학로", "title": "누리보조교사 채용 (8시간)", "cert": "보육교사 자격 소지자", "workTime": "1일 8시간 근무", "pay": "보육사업 지침 준용", "dday": "12/20 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "desc": "12월 15일 등록된 종로구 서울대학교병원어린이집 누리보조교사(8시간) 채용 공고입니다.", "prov": ["서울"], "dist": ["종로·용산"], "areas": [["서울", "종로·용산"]], "nation": false, "posted": "2026-12-15"}, {"id": "j43", "role": "정교사", "workplace": true, "region": "서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집", "org": "국회 제3어린이집", "loc": "서울 영등포구 여의도", "title": "2027학년도 담임교사 · 미술 및 연구교사 채용", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/27~29", "source": "은평구육아종합지원센터", "url": "https://epmjuccic.co.kr/sub06/sub0201.php", "desc": "12월 15일 등록된 영등포구 국회 제3어린이집 2027학년도 담임교사(~12/27) 및 미술·연구교사(~12/29) 채용 공고입니다.", "prov": ["서울"], "dist": ["영등포·구로"], "areas": [["서울", "영등포·구로"]], "nation": false, "posted": "2026-12-15"}, {"id": "k20", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울내발산초등학교병설유치원", "loc": "서울 강서구 수명로", "title": "에듀케어 육아시간 대체강사 채용", "cert": "유치원 정교사 · 보육교사 확인", "workTime": "시간제 협의", "pay": "교육청 시급제", "dday": "채용시까지", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectSrchRecInfo.do?jobType=jd003", "desc": "12월 15일 등록된 강서구 서울내발산초병설유치원 에듀케어 육아시간 대체강사(~2/28) 공고입니다.", "prov": ["서울"], "dist": ["강서·양천"], "areas": [["서울", "강서·양천"]], "nation": false, "posted": "2026-12-15"}, {"id": "k21", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "4시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울양남초등학교병설유치원", "loc": "서울 광진구 아차산로", "title": "겨울방학 중 유치원 에듀케어 오전 담당 (5시간)", "cert": "유치원 정교사 · 보육교사 확인", "workTime": "오전 5시간 근무", "pay": "시급 12,570원", "dday": "12/18 마감", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectSrchRecInfo.do?jobType=jd003", "desc": "12월 15일 등록된 광진구 서울양남초병설유치원 겨울방학(12/28~2/26) 오전 에듀케어 강사 4명 모집 공고입니다.", "prov": ["서울"], "dist": ["성동·광진"], "areas": [["서울", "성동·광진"]], "nation": false, "posted": "2026-12-15"}, {"id": "s11", "role": "대체교사", "brand": "삼성", "workplace": true, "region": "경기", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "안양삼성어린이집", "loc": "경기 안양시", "title": "육아휴직대체교사(계약직) 채용", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "삼성복지재단 급여 기준", "dday": "01/15 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "12월 15일 삼성복지재단에 등록된 안양삼성어린이집 육아휴직대체교사(계약직) 채용 공고입니다.", "prov": ["경기"], "dist": ["안양·과천·의왕"], "areas": [["경기", "안양·과천·의왕"]], "nation": false, "posted": "2026-12-15"}, {"id": "h7", "role": "정교사", "brand": "한솔", "workplace": true, "region": "부산", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 한솔", "org": "부산북부경찰서어린이집", "loc": "부산 북구", "title": "보육교사 수시 채용공고", "cert": "보육교사 1~2급", "workTime": "종일 8시간", "pay": "한솔재단 급여 기준", "dday": "12/28 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "한솔어린이보육재단 위탁 운영 부산북부경찰서 직장어린이집 보육교사 수시 채용 공고입니다.", "prov": ["부산"], "dist": ["북구"], "areas": [["부산", "북구"]], "nation": false, "posted": "2026-12-15"}, {"id": "j44", "role": "정교사", "workplace": true, "region": "서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집", "org": "양지1어린이집", "loc": "서울 서초구", "title": "2027학년도 보육교직원 채용 공고", "cert": "보육교사 1~2급", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?ccode=0201&flag=SlPL", "desc": "12월 16일 등록된 서초구 양지1어린이집(직장) 2027학년도 보육교사 채용 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-16"}, {"id": "j45", "role": "대체교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "연남어린이집", "loc": "서울 마포구", "title": "출산·육아휴직 대체교사 채용 공고", "cert": "보육교사 자격 소지자", "workTime": "종일 8시간", "pay": "국공립 호봉 준용", "dday": "01/08 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?ccode=0201&flag=SlPL", "desc": "12월 16일 등록된 마포구 국공립 연남어린이집 출산·육아휴직 대체교사 채용 공고입니다.", "prov": ["서울"], "dist": ["마포·서대문·은평"], "areas": [["서울", "마포·서대문·은평"]], "nation": false, "posted": "2026-12-16"}, {"id": "j46", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "구립 응암새싹어린이집", "loc": "서울 은평구", "title": "2027년 함께할 담임선생님 모집", "cert": "보육교사 1~2급", "workTime": "종일 8시간", "pay": "국공립 호봉 준용", "dday": "12/25 마감", "source": "서울시육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?ccode=0201&flag=SlPL", "desc": "12월 16일 등록된 은평구 구립 응암새싹어린이집 2027학년도 담임교사 채용 공고입니다.", "prov": ["서울"], "dist": ["마포·서대문·은평"], "areas": [["서울", "마포·서대문·은평"]], "nation": false, "posted": "2026-12-16"}, {"id": "k22", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울율현초등학교병설유치원", "loc": "서울 강남구", "title": "기간제교원(유치원 특수교사) 채용", "cert": "유치원 특수교사 자격증", "workTime": "종일 8시간", "pay": "교육청 기간제 기준", "dday": "12/20 마감", "source": "강동송파교육지원청", "url": "https://gdspedu.sen.go.kr/FUS/JO/JOL11.do", "desc": "12월 15일 등록된 강남구 서울율현초등학교병설유치원 유치원 특수교사 기간제교원 채용 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-15"}, {"id": "s12", "role": "정교사", "brand": "삼성", "workplace": true, "region": "서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "이태원삼성어린이집", "loc": "서울 용산구", "title": "보육교사(계약직) · 출산·육아휴직 대체교사 모집", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "삼성복지재단 급여 기준", "dday": "12/31 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "12월 16일 삼성복지재단에 등록된 용산구 이태원삼성어린이집 계약직 보육교사 및 출산·육아휴직 대체교사 공고입니다.", "prov": ["서울"], "dist": ["종로·용산"], "areas": [["서울", "종로·용산"]], "nation": false, "posted": "2026-12-16"}, {"id": "s13", "role": "연장·방과후", "brand": "삼성", "workplace": true, "region": "서울", "hours": "4시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "삼성SDS 꿈토란 어린이집", "loc": "서울 송파구", "title": "연장전담교사 · 누리보조교사(계약직) 모집", "cert": "보육교사 자격 소지자", "workTime": "시간제(4~5시간)", "pay": "삼성복지재단 급여 기준", "dday": "12/31 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "12월 16일 등록된 송파구 삼성SDS 꿈토란 직장어린이집 연장전담·누리보조교사 채용 공고입니다.", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-16"}, {"id": "s14", "role": "정교사", "brand": "삼성", "workplace": true, "region": "경기", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "삼성SDS ICT수원센터 어린이집", "loc": "경기 수원시 영통구", "title": "보육교사(계약직) 채용", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "삼성복지재단 급여 기준", "dday": "12/21 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "12월 16일 등록된 수원 삼성SDS ICT수원센터 직장어린이집 보육교사(계약직) 채용 공고입니다.", "prov": ["경기"], "dist": ["수원"], "areas": [["경기", "수원"]], "nation": false, "posted": "2026-12-16"}, {"id": "h8", "role": "정교사", "brand": "한솔", "workplace": true, "region": "경기/서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 한솔", "org": "LG에너지솔루션 과천/서초 R&D캠퍼스 어린이집", "loc": "경기 과천시 / 서울 서초구", "title": "2027년 담임교사 채용 공고 (신입~경력 5년)", "cert": "보육교사 1~2급", "workTime": "종일 8시간", "pay": "한솔재단 급여 기준", "dday": "12/30 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "12월 16일 한솔어린이보육재단에 등록된 LG에너지솔루션 과천/서초 R&D캠퍼스 직장어린이집 2027년 담임교사 공고입니다.", "prov": ["경기", "서울"], "dist": ["안양·과천·의왕", "강남·서초"], "areas": [["경기", "안양·과천·의왕"], ["서울", "강남·서초"]], "nation": false, "posted": "2026-12-16"}, {"id": "h9", "role": "보조교사", "brand": "한솔", "workplace": true, "region": "서울", "hours": "4시간", "type": "work", "typeLabel": "직장어린이집 · 한솔", "org": "AJ어린이집", "loc": "서울 송파구", "title": "보조교사 · 대체교사 채용 공고", "cert": "보육교사 자격 소지자", "workTime": "보조 4시간 / 대체 8시간", "pay": "한솔재단 급여 기준", "dday": "12/31 마감", "source": "한솔어린이보육재단 · 송파육아종합", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "12월 16일 한솔어린이보육재단에 등록된 송파구 AJ 직장어린이집 보조교사·대체교사 채용 공고입니다.", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-16"}, {"id": "j47", "role": "정교사", "workplace": true, "region": "경기", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집", "org": "이케아 다기스(광명)어린이집", "loc": "경기 광명시", "title": "보육교사 채용 공고", "cert": "보육교사 1~2급", "workTime": "종일 8시간", "pay": "보육사업 지침 준용", "dday": "채용시까지", "source": "광명시육아종합지원센터", "url": "https://gmscc.or.kr/edu/community/job_list.asp", "desc": "12월 16일 광명시육아종합지원센터에 등록된 이케아 다기스(광명) 직장어린이집 보육교사 채용 공고입니다.", "prov": ["경기"], "dist": ["시흥·광명"], "areas": [["경기", "시흥·광명"]], "nation": false, "posted": "2026-12-16"}, {"id": "j48", "role": "정교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "구립포레온마음어린이집", "loc": "서울 강동구 둔촌동", "title": "담임교사(유아반/영아반) · 연장반보육교사 채용", "cert": "보육교사 1~2급", "workTime": "담임 8시간 / 연장반 4시간", "pay": "국공립 호봉 준용", "dday": "01/22 마감", "source": "송파구육아종합지원센터", "url": "https://www.spscc.or.kr/bbs/board.php?bo_table=s5_4_1&page=1", "desc": "12월 16일 등록된 강동구 둔촌동 구립포레온마음어린이집 담임·연장반 교사 채용 공고입니다.", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-16"}, {"id": "k23", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "공립병설유치원", "org": "서울영풍초등학교병설유치원", "loc": "서울 송파구", "title": "2027학년도 기간제교사 채용", "cert": "유치원 정교사 자격증", "workTime": "종일 8시간 (27.03~28.02)", "pay": "교육청 기간제 기준", "dday": "12/19 마감", "source": "서울교육일자리포털", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectSrchRecInfo.do?q_CurrPage=2", "desc": "송파구 서울영풍초등학교병설유치원 2027학년도 기간제교사(유치원 정교사) 1명 채용 공고입니다(12/19 16:00 마감).", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-16"}, {"id": "s15", "role": "보조교사", "brand": "삼성", "workplace": true, "region": "경기", "hours": "4시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "삼성SDI기흥어린이집", "loc": "경기 용인시 기흥구", "title": "오후보조교사(계약직) 채용", "cert": "보육교사 자격 소지자", "workTime": "오후 보조 4시간", "pay": "삼성복지재단 급여 기준", "dday": "12/27 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "용인 기흥구 삼성SDI기흥 직장어린이집 오후보조교사(계약직) 채용 공고입니다.", "prov": ["경기"], "dist": ["용인"], "areas": [["경기", "용인"]], "nation": false, "posted": "2026-12-16"}, {"id": "s16", "role": "대체교사", "brand": "삼성", "workplace": true, "region": "충남", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 삼성", "org": "천안삼성어린이집", "loc": "충남 천안시", "title": "출산&육아휴직 대체 보육교사 채용", "cert": "보육교사 2급 이상", "workTime": "종일 8시간", "pay": "삼성복지재단 급여 기준", "dday": "12/28 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "충남 천안삼성어린이집 출산&육아휴직 대체 보육교사 채용 공고입니다.", "prov": ["충남"], "dist": ["천안"], "areas": [["충남", "천안"]], "nation": false, "posted": "2026-12-16"}, {"id": "h10", "role": "정교사", "brand": "한솔", "workplace": true, "region": "경기", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 한솔", "org": "리틀포레스트직장어린이집(SK바이오사이언스)", "loc": "경기 성남시 분당구 판교", "title": "2027년 담임교사 채용 공고", "cert": "보육교사 1~2급 · 유치원 정교사", "workTime": "종일 8시간", "pay": "한솔재단 급여 기준", "dday": "12/31 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "12월 17일 한솔어린이보육재단에 등록된 판교 SK바이오사이언스 리틀포레스트 직장어린이집 2027년 담임교사 채용 공고입니다.", "prov": ["경기"], "dist": ["성남·분당·판교"], "areas": [["경기", "성남·분당·판교"]], "nation": false, "posted": "2026-12-17"}, {"id": "h11", "role": "정교사", "brand": "한솔", "workplace": true, "region": "서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 한솔", "org": "한세예스24어린이집", "loc": "서울 영등포구", "title": "27학년도 보육교사 채용 공고", "cert": "보육교사 1~2급", "workTime": "종일 8시간", "pay": "한솔재단 급여 기준", "dday": "12/27 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "영등포구 한세예스24 직장어린이집 2027학년도 보육교사 수시 채용 공고입니다.", "prov": ["서울"], "dist": ["영등포·구로"], "areas": [["서울", "영등포·구로"]], "nation": false, "posted": "2026-12-17"}, {"id": "h12", "role": "보조교사", "brand": "한솔", "workplace": true, "region": "서울", "hours": "8시간", "type": "work", "typeLabel": "직장어린이집 · 한솔", "org": "기아청계산어린이집", "loc": "서울 서초구", "title": "보조교사(8시간) 채용 공고", "cert": "보육교사 자격 소지자", "workTime": "종일 8시간", "pay": "한솔재단 급여 기준", "dday": "12/31 마감", "source": "한솔어린이보육재단", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "desc": "서초구 기아청계산 직장어린이집 보조교사(8시간) 수시 채용 공고입니다.", "prov": ["서울"], "dist": ["강남·서초"], "areas": [["서울", "강남·서초"]], "nation": false, "posted": "2026-12-17"}, {"id": "k24", "role": "정교사", "brand": "유치원", "kind": "kinder", "region": "서울", "hours": "8시간", "type": "private", "typeLabel": "사립유치원 · 정교사", "org": "세종베드로유치원", "loc": "서울 종로구 필운동", "title": "2027학년도 교육과정 담임교사 채용", "cert": "유치원 정교사 자격증", "workTime": "08:30~17:30", "pay": "월급제", "dday": "01/10 마감", "source": "바로쌤 · 서울교육", "url": "https://barossam.com/jobs/525423ac-9a6c-4af9-beea-675ebb562ba2", "desc": "종로구 세종베드로유치원 2027학년도 교육과정 담임교사 채용 공고입니다(이메일 sejong1475@daum.net 접수).", "prov": ["서울"], "dist": ["종로·용산"], "areas": [["서울", "종로·용산"]], "nation": false, "posted": "2026-12-17"}, {"id": "k25", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "경기", "hours": "4시간", "type": "public", "typeLabel": "공립유치원", "org": "시화유치원", "loc": "경기 시흥시 정왕동", "title": "계약제교원(시간강사) 채용 공고", "cert": "유치원 교원자격증", "workTime": "1일 5시간 (1/4~8, 1/19~20)", "pay": "교육청 시간강사 기준", "dday": "12/21 마감", "source": "경기도교육청", "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=69125", "desc": "시흥 시화유치원 1월 방과후 유아 수업 및 생활지도 계약제교원(시간강사) 채용 공고입니다.", "prov": ["경기"], "dist": ["시흥·광명"], "areas": [["경기", "시흥·광명"]], "nation": false, "posted": "2026-12-17"}, {"id": "k26", "role": "대체교사", "brand": "유치원", "kind": "kinder", "region": "경기", "hours": "6시간", "type": "public", "typeLabel": "공립유치원", "org": "포일사과나무유치원", "loc": "경기 의왕시", "title": "2027학년도 특수종일반 시간제기간제교사 채용", "cert": "유치원 특수교사 자격증 우대", "workTime": "계약직 6시간 (27.03~28.02)", "pay": "교육청 기간제 기준", "dday": "12/23 마감", "source": "바로쌤 · 경기교육", "url": "https://barossam.com/jobs/e7811319-2268-4604-b7e1-03a8cc4e4ce0", "desc": "의왕 포일사과나무유치원 2027학년도 특수종일반 시간제기간제교사 채용 공고입니다(apple2031@korea.kr).", "prov": ["경기"], "dist": ["안양·과천·의왕"], "areas": [["경기", "안양·과천·의왕"]], "nation": false, "posted": "2026-12-17"}, {"id": "j49", "role": "대체교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "육아종합지원센터", "org": "서울강서구육아종합지원센터", "loc": "서울 강서구 내발산동", "title": "센터 대체교사 5명 채용 공고", "cert": "보육교사 2급 이상", "workTime": "주 5일 09:00~18:00", "pay": "월급 228만 원 이상", "dday": "01/06 마감", "source": "고용24 · 강서구육아종합", "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=K120412612160011", "desc": "서울강서구육아종합지원센터 긴급대체교사 5명 채용 공고입니다.", "prov": ["서울"], "dist": ["강서·양천"], "areas": [["서울", "강서·양천"]], "nation": false, "posted": "2026-12-17"}, {"id": "s17", "role": "담임교사", "brand": "삼성", "kind": "workplace", "region": "경기", "hours": "8시간", "type": "workplace", "typeLabel": "삼성 · 직장어린이집", "org": "삼성전기어린이집", "loc": "경기 수원시 영통구", "title": "보육교사(27년 3월 임용-정규직·계약직)", "cert": "보육교사 자격증", "workTime": "주 5일 8시간 (27.03 임용)", "pay": "삼성어린이집 보수 기준", "dday": "12/30 마감", "source": "삼성복지재단", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "desc": "삼성전기어린이집 2027년 3월 임용 정규직·계약직 보육교사 수시 채용 공고입니다.", "prov": ["경기"], "dist": ["수원"], "areas": [["경기", "수원"]], "nation": false, "posted": "2026-12-17"}, {"id": "j50", "role": "담임교사", "region": "서울", "hours": "8시간", "type": "private", "typeLabel": "민간어린이집", "org": "상떼빌키즈어린이집", "loc": "서울 동작구 신대방제1동", "title": "0세 또는 1세반 담임교사 채용", "cert": "보육교사 2급 이상 (1급 우대)", "workTime": "주 5일 09:00~18:00", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "서울육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2369959&flag=Sl", "desc": "동작구 상떼빌키즈어린이집 0~1세반 담임교사 채용 공고입니다(sunn333@naver.com).", "prov": ["서울"], "dist": ["동작·관악"], "areas": [["서울", "동작·관악"]], "nation": false, "posted": "2026-12-17"}, {"id": "j51", "role": "담임교사", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "구립강동프레스티지원어린이집", "loc": "서울 강동구 천호제2동", "title": "27년을 함께 할 담임교사 00명 채용", "cert": "보육교사 2급 이상", "workTime": "주 5일 09:00~18:00", "pay": "보육교사 보수 기준", "dday": "12/31 마감", "source": "서울육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2369941&flag=Sl", "desc": "강동구립프레스티지원어린이집 2027학년도 담임교사 채용 공고입니다(hrgood4585@naver.com).", "prov": ["서울"], "dist": ["강동·송파"], "areas": [["서울", "강동·송파"]], "nation": false, "posted": "2026-12-17"}, {"id": "j52", "role": "담임·특수", "region": "서울", "hours": "8시간", "type": "public", "typeLabel": "국공립어린이집", "org": "구립 해나라어린이집", "loc": "서울 양천구 신월4동", "title": "담임교사·장애통합교사·보육도우미 채용", "cert": "보육교사 2급 · 특수자격(통합)", "workTime": "8시간 (도우미 6시간)", "pay": "보육사업 지침 준용", "dday": "12/30 마감", "source": "서울육아종합지원센터", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2369942&flag=Sl", "desc": "양천구 구립 해나라어린이집 2027년 3월 근무 담임·장애통합교사 채용 공고입니다(hihizuc@nate.com).", "prov": ["서울"], "dist": ["강서·양천"], "areas": [["서울", "강서·양천"]], "nation": false, "posted": "2026-12-17"}, {"id": "j53", "role": "연장반", "region": "세종", "hours": "4시간", "type": "public", "typeLabel": "국공립어린이집", "org": "은가비어린이집", "loc": "세종특별자치시 아름동", "title": "연장보육 전담교사 채용", "cert": "보육교사 2급 이상", "workTime": "오후 연장보육 전담", "pay": "보육사업 지침 준용", "dday": "12/31 마감", "source": "세종육아종합지원센터", "url": "https://sejong.childcare.go.kr/ccef/job/JobOfferSl.jsp?JOSEQ=2369845&flag=Sl", "desc": "세종 아름동 국공립 은가비어린이집 연장보육 전담교사 채용 공고입니다(dkdlakfn@hanmail.net).", "prov": ["세종"], "dist": ["새롬·아름"], "areas": [["세종", "새롬·아름"]], "nation": false, "posted": "2026-12-17"}, {"id": "k27", "role": "방과후·돌봄", "brand": "유치원", "kind": "kinder", "region": "경기", "hours": "6시간", "type": "public", "typeLabel": "공립유치원", "org": "능실유치원", "loc": "경기 수원시 권선구 호매실동", "title": "방과후 전담사 대체인력 채용 공고", "cert": "유치원 정교사 · 보육교사 1급 우대", "workTime": "계약직 6시간 (27.02.01~19)", "pay": "교육청 대체인력 기준", "dday": "12/21 마감", "source": "바로쌤 · 경기교육", "url": "https://barossam.com/jobs/8e7bddd3-2f06-4f4c-92e1-f346bfb1ba13", "desc": "수원 능실유치원 2월 방과후 전담사 대체인력 채용 공고입니다(ktk4527@korea.kr).", "prov": ["경기"], "dist": ["수원"], "areas": [["경기", "수원"]], "nation": false, "posted": "2026-12-17"}, {"id": "k28", "role": "방과후·돌봄", "brand": "유치원", "kind": "kinder", "region": "충북", "hours": "4시간", "type": "public", "typeLabel": "병설유치원", "org": "석교초등학교병설유치원", "loc": "충북 청주시", "title": "겨울방학 중 방과후과정 강사 채용", "cert": "유치원 정교사 자격증", "workTime": "1일 4시간 (12/28~2/19)", "pay": "교육청 방과후 강사 기준", "dday": "12/18 마감", "source": "충북교육청", "url": "https://www.cbe.go.kr/mpool/na/ntt/selectNttInfo.do?mi=12127&nttSn=1584454", "desc": "청주 석교초병설유치원 겨울방학 방과후과정 강사 채용 공고입니다(방문 접수, 12/18 10:00 마감).", "prov": ["충북"], "dist": ["청주"], "areas": [["충북", "청주"]], "nation": false, "posted": "2026-12-17"}, {"id": "k29", "role": "방과후·돌봄", "brand": "유치원", "kind": "kinder", "region": "제주", "hours": "기간제", "type": "public", "typeLabel": "공립유치원", "org": "동원유치원", "loc": "제주특별자치도 제주시", "title": "2027학년도 방과후교사 5명 채용 공고", "cert": "유치원 교원자격증", "workTime": "계약직 (27.03~28.02)", "pay": "교육청 기간제 기준", "dday": "12/24 마감", "source": "제주특별자치도교육청", "url": "https://www.jje.go.kr/board/view.jje?boardId=BBS_0000985&dataSid=1490084", "desc": "제주 동원유치원 2027학년도 방과후교사 5명 채용 공고입니다(방문 접수).", "prov": ["제주"], "dist": ["제주시"], "areas": [["제주", "제주시"]], "nation": false, "posted": "2026-12-17"}, {"id": "j8", "role": "돌봄·프리랜서", "region": "전국", "hours": "자유·단기", "type": "care", "typeLabel": "방문 놀이·돌봄", "org": "째깍악어 · 자란다", "loc": "전국 (원하는 지역 선택)", "title": "자격증 보유 방문 놀이·학습 선생님 (프리랜서)", "cert": "유치원 정교사 · 보육교사 우대", "workTime": "원하는 요일·시간 직접 선택", "pay": "시급 15,000원~ (주급 정산)", "dday": "상시모집", "source": "째깍캠퍼스", "desc": "담임 업무나 고정 출퇴근 없이 내가 가능한 시간에만 아이들을 만나는 프리랜서 트랙이에요.", "prov": [], "dist": [], "areas": [], "nation": true, "posted": "2026-12-17"}], "PROVINCES": ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"], "DISTRICTS": {"서울": ["강남·서초", "강동·송파", "강서·양천", "동작·관악", "마포·서대문·은평", "종로·용산", "성동·광진", "노원·도봉", "영등포·구로", "중랑·동대문·성북"], "부산": ["북구", "해운대·수영", "부산진·동래", "사상·사하"], "대구": ["수성·달서", "중구·동구", "달성·군위"], "인천": ["연수·송도", "남동", "계양", "미추홀", "부평·서구"], "광주": ["광산", "서구·남구", "북구·동구"], "대전": ["서구·유성", "중구·동구", "대덕"], "울산": ["남구·중구", "울주"], "세종": ["새롬·아름", "도담·한솔", "조치원·전의"], "경기": ["성남·분당·판교", "수원", "용인", "화성", "안양·과천·의왕", "시흥·광명", "하남·위례", "남양주·구리", "평택", "이천"], "강원": ["원주", "춘천", "강릉·영월"], "충북": ["청주", "충주·제천"], "충남": ["천안", "아산", "당진·서산", "논산·공주"], "전북": ["전주·완산", "익산·군산"], "전남": ["광양", "목포·여수", "순천·나주"], "경북": ["포항", "영주", "구미·경산"], "경남": ["창원·김해", "거제·통영", "진주·양산"], "제주": ["제주시", "서귀포"]}, "SITES": [{"name": "서울교육일자리포털", "cat": "edu", "region": "서울", "url": "https://work.sen.go.kr/", "note": "서울 유치원·기간제·교육공무직 채용 통합 검색"}, {"name": "부산광역시교육청 학교인력채용", "cat": "edu", "region": "부산", "url": "https://www.pen.go.kr/main/na/ntt/selectNttList.do?bbsId=2364&mi=30367", "note": "기간제교사·강사·교육공무직 공고 게시판"}, {"name": "대구 학교인력풀센터 구인 게시판", "cat": "edu", "region": "대구", "url": "https://www.dge.go.kr/edupool/hm/job/selectJobOfferList.do", "note": "기간제교원·단기 강사 구인 + 인력풀 등록"}, {"name": "인천광역시교육청 채용공고", "cat": "edu", "region": "인천", "url": "https://www.ice.go.kr/ice/na/ntt/selectAllNttList.do", "note": "채용공고·기간제교원 사전공개·인력풀 구직"}, {"name": "전남광주통합특별시교육청 (광주권)", "cat": "edu", "region": "광주", "url": "https://www.jge.go.kr/", "note": "2026.7.1 전남·광주 교육청 통합 — 대표 누리집 채용정보"}, {"name": "대전광역시교육청 학교인력 채용공고", "cat": "edu", "region": "대전", "url": "https://www.dje.go.kr/boardCnts/list.do?boardID=54&m=030202&s=dje", "note": "정보마당 > 구인·구직 > 학교인력 채용공고"}, {"name": "울산광역시교육청", "cat": "edu", "region": "울산", "url": "https://www.use.go.kr/", "note": "채용/시험 정보 — 학교인력 채용 공고"}, {"name": "세종특별자치시교육청 구인", "cat": "edu", "region": "세종", "url": "https://www.sje.go.kr/sje/na/ntt/selectNttList.do?bbsId=108&mi=52132", "note": "새소식·인사·채용 > 구인 (유치원 포함)"}, {"name": "경기도교육청 채용공고", "cat": "edu", "region": "경기", "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancList.do", "note": "유치원·초·중등 기간제 및 교육공무직 공고"}, {"name": "강원특별자치도교육청 구인", "cat": "edu", "region": "강원", "url": "https://www.gwe.go.kr/main/bbs/list.do?key=bTIzMDcyMTA1ODU2MzM%3D", "note": "채용정보 > 학교인력채용 > 구인 게시판"}, {"name": "충북교육청 인력풀", "cat": "edu", "region": "충북", "url": "https://www.cbe.go.kr/mpool/na/ntt/selectNttList.do", "note": "충북 기간제교원·방과후 강사 인력풀 공고"}, {"name": "충청남도교육청 채용공고", "cat": "edu", "region": "충남", "url": "https://www.cne.go.kr", "note": "정보마당 > 채용공고 (유치원 기간제·방과후 분류)"}, {"name": "전라북도교육청", "cat": "edu", "region": "전북", "url": "https://www.jbe.go.kr", "note": "채용정보 — 기간제교원·교육공무직 공고"}, {"name": "전남광주통합특별시교육청 (전남권)", "cat": "edu", "region": "전남", "url": "https://www.jge.go.kr/", "note": "2026.7.1 통합 — 전남 지역 학교 채용공고 함께 게시"}, {"name": "경상북도교육청", "cat": "edu", "region": "경북", "url": "https://www.gbe.kr", "note": "채용정보 — 유치원·기간제·교육공무직 공고"}, {"name": "경남교육청 구인·구직포털", "cat": "edu", "region": "경남", "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentList.do", "note": "기간제교원·강사·교육공무직 통합 공고"}, {"name": "제주특별자치도교육청 채용공고", "cat": "edu", "region": "제주", "url": "https://www.jje.go.kr/board/list.jje?boardId=BBS_0000985", "note": "유치원 방과후·기간제 교원 채용 게시판"}, {"name": "중앙육아종합지원센터 인력뱅크", "cat": "care", "region": "전국", "url": "https://central.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "전국 어린이집 구인 공고 — 보육통합정보시스템"}, {"name": "서울육아종합지원센터 인력뱅크", "cat": "care", "region": "서울", "url": "https://seoul.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "부산육아종합지원센터 인력뱅크", "cat": "care", "region": "부산", "url": "https://busan.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "대구육아종합지원센터 인력뱅크", "cat": "care", "region": "대구", "url": "https://daegu.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "인천육아종합지원센터 인력뱅크", "cat": "care", "region": "인천", "url": "https://incheon.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "광주육아종합지원센터 인력뱅크", "cat": "care", "region": "광주", "url": "https://gwangju.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "대전육아종합지원센터 인력뱅크", "cat": "care", "region": "대전", "url": "https://daejeon.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "울산육아종합지원센터 인력뱅크", "cat": "care", "region": "울산", "url": "https://ulsan.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "세종육아종합지원센터 인력뱅크", "cat": "care", "region": "세종", "url": "https://sejong.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "경기육아종합지원센터 인력뱅크", "cat": "care", "region": "경기", "url": "https://gyeonggi.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "강원육아종합지원센터 인력뱅크", "cat": "care", "region": "강원", "url": "https://gangwon.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "충북육아종합지원센터 인력뱅크", "cat": "care", "region": "충북", "url": "https://chungbuk.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "충남육아종합지원센터 인력뱅크", "cat": "care", "region": "충남", "url": "https://chungnam.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "전북육아종합지원센터 인력뱅크", "cat": "care", "region": "전북", "url": "https://jeonbuk.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "전남육아종합지원센터 인력뱅크", "cat": "care", "region": "전남", "url": "https://jeonnam.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "경북육아종합지원센터 인력뱅크", "cat": "care", "region": "경북", "url": "https://gyeongbuk.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "경남육아종합지원센터 인력뱅크", "cat": "care", "region": "경남", "url": "https://gyeongnam.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "제주육아종합지원센터 인력뱅크", "cat": "care", "region": "제주", "url": "https://jeju.childcare.go.kr/ccef/job/JobOfferSlPL.jsp?flag=SlPL", "note": "관내 어린이집 담임·보조·연장·대체교사 공고"}, {"name": "삼성복지재단 어린이집 채용", "cat": "found", "region": "전국", "url": "https://www.samsungwelfare.org/html/welfare/nursery/recruit.asp", "note": "삼성어린이집(직장) 보육교사·보조·대체교사"}, {"name": "한솔어린이보육재단 채용", "cat": "found", "region": "전국", "url": "https://docu.hansolhope.or.kr/recruit/index.do", "note": "한솔 직장어린이집 담임·보조·대체교사 수시채용"}, {"name": "푸르니보육지원재단 채용", "cat": "found", "region": "전국", "url": "https://recruit.puruni.com/recruit/main", "note": "푸르니·국공립위탁 어린이집 평교사·기간제"}, {"name": "모아맘보육재단 채용", "cat": "found", "region": "전국", "url": "https://recruit.moamom.com", "note": "전국 69개원 위탁 — 정기채용·결원 수시채용"}, {"name": "바로쌤", "cat": "portal", "region": "전국", "url": "https://barossam.com", "note": "유치원·어린이집 교사 채용 공고 모음"}, {"name": "키드키즈 구인구직", "cat": "portal", "region": "전국", "url": "https://job.kidkids.net", "note": "유아교육 전문 구인구직 — 지역·직종 검색"}, {"name": "꼬망세 구인구직", "cat": "portal", "region": "전국", "url": "https://job.edupre.co.kr/recruit/", "note": "어린이집·유치원 채용정보 — 17개 시·도 검색"}, {"name": "킨더잡", "cat": "portal", "region": "전국", "url": "https://www.kinderjob.co.kr", "note": "전국 유치원·어린이집·영어유치원 교사 구인"}, {"name": "고용24", "cat": "portal", "region": "전국", "url": "https://www.work24.go.kr", "note": "정부 통합 취업포털 — 육아종합지원센터·학교 공고 포함"}]};
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var JOBS = DATA.JOBS;
+  var PROVINCES = DATA.PROVINCES;
+  var DISTRICTS = DATA.DISTRICTS;
+  var SITES = DATA.SITES;
+  var STATIC_HOST = /(^|\.)github\.io$/i.test(location.hostname);
+
+  var state = {
+    role: 'all',
+    prov: 'all',
+    dist: 'all',
+    hours: 'all',
+    brand: 'all',
+    view: 'list',
+    sort: 'deadline',
+    q: '',
+    siteCat: 'all',
+    siteRegion: 'all',
+    siteQ: '',
+    subView: 'match',
+    toolView: 'career',
+    certs: ['kinder', 'care2'],
+    gap: 'no',
+    exp3: false,
+    modalId: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function md(dateStr) { return dateStr.slice(5).replace('-', '/'); }
+  function today() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  function parseYmd(s) {
+    var p = String(s).split('-');
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+
+  /* =========================================================
+     공고 목록
+     ========================================================= */
+
+  function deadlineKey(dday) {
+    if (!dday) return null;
+    if (/수시|채용시|상시|협의|월 수시|월말/.test(dday)) return null;
+    var m = String(dday).match(/(\d{1,2})\/(\d{1,2})/);
+    if (!m) return null;
+    var mm = Number(m[1]);
+    var dd = Number(m[2]);
+    if (!mm || !dd) return null;
+    var year = mm >= 7 ? 2026 : 2027;
+    return year * 10000 + mm * 100 + dd;
+  }
+
+  function jobHaystack(j) {
+    return [
+      j.org, j.title, j.loc, j.cert, j.workTime, j.source, j.desc, j.role,
+      j.typeLabel, j.brand || '', j.pay, j.region
+    ].join(' ').toLowerCase();
+  }
+
+  function queryTokens() {
+    return state.q.trim().toLowerCase().split(/\s+/).filter(function (t) { return t.length > 0; });
+  }
+
+  function matchesText(j, tokens) {
+    if (!tokens.length) return true;
+    var hay = jobHaystack(j);
+    for (var i = 0; i < tokens.length; i++) {
+      if (hay.indexOf(tokens[i]) < 0) return false;
+    }
+    return true;
+  }
+
+  function matchesProvince(j) {
+    if (state.prov === 'all') return true;
+    if (j.nation) return true;
+    return j.prov.indexOf(state.prov) >= 0;
+  }
+
+  function matchesDistrict(j) {
+    if (state.dist === 'all') return true;
+    if (j.nation) return true;
+    for (var i = 0; i < j.areas.length; i++) {
+      if (j.areas[i][0] === state.prov && j.areas[i][1] === state.dist) return true;
+    }
+    return false;
+  }
+
+  function matchesRole(j) {
+    if (state.role === 'all') return true;
+    if (state.role === '직장어린이집') return !!j.workplace;
+    if (state.role === '유치원') return j.kind === 'kinder';
+    return j.role === state.role;
+  }
+
+  function baseFiltered() {
+    var tokens = queryTokens();
+    return JOBS.filter(function (j) {
+      if (!matchesRole(j)) return false;
+      if (state.hours !== 'all' && j.hours !== state.hours) return false;
+      if (state.brand !== 'all' && j.brand !== state.brand) return false;
+      return matchesText(j, tokens);
+    });
+  }
+
+  function filteredJobs() {
+    var list = baseFiltered().filter(function (j) {
+      return matchesProvince(j) && matchesDistrict(j);
+    });
+    if (state.sort === 'latest') {
+      list.sort(function (a, b) {
+        if (a.posted !== b.posted) return a.posted < b.posted ? 1 : -1;
+        var ka = deadlineKey(a.dday);
+        var kb = deadlineKey(b.dday);
+        if (ka === null && kb === null) return 0;
+        if (ka === null) return 1;
+        if (kb === null) return -1;
+        return ka - kb;
+      });
+    } else {
+      list.sort(function (a, b) {
+        var ka = deadlineKey(a.dday);
+        var kb = deadlineKey(b.dday);
+        if (ka === null && kb === null) {
+          return a.posted < b.posted ? 1 : (a.posted > b.posted ? -1 : 0);
+        }
+        if (ka === null) return 1;
+        if (kb === null) return -1;
+        if (ka !== kb) return ka - kb;
+        return a.posted < b.posted ? 1 : -1;
+      });
+    }
+    return list;
+  }
+
+  function badgeClass(t) {
+    if (t === 'public') return 'b-public';
+    if (t === 'private') return 'b-private';
+    if (t === 'care') return 'b-care';
+    if (t === 'work') return 'b-care';
+    return 'b-soft';
+  }
+
+  function isSoon(j) {
+    var k = deadlineKey(j.dday);
+    if (k === null) return false;
+    var mm = Math.floor((k % 10000) / 100);
+    var dd = k % 100;
+    var year = Math.floor(k / 10000);
+    var target = new Date(year, mm - 1, dd);
+    var diff = Math.round((target - today()) / 86400000);
+    return diff >= 0 && diff <= 2;
+  }
+
+  function makeJobCard(j) {
+    var saved = localStorage.getItem('star_' + j.id) === '1';
+    var el = document.createElement('div');
+    el.className = 'card job-card';
+    el.innerHTML =
+      '<div class="job-top">' +
+        '<div class="badges">' +
+          '<span class="badge ' + badgeClass(j.type) + '">' + esc(j.typeLabel) + '</span>' +
+          '<span class="badge b-soft">' + esc(j.role) + '</span>' +
+        '</div>' +
+        '<span class="dday' + (isSoon(j) ? ' soon' : '') + '">' + esc(j.dday) + '</span>' +
+      '</div>' +
+      '<h3 class="job-title">' + esc(j.title) + '</h3>' +
+      '<div class="job-org">' + esc(j.org) + ' · ' + esc(j.loc) + '</div>' +
+      '<div class="summary-3">' +
+        '<div><span class="lbl">자격</span><span class="val">' + esc(j.cert) + '</span></div>' +
+        '<div><span class="lbl">근무</span><span class="val">' + esc(j.workTime) + '</span></div>' +
+        '<div><span class="lbl">급여</span><span class="val">' + esc(j.pay) + '</span></div>' +
+      '</div>' +
+      '<div class="job-foot">' +
+        '<span class="src">' + esc(j.source) + ' · 등록 ' + esc(md(j.posted)) + '</span>' +
+        '<button class="star-btn' + (saved ? ' saved' : '') + '">' + (saved ? '★ 스크랩됨' : '☆ 스크랩') + '</button>' +
+      '</div>';
+    el.querySelector('.star-btn').addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      toggleStar(j.id);
+    });
+    el.addEventListener('click', function () { openModal(j.id); });
+    return el;
+  }
+
+  function toggleStar(id) {
+    if (localStorage.getItem('star_' + id) === '1') localStorage.removeItem('star_' + id);
+    else localStorage.setItem('star_' + id, '1');
+    renderJobs();
+    renderSaved();
+  }
+
+  function renderRoleChips() {
+    var counts = {};
+    var tokens = queryTokens();
+    JOBS.forEach(function (j) {
+      if (state.hours !== 'all' && j.hours !== state.hours) return;
+      if (state.brand !== 'all' && j.brand !== state.brand) return;
+      if (!matchesText(j, tokens)) return;
+      counts.all = (counts.all || 0) + 1;
+      if (j.workplace) counts['직장어린이집'] = (counts['직장어린이집'] || 0) + 1;
+      if (j.kind === 'kinder') counts['유치원'] = (counts['유치원'] || 0) + 1;
+      counts[j.role] = (counts[j.role] || 0) + 1;
+    });
+    var chips = $('roleChips').querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      var key = chips[i].getAttribute('data-role');
+      var label = chips[i].getAttribute('data-label') || chips[i].textContent.replace(/\s*\d+$/, '');
+      if (!chips[i].getAttribute('data-label')) chips[i].setAttribute('data-label', label);
+      chips[i].innerHTML = esc(label) + ' <span class="cnt">' + (counts[key] || 0) + '</span>';
+    }
+  }
+
+  function renderProvinceChips() {
+    var host = $('provChips');
+    var tokens = queryTokens();
+    var counts = {};
+    var total = 0;
+    JOBS.forEach(function (j) {
+      if (!matchesRole(j)) return;
+      if (state.hours !== 'all' && j.hours !== state.hours) return;
+      if (state.brand !== 'all' && j.brand !== state.brand) return;
+      if (!matchesText(j, tokens)) return;
+      total++;
+      if (j.nation) {
+        PROVINCES.forEach(function (p) { counts[p] = (counts[p] || 0) + 1; });
+      } else {
+        j.prov.forEach(function (p) { counts[p] = (counts[p] || 0) + 1; });
+      }
+    });
+    var html = '<button class="chip' + (state.prov === 'all' ? ' active' : '') + '" data-prov="all">전국 <span class="cnt">' + total + '</span></button>';
+    PROVINCES.forEach(function (p) {
+      html += '<button class="chip' + (state.prov === p ? ' active' : '') + '" data-prov="' + esc(p) + '">' +
+        esc(p) + ' <span class="cnt">' + (counts[p] || 0) + '</span></button>';
+    });
+    host.innerHTML = html;
+    var btns = host.querySelectorAll('.chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var p = this.getAttribute('data-prov');
+        state.prov = p;
+        state.dist = 'all';
+        renderJobs();
+      });
+    }
+  }
+
+  function renderDistrictChips() {
+    var box = $('districtBox');
+    var host = $('districtChips');
+    if (state.prov === 'all') {
+      box.classList.remove('show');
+      host.innerHTML = '';
+      return;
+    }
+    box.classList.add('show');
+    $('districtLabel').textContent = state.prov + ' 세부 지역';
+    var list = DISTRICTS[state.prov] || [];
+    var tokens = queryTokens();
+    var counts = {};
+    var provTotal = 0;
+    JOBS.forEach(function (j) {
+      if (!matchesRole(j)) return;
+      if (state.hours !== 'all' && j.hours !== state.hours) return;
+      if (state.brand !== 'all' && j.brand !== state.brand) return;
+      if (!matchesText(j, tokens)) return;
+      if (!j.nation && j.prov.indexOf(state.prov) < 0) return;
+      provTotal++;
+      list.forEach(function (d) {
+        var hit = j.nation;
+        if (!hit) {
+          for (var i2 = 0; i2 < j.areas.length; i2++) {
+            if (j.areas[i2][0] === state.prov && j.areas[i2][1] === d) { hit = true; break; }
+          }
+        }
+        if (hit) counts[d] = (counts[d] || 0) + 1;
+      });
+    });
+    var html = '<button class="chip' + (state.dist === 'all' ? ' active' : '') + '" data-dist="all">' +
+      esc(state.prov) + ' 전체 <span class="cnt">' + provTotal + '</span></button>';
+    list.forEach(function (d) {
+      html += '<button class="chip' + (state.dist === d ? ' active' : '') + '" data-dist="' + esc(d) + '">' +
+        esc(d) + ' <span class="cnt">' + (counts[d] || 0) + '</span></button>';
+    });
+    host.innerHTML = html;
+    var btns = host.querySelectorAll('.chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        state.dist = this.getAttribute('data-dist');
+        renderJobs();
+      });
+    }
+  }
+
+  /* ---------- 시·도 지도 ---------- */
+  var MAP_BOXES = {
+    '인천': [58, 96, 58, 42],
+    '서울': [126, 88, 62, 46],
+    '경기': [58, 146, 200, 96],
+    '강원': [286, 74, 124, 88],
+    '충북': [286, 172, 100, 62],
+    '충남': [110, 250, 112, 58],
+    '세종': [236, 252, 46, 32],
+    '대전': [236, 290, 52, 34],
+    '전북': [140, 316, 92, 60],
+    '경북': [330, 244, 130, 86],
+    '대구': [350, 336, 66, 40],
+    '울산': [430, 336, 58, 40],
+    '광주': [56, 350, 62, 34],
+    '전남': [96, 386, 112, 66],
+    '경남': [286, 386, 104, 60],
+    '부산': [400, 386, 58, 42],
+    '제주': [62, 456, 96, 34]
+  };
+
+  function renderMap(list) {
+    var counts = {};
+    PROVINCES.forEach(function (p) { counts[p] = 0; });
+    list.forEach(function (j) {
+      if (j.nation) {
+        PROVINCES.forEach(function (p) { counts[p] += 1; });
+      } else {
+        j.prov.forEach(function (p) { if (counts[p] !== undefined) counts[p] += 1; });
+      }
+    });
+    var max = 1;
+    PROVINCES.forEach(function (p) { if (counts[p] > max) max = counts[p]; });
+
+    var html = '';
+    PROVINCES.forEach(function (p) {
+      var b = MAP_BOXES[p];
+      if (!b) return;
+      var ratio = counts[p] / max;
+      var fill = 'var(--primary)';
+      var op = counts[p] === 0 ? 0.05 : 0.12 + ratio * 0.68;
+      var active = state.prov === p;
+      html += '<g class="prov-cell" data-prov="' + esc(p) + '">' +
+        '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="9" ' +
+        'fill="' + fill + '" fill-opacity="' + op.toFixed(2) + '" ' +
+        'stroke="' + (active ? 'var(--accent)' : 'var(--primary)') + '" stroke-opacity="' + (active ? 1 : 0.35) + '" ' +
+        'stroke-width="' + (active ? 2.5 : 1.2) + '"/>' +
+        '<text x="' + (b[0] + b[2] / 2) + '" y="' + (b[1] + b[3] / 2 - 2) + '" text-anchor="middle" ' +
+        'font-size="11.5" font-weight="700" fill="var(--ink)">' + esc(p) + '</text>' +
+        '<text x="' + (b[0] + b[2] / 2) + '" y="' + (b[1] + b[3] / 2 + 12) + '" text-anchor="middle" ' +
+        'font-size="10" fill="var(--ink-2)">' + counts[p] + '</text>' +
+        '</g>';
+    });
+    var host = $('mapCells');
+    host.innerHTML = html;
+    var cells = host.querySelectorAll('.prov-cell');
+    for (var i = 0; i < cells.length; i++) {
+      cells[i].addEventListener('click', function () {
+        var p = this.getAttribute('data-prov');
+        state.prov = (state.prov === p) ? 'all' : p;
+        state.dist = 'all';
+        state.view = 'list';
+        $('btnList').classList.add('active');
+        $('btnMap').classList.remove('active');
+        $('mapContainer').style.display = 'none';
+        renderJobs();
+      });
+    }
+  }
+
+  function renderJobs() {
+    var list = filteredJobs();
+    $('jobCount').textContent = list.length;
+
+    var cond = [];
+    cond.push(state.prov === 'all' ? '전국' : (state.dist === 'all' ? state.prov : state.prov + ' ' + state.dist));
+    cond.push(state.hours === 'all' ? '전체 시간' : state.hours);
+    if (state.brand !== 'all') cond.push(state.brand);
+    if (state.q.trim()) cond.push('“' + state.q.trim() + '”');
+    $('activeConditionLabel').textContent = cond.join(' · ');
+    $('sortHint').textContent = state.sort === 'deadline' ? '마감일이 가까운 순 (상시·수시는 맨 뒤)' : '새로 등록된 순';
+
+    var host = $('jobList');
+    host.innerHTML = '';
+    if (!list.length) {
+      host.innerHTML = '<div class="card empty-card">조건에 맞는 공고가 없어요.<br>검색어나 지역 필터를 넓혀 보세요.</div>';
+    } else {
+      list.forEach(function (j) { host.appendChild(makeJobCard(j)); });
+    }
+
+    renderProvinceChips();
+    renderDistrictChips();
+    renderRoleChips();
+    renderMap(list);
+  }
+
+  /* ---------- 검색 ---------- */
+  function bindSearch() {
+    var input = $('searchInput');
+    var clear = $('searchClear');
+    var hint = $('searchHint');
+    input.addEventListener('input', function () {
+      state.q = input.value;
+      if (input.value) clear.classList.add('show');
+      else clear.classList.remove('show');
+      var tokens = queryTokens();
+      if (tokens.length > 1) {
+        hint.textContent = '“' + tokens.join('” + “') + '” 를 모두 포함한 공고만 보여드려요';
+        hint.classList.add('show');
+      } else {
+        hint.classList.remove('show');
+      }
+      renderJobs();
+      renderSaved();
+    });
+    clear.addEventListener('click', function () {
+      input.value = '';
+      state.q = '';
+      clear.classList.remove('show');
+      hint.classList.remove('show');
+      renderJobs();
+      renderSaved();
+      input.focus();
+    });
+  }
+
+  /* ---------- 모달 ---------- */
+  function openModal(id) {
+    var j = null;
+    for (var i = 0; i < JOBS.length; i++) if (JOBS[i].id === id) j = JOBS[i];
+    if (!j) return;
+    state.modalId = id;
+    $('mBadges').innerHTML = '<span class="badge ' + badgeClass(j.type) + '">' + esc(j.typeLabel) + '</span>' +
+      '<span class="badge b-soft">' + esc(j.source) + '</span>';
+    $('mTitle').textContent = j.title;
+    $('mOrg').textContent = j.org + ' · ' + j.loc + ' · ' + j.dday;
+    $('mSummary').innerHTML =
+      '<div><span class="lbl">자격</span><span class="val">' + esc(j.cert) + '</span></div>' +
+      '<div><span class="lbl">근무</span><span class="val">' + esc(j.workTime) + '</span></div>' +
+      '<div><span class="lbl">급여</span><span class="val">' + esc(j.pay) + '</span></div>' +
+      '<div><span class="lbl">등록</span><span class="val">' + esc(j.posted) + ' · ' + esc(j.region) + '</span></div>';
+    $('mDesc').textContent = j.desc;
+    var s = localStorage.getItem('star_' + id) === '1';
+    var sb = $('mStarBtn');
+    sb.className = 'star-btn' + (s ? ' saved' : '');
+    sb.textContent = s ? '★ 스크랩됨' : '☆ 스크랩';
+    var link = $('mPromptLink');
+    if (j.url) {
+      link.style.display = '';
+      link.href = j.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = '원문 채용공고 열기 ↗';
+    } else if (STATIC_HOST) {
+      link.style.display = 'none';
+    } else {
+      link.style.display = '';
+      link.href = 'prompt:루나놀이터 전국 채용 공고 한눈에 미니앱에서 본 공고와 비슷한 실제 채용 공고 더 찾아줘.';
+      link.removeAttribute('target');
+      link.textContent = '비슷한 실제 공고 찾기';
+    }
+    $('jobModal').classList.add('open');
+  }
+
+  function bindModal() {
+    $('closeModal').addEventListener('click', function () { $('jobModal').classList.remove('open'); });
+    $('jobModal').addEventListener('click', function (e) {
+      if (e.target.id === 'jobModal') $('jobModal').classList.remove('open');
+    });
+    $('mStarBtn').addEventListener('click', function () {
+      if (!state.modalId) return;
+      toggleStar(state.modalId);
+      openModal(state.modalId);
+    });
+  }
+
+  /* =========================================================
+     대체교사 매칭
+     ========================================================= */
+
+  var INITIAL = (window.initialData && typeof window.initialData === 'object') ? window.initialData : null;
+
+  var sub = {
+    server: null,          // true: 백엔드 저장, false: 이 화면에서만(체험)
+    openings: [],
+    teachers: [],
+    samples: false,
+    cal: { op: null, tc: null },
+    sel: { op: [], tc: [] },
+    cert: { op: '자격 무관', tc: ['자격 무관'] }
+  };
+
+  function sampleSubData() {
+    var base = today().getTime();
+    function d(n) { return ymd(new Date(base + n * 86400000)); }
+    return {
+      openings: [
+        { id: 'sample-o1', org: '분당 햇살어린이집', prov: '경기', dist: '성남·분당·판교',
+          dates: [d(1), d(2), d(3)], hours: '08:30~17:30 (종일)', pay: '일당 10만원',
+          cert: '보육교사 2급 이상', contact: '', memo: '1세반 담임 결원 대체 인력 (예시)', sample: true },
+        { id: 'sample-o2', org: '판교 푸른숲유치원', prov: '경기', dist: '성남·분당·판교',
+          dates: [d(2), d(5)], hours: '오전 4시간', pay: '시급 12,570원',
+          cert: '유치원 정교사', contact: '', memo: '방학 중 오전 보조 (예시)', sample: true }
+      ],
+      teachers: [
+        { id: 'sample-t1', name: '김선생님 (분당)', prov: '경기', dist: '성남·분당·판교',
+          dates: [d(1), d(2), d(4)], certs: ['보육교사 2급 이상'], hours: '오전 4시간',
+          contact: '', memo: '주 3일까지 가능 (예시)', sample: true },
+        { id: 'sample-t2', name: '이선생님 (판교)', prov: '경기', dist: '성남·분당·판교',
+          dates: [d(2), d(3)], certs: ['유치원 정교사'], hours: '종일 가능',
+          contact: '', memo: '방학 기간 대체 가능 (예시)', sample: true }
+      ]
+    };
+  }
+
+  function applySubPayload(payload) {
+    var data = payload || {};
+    sub.openings = Array.isArray(data.openings) ? data.openings : [];
+    sub.teachers = Array.isArray(data.teachers) ? data.teachers : [];
+  }
+
+  function loadLocalSubs() {
+    sub.openings = [];
+    sub.teachers = [];
+    var i;
+    for (i = 0; i < localStorage.length; i++) {
+      var key = localStorage.key(i);
+      if (!key) continue;
+      if (key.indexOf('subLocal.op.') === 0) {
+        try { sub.openings.push(JSON.parse(localStorage.getItem(key))); } catch (e) {}
+      } else if (key.indexOf('subLocal.tc.') === 0) {
+        try { sub.teachers.push(JSON.parse(localStorage.getItem(key))); } catch (e) {}
+      }
+    }
+    sub.samples = false;
+    if (!sub.openings.length && !sub.teachers.length) {
+      var s = sampleSubData();
+      sub.openings = s.openings;
+      sub.teachers = s.teachers;
+      sub.samples = true;
+    }
+  }
+
+  function sortPosts(list) {
+    return list.slice().sort(function (a, b) {
+      if (a.sample && !b.sample) return 1;
+      if (b.sample && !a.sample) return -1;
+      var ca = a.created_at || '';
+      var cb = b.created_at || '';
+      if (ca === cb) return 0;
+      return ca < cb ? 1 : -1;
+    });
+  }
+
+  function setMode(server) {
+    sub.server = server;
+    var banner = $('subModeBanner');
+    var text = $('subModeText');
+    var tiny = $('subModeTiny');
+    var foot = $('subFootNote');
+    if (server === null) {
+      banner.classList.add('ok');
+      text.innerHTML = '<strong>저장 위치를 확인하고 있어요…</strong> 잠시만 기다려 주세요.';
+      tiny.textContent = '';
+      foot.textContent = '';
+    } else if (server) {
+      banner.classList.add('ok');
+      text.innerHTML = '<strong>이 화면에서 저장·공유됩니다.</strong> 등록한 구인과 가능 일정이 이 미니앱 서버에 저장되어, 같은 앱을 쓰는 선생님·원장님과 함께 매칭됩니다.';
+      tiny.textContent = '등록한 글은 이 앱을 보는 사람에게 보입니다. 연락처는 매칭된 상대에게만 알려 주세요.';
+      foot.textContent = '※ 글은 서버에 저장됩니다. 등록한 사람은 자기 글을 삭제할 수 있어요.';
+    } else {
+      banner.classList.remove('ok');
+      text.innerHTML = '<strong>체험 모드예요.</strong> 지금은 저장 서버가 연결되지 않아, 여기서 등록한 글은 이 기기의 브라우저에만 저장되고 다른 사람과는 공유되지 않아요.';
+      tiny.textContent = '아래 예시 데이터로 매칭 화면을 먼저 확인해 보세요.';
+      foot.textContent = '※ 등록한 내용은 이 브라우저에만 저장됩니다. 다른 사람에게는 보이지 않아요.';
+    }
+  }
+
+  function probeServer() {
+    if (INITIAL) {
+      applySubPayload(INITIAL);
+      sub.server = null;
+    }
+    if (STATIC_HOST) {
+      /* GitHub Pages 같은 정적 호스팅에는 저장 서버가 없어요 — 요청 없이 바로 이 기기 저장(체험) 모드로 */
+      setMode(false);
+      loadLocalSubs();
+      renderSub();
+      return;
+    }
+    fetch('api/substitutes', { headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        setMode(true);
+        applySubPayload(data);
+        sub.samples = false;
+        renderSub();
+      })
+      .catch(function () {
+        setMode(false);
+        loadLocalSubs();
+        renderSub();
+      });
+  }
+
+  /* ---------- 날짜 계산 ---------- */
+  function uniqueSortedDateList(list) {
+    var seen = {};
+    var out = [];
+    list.forEach(function (d) {
+      if (typeof d === 'string' && d.length === 10 && !seen[d]) {
+        seen[d] = true;
+        out.push(d);
+      }
+    });
+    out.sort();
+    return out;
+  }
+
+  function overlaps(a, b) {
+    var sa = {};
+    a.forEach(function (d) { sa[d] = true; });
+    return b.filter(function (d) { return sa[d]; }).sort();
+  }
+
+  function provCompatible(o, t) {
+    if (!o.prov || !t.prov) return true;
+    return o.prov === t.prov;
+  }
+
+  function certCompatible(o, t) {
+    if (!o.cert || o.cert === '자격 무관') return true;
+    var certs = Array.isArray(t.certs) ? t.certs : [];
+    if (!certs.length || certs.indexOf('자격 무관') >= 0) return true;
+    return certs.indexOf(o.cert) >= 0;
+  }
+
+  function computeMatches() {
+    var pairs = [];
+    sub.openings.forEach(function (o) {
+      sub.teachers.forEach(function (t) {
+        var ov = overlaps(o.dates, t.dates);
+        if (!ov.length) return;
+        pairs.push({ o: o, t: t, overlap: ov, prov: provCompatible(o, t), cert: certCompatible(o, t) });
+      });
+    });
+    pairs.sort(function (a, b) {
+      if (b.overlap.length !== a.overlap.length) return b.overlap.length - a.overlap.length;
+      var pa = (a.prov ? 1 : 0) + (a.cert ? 1 : 0);
+      var pb = (b.prov ? 1 : 0) + (b.cert ? 1 : 0);
+      return pb - pa;
+    });
+    return pairs;
+  }
+
+  function dateChipsHtml(dates, mutual) {
+    if (!dates || !dates.length) return '';
+    var html = '<div class="date-chips">';
+    dates.forEach(function (d) {
+      var isMutual = mutual && mutual.indexOf(d) >= 0;
+      html += '<span class="date-chip' + (isMutual ? ' mutual' : '') + '">' + esc(md(d)) + '</span>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function openingCardHtml(o, pairs) {
+    var mine = pairs.filter(function (p) { return p.o.id === o.id; }).length;
+    return '<div class="sub-card' + (o.sample ? '' : ' mine') + '" data-kind="opening" data-id="' + esc(o.id) + '">' +
+      '<div class="sub-head">' +
+        '<div>' +
+          '<div class="sub-who">' + esc(o.org) + (o.sample ? ' <span class="badge b-soft">예시</span>' : '') + '</div>' +
+          '<div class="sub-meta">' + esc(o.prov || '전국') + (o.dist ? ' · ' + esc(o.dist) : '') +
+            ' · ' + esc(o.hours || '시간 협의') + ' · ' + esc(o.pay || '급여 협의') + '</div>' +
+        '</div>' +
+        (o.sample ? '' : '<button class="del-btn" data-del="opening" data-id="' + esc(o.id) + '">삭제</button>') +
+      '</div>' +
+      dateChipsHtml(uniqueSortedDateList(o.dates || []), null) +
+      '<div class="sub-meta" style="margin-top:6px;">필요 자격 · ' + esc(o.cert || '자격 무관') +
+        ' <span class="badge b-care" style="margin-left:4px;">겹치는 매칭 ' + mine + '건</span></div>' +
+      (o.memo ? '<div class="sub-note">' + esc(o.memo) + '</div>' : '') +
+      (o.contact ? '<div class="sub-note">☎ ' + esc(o.contact) + '</div>' : '') +
+      '</div>';
+  }
+
+  function teacherCardHtml(t, pairs) {
+    var mine = pairs.filter(function (p) { return p.t.id === t.id; }).length;
+    var certs = Array.isArray(t.certs) ? t.certs.join(' · ') : '';
+    return '<div class="sub-card' + (t.sample ? '' : ' mine') + '" data-kind="teacher" data-id="' + esc(t.id) + '">' +
+      '<div class="sub-head">' +
+        '<div>' +
+          '<div class="sub-who">' + esc(t.name) + (t.sample ? ' <span class="badge b-soft">예시</span>' : '') + '</div>' +
+          '<div class="sub-meta">' + esc(t.prov || '전국') + (t.dist ? ' · ' + esc(t.dist) : '') +
+            (t.hours ? ' · ' + esc(t.hours) : '') + '</div>' +
+        '</div>' +
+        (t.sample ? '' : '<button class="del-btn" data-del="teacher" data-id="' + esc(t.id) + '">삭제</button>') +
+      '</div>' +
+      dateChipsHtml(uniqueSortedDateList(t.dates || []), null) +
+      '<div class="sub-meta" style="margin-top:6px;">자격 · ' + esc(certs || '자격 무관') +
+        ' <span class="badge b-care" style="margin-left:4px;">겹치는 매칭 ' + mine + '건</span></div>' +
+      (t.memo ? '<div class="sub-note">' + esc(t.memo) + '</div>' : '') +
+      (t.contact ? '<div class="sub-note">☎ ' + esc(t.contact) + '</div>' : '') +
+      '</div>';
+  }
+
+  function renderSub() {
+    var pairs = computeMatches();
+    var openings = sortPosts(sub.openings);
+    var teachers = sortPosts(sub.teachers);
+
+    $('matchCount').textContent = pairs.length;
+    $('openingCount').textContent = openings.length;
+    $('teacherCount').textContent = teachers.length;
+
+    if (!openings.length || !teachers.length) {
+      $('matchHint').textContent = !openings.length
+        ? '아직 등록된 원장 구인이 없어요. [원장 구인 등록]에서 필요한 날짜를 올려 보세요.'
+        : '아직 가능 일정을 올린 선생님이 없어요. [선생님 일정 등록]에서 날짜를 올려 보세요.';
+    } else {
+      $('matchHint').textContent = '날짜가 겹치는 구인과 선생님을 짝지어 보여드려요. 주황색 날짜가 서로 겹치는 날입니다.';
+    }
+
+    var matchHost = $('matchList');
+    if (!pairs.length) {
+      matchHost.innerHTML = '<div class="card empty-card">아직 날짜가 겹치는 구인·선생님 짝이 없어요.<br>등록된 날짜를 확인해 보세요.</div>';
+    } else {
+      var html = '';
+      pairs.forEach(function (p) {
+        var flags = '';
+        if (!p.prov) flags += '<span class="badge b-soft" style="margin-right:4px;">지역 다름</span>';
+        if (!p.cert) flags += '<span class="badge b-soft" style="margin-right:4px;">자격 확인</span>';
+        html += '<div class="match-card">' +
+          '<div class="match-pair"><span class="who">' + esc(p.o.org) + '</span>' +
+          '<span class="arrow">↔</span><span class="who">' + esc(p.t.name) + '</span></div>' +
+          '<div class="match-info">' + esc(p.o.prov || '전국') + ' / ' + esc(p.t.prov || '전국') +
+          ' · 겹치는 날 ' + p.overlap.length + '일 · ' + esc(p.o.hours || '시간 협의') + '</div>' +
+          dateChipsHtml(p.overlap, p.overlap) +
+          (flags ? '<div class="match-info" style="margin-top:6px;">' + flags + '</div>' : '') +
+          '</div>';
+      });
+      matchHost.innerHTML = html;
+    }
+
+    var opHost = $('openingList');
+    var tcHost = $('teacherList');
+    opHost.innerHTML = openings.length ? '' : '<div class="card empty-card">등록된 구인이 없어요.</div>';
+    openings.forEach(function (o) {
+      var d = document.createElement('div');
+      d.innerHTML = openingCardHtml(o, pairs);
+      opHost.appendChild(d.firstChild);
+    });
+    tcHost.innerHTML = teachers.length ? '' : '<div class="card empty-card">등록된 가능 일정이 없어요.</div>';
+    teachers.forEach(function (t) {
+      var d = document.createElement('div');
+      d.innerHTML = teacherCardHtml(t, pairs);
+      tcHost.appendChild(d.firstChild);
+    });
+
+    var dels = document.querySelectorAll('[data-del]');
+    for (var i = 0; i < dels.length; i++) {
+      dels[i].addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        askDelete(this.getAttribute('data-del'), this.getAttribute('data-id'), this);
+      });
+    }
+  }
+
+  function askDelete(kind, id, btn) {
+    if (btn.getAttribute('data-armed') !== '1') {
+      btn.setAttribute('data-armed', '1');
+      btn.textContent = '한 번 더 누르면 삭제';
+      setTimeout(function () {
+        btn.setAttribute('data-armed', '0');
+        btn.textContent = '삭제';
+      }, 3000);
+      return;
+    }
+    btn.setAttribute('data-armed', '0');
+    btn.textContent = '삭제';
+    if (sub.server) {
+      fetch('api/substitutes/' + kind + '/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id })
+      }).then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data && data.ok) {
+            applySubPayload(data);
+            renderSub();
+          }
+        })
+        .catch(function () {});
+    } else {
+      if (kind === 'opening') localStorage.removeItem('subLocal.op.' + id);
+      else localStorage.removeItem('subLocal.tc.' + id);
+      loadLocalSubs();
+      renderSub();
+    }
+  }
+
+  /* ---------- 달력 ---------- */
+  function calState(kind) {
+    if (!sub.cal[kind]) {
+      var t = today();
+      sub.cal[kind] = { y: t.getFullYear(), m: t.getMonth() };
+    }
+    return sub.cal[kind];
+  }
+
+  function renderCal(kind) {
+    var host = $(kind === 'op' ? 'opCal' : 'tcCal');
+    var cs = calState(kind);
+    var sel = sub.sel[kind];
+    var first = new Date(cs.y, cs.m, 1);
+    var startDow = first.getDay();
+    var daysInMonth = new Date(cs.y, cs.m + 1, 0).getDate();
+    var t = today();
+    var todayKey = ymd(t);
+
+    var html = '<div class="cal-head">' +
+      '<button class="cal-nav" data-cal-nav="prev" data-kind="' + kind + '">‹</button>' +
+      '<span class="cal-title">' + cs.y + '년 ' + (cs.m + 1) + '월</span>' +
+      '<button class="cal-nav" data-cal-nav="next" data-kind="' + kind + '">›</button>' +
+      '</div><div class="cal-grid">';
+    ['일', '월', '화', '수', '목', '금', '토'].forEach(function (d) {
+      html += '<div class="cal-dow">' + d + '</div>';
+    });
+    for (var i = 0; i < startDow; i++) html += '<div class="cal-day empty"></div>';
+    for (var day = 1; day <= daysInMonth; day++) {
+      var dk = cs.y + '-' + pad2(cs.m + 1) + '-' + pad2(day);
+      var dow = new Date(cs.y, cs.m, day).getDay();
+      var cls = 'cal-day' + (dow === 0 ? ' sun' : (dow === 6 ? ' sat' : ''));
+      if (sel.indexOf(dk) >= 0) cls += ' on';
+      if (dk === todayKey) cls += ' today';
+      html += '<button class="' + cls + '" data-cal-day="' + dk + '" data-kind="' + kind + '">' + day + '</button>';
+    }
+    html += '</div><div class="cal-foot"><span class="cal-count">선택한 날짜 ' + sel.length + '일</span>' +
+      '<span class="cal-quick">' +
+        '<button data-cal-quick="thisweek" data-kind="' + kind + '">이번 주</button>' +
+        '<button data-cal-quick="nextweek" data-kind="' + kind + '">다음 주 평일</button>' +
+        '<button data-cal-quick="clear" data-kind="' + kind + '">지우기</button>' +
+      '</span></div>';
+    host.innerHTML = html;
+
+    var navs = host.querySelectorAll('[data-cal-nav]');
+    for (var n = 0; n < navs.length; n++) {
+      navs[n].addEventListener('click', function () {
+        var k = this.getAttribute('data-kind');
+        var csx = calState(k);
+        if (this.getAttribute('data-cal-nav') === 'prev') {
+          csx.m -= 1;
+          if (csx.m < 0) { csx.m = 11; csx.y -= 1; }
+        } else {
+          csx.m += 1;
+          if (csx.m > 11) { csx.m = 0; csx.y += 1; }
+        }
+        renderCal(k);
+      });
+    }
+    var days = host.querySelectorAll('[data-cal-day]');
+    for (var q = 0; q < days.length; q++) {
+      days[q].addEventListener('click', function () {
+        var k = this.getAttribute('data-kind');
+        var d = this.getAttribute('data-cal-day');
+        var arr = sub.sel[k];
+        var idx = arr.indexOf(d);
+        if (idx >= 0) arr.splice(idx, 1);
+        else if (arr.length < 60) arr.push(d);
+        arr.sort();
+        renderCal(k);
+      });
+    }
+    var quicks = host.querySelectorAll('[data-cal-quick]');
+    for (var w = 0; w < quicks.length; w++) {
+      quicks[w].addEventListener('click', function () {
+        var k = this.getAttribute('data-kind');
+        var mode = this.getAttribute('data-cal-quick');
+        var base = today();
+        var arr = sub.sel[k];
+        sub.sel[k] = arr;
+        if (mode === 'clear') {
+          sub.sel[k] = [];
+        } else if (mode === 'thisweek') {
+          var dow = base.getDay();
+          var monday = new Date(base.getTime() - ((dow + 6) % 7) * 86400000);
+          var push = [];
+          for (var i2 = 0; i2 < 7; i2++) {
+            var dd = new Date(monday.getTime() + i2 * 86400000);
+            if (dd >= base) push.push(ymd(dd));
+          }
+          sub.sel[k] = uniqueSortedDateList(arr.concat(push));
+        } else if (mode === 'nextweek') {
+          var dow2 = base.getDay();
+          var nextMon = new Date(base.getTime() + (8 - (dow2 === 0 ? 7 : dow2)) * 86400000);
+          var push2 = [];
+          for (var j2 = 0; j2 < 5; j2++) push2.push(ymd(new Date(nextMon.getTime() + j2 * 86400000)));
+          sub.sel[k] = uniqueSortedDateList(arr.concat(push2));
+        }
+        renderCal(k);
+      });
+    }
+  }
+
+  /* ---------- 등록 폼 ---------- */
+  function fillProvSelect(id, placeholder) {
+    var sel = $(id);
+    var html = '<option value="">' + placeholder + '</option>';
+    PROVINCES.forEach(function (p) { html += '<option value="' + esc(p) + '">' + esc(p) + '</option>'; });
+    sel.innerHTML = html;
+  }
+
+  function bindCertPick(hostId, kind) {
+    var host = $(hostId);
+    var btns = host.querySelectorAll('.pick-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var val = this.getAttribute('data-cert');
+        if (kind === 'op') {
+          for (var k = 0; k < btns.length; k++) btns[k].classList.remove('on');
+          this.classList.add('on');
+          sub.cert.op = val;
+        } else {
+          var arr = sub.cert.tc;
+          var idx = arr.indexOf(val);
+          if (val === '자격 무관') {
+            arr = ['자격 무관'];
+          } else {
+            arr = arr.filter(function (c) { return c !== '자격 무관'; });
+            if (idx >= 0) arr = arr.filter(function (c) { return c !== val; });
+            else arr.push(val);
+            if (!arr.length) arr = ['자격 무관'];
+          }
+          sub.cert.tc = arr;
+          for (var m = 0; m < btns.length; m++) {
+            btns[m].classList.toggle('on', arr.indexOf(btns[m].getAttribute('data-cert')) >= 0);
+          }
+        }
+      });
+    }
+  }
+
+  function setMsg(id, text, kind) {
+    var el = $(id);
+    el.textContent = text || '';
+    el.className = 'form-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function submitOpening() {
+    var org = $('opOrg').value.trim();
+    var prov = $('opProv').value;
+    var dist = $('opDist').value.trim();
+    var hours = $('opHours').value.trim();
+    var pay = $('opPay').value.trim();
+    var contact = $('opContact').value.trim();
+    var memo = $('opMemo').value.trim();
+    var dates = sub.sel.op.slice().sort();
+    if (!org) { setMsg('opMsg', '기관 이름을 입력해 주세요.', 'err'); return; }
+    if (!prov) { setMsg('opMsg', '시·도를 선택해 주세요.', 'err'); return; }
+    if (!dates.length) { setMsg('opMsg', '필요한 날짜를 달력에서 골라 주세요.', 'err'); return; }
+    if (!hours) { setMsg('opMsg', '근무 시간을 입력해 주세요.', 'err'); return; }
+    var payload = {
+      org: org, prov: prov, dist: dist, dates: dates, hours: hours,
+      pay: pay, cert: sub.cert.op, contact: contact, memo: memo
+    };
+    sendPost('openings', payload, 'opMsg', function () {
+      $('opOrg').value = ''; $('opDist').value = ''; $('opHours').value = ''; $('opPay').value = '';
+      $('opContact').value = ''; $('opMemo').value = '';
+      sub.sel.op = [];
+      renderCal('op');
+    });
+  }
+
+  function submitTeacher() {
+    var name = $('tcName').value.trim();
+    var prov = $('tcProv').value;
+    var dist = $('tcDist').value.trim();
+    var hours = $('tcHours').value.trim();
+    var contact = $('tcContact').value.trim();
+    var memo = $('tcMemo').value.trim();
+    var dates = sub.sel.tc.slice().sort();
+    if (!name) { setMsg('tcMsg', '이름 또는 닉네임을 입력해 주세요.', 'err'); return; }
+    if (!prov) { setMsg('tcMsg', '시·도를 선택해 주세요.', 'err'); return; }
+    if (!dates.length) { setMsg('tcMsg', '가능한 날짜를 달력에서 골라 주세요.', 'err'); return; }
+    var payload = {
+      name: name, prov: prov, dist: dist, dates: dates,
+      certs: sub.cert.tc.slice(), hours: hours, contact: contact, memo: memo
+    };
+    sendPost('teachers', payload, 'tcMsg', function () {
+      $('tcName').value = ''; $('tcDist').value = ''; $('tcHours').value = '';
+      $('tcContact').value = ''; $('tcMemo').value = '';
+      sub.sel.tc = [];
+      renderCal('tc');
+    });
+  }
+
+  function sendPost(kind, payload, msgId, onDone) {
+    setMsg(msgId, '저장하는 중…', '');
+    if (sub.server) {
+      fetch('api/substitutes/' + kind, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        if (data && data.openings) applySubPayload(data);
+        setMsg(msgId, '등록했어요. 아래 [겹치는 매칭]에서 확인해 보세요.', 'ok');
+        if (typeof onDone === 'function') onDone();
+        renderSub();
+      }).catch(function () {
+        setMsg(msgId, '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'err');
+      });
+    } else {
+      var id = 'local-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+      var row = {};
+      var k;
+      for (k in payload) { if (Object.prototype.hasOwnProperty.call(payload, k)) row[k] = payload[k]; }
+      row.id = id;
+      row.created_at = new Date().toISOString();
+      var key = (kind === 'openings' ? 'subLocal.op.' : 'subLocal.tc.') + id;
+      try {
+        localStorage.setItem(key, JSON.stringify(row));
+      } catch (e) {
+        setMsg(msgId, '이 기기에 저장하지 못했어요.', 'err');
+        return;
+      }
+      setMsg(msgId, '이 기기에만 저장했어요. 지금은 다른 사람과 공유되지 않아요.', 'ok');
+      if (typeof onDone === 'function') onDone();
+      loadLocalSubs();
+      sub.samples = false;
+      renderSub();
+    }
+  }
+
+  function switchSubView(view) {
+    state.subView = view;
+    var btns = $('subSeg').querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-sub') === view);
+    }
+    $('subViewMatch').style.display = view === 'match' ? 'block' : 'none';
+    $('subViewOpening').style.display = view === 'opening' ? 'block' : 'none';
+    $('subViewTeacher').style.display = view === 'teacher' ? 'block' : 'none';
+    if (view === 'opening') renderCal('op');
+    if (view === 'teacher') renderCal('tc');
+  }
+
+  function bindSub() {
+    var btns = $('subSeg').querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { switchSubView(this.getAttribute('data-sub')); });
+    }
+    fillProvSelect('opProv', '시·도 선택');
+    fillProvSelect('tcProv', '시·도 선택');
+    bindCertPick('opCertPick', 'op');
+    bindCertPick('tcCertPick', 'tc');
+    $('opSubmit').addEventListener('click', submitOpening);
+    $('tcSubmit').addEventListener('click', submitTeacher);
+  }
+
+  /* =========================================================
+     공식 채용 사이트
+     ========================================================= */
+
+  var CAT_MARK = { edu: '🏛️', care: '🏠', found: '🏢', portal: '🔎' };
+  var CAT_CLASS = { edu: 'c-edu', care: 'c-care', found: 'c-found', portal: 'c-portal' };
+  var CAT_LABEL = { edu: '교육청', care: '육아종합지원센터', found: '보육재단', portal: '민간 포털' };
+
+  function renderSiteRegionChips() {
+    var host = $('siteRegionChips');
+    var regions = ['전국'].concat(PROVINCES);
+    var counts = {};
+    SITES.forEach(function (s) {
+      if (state.siteCat !== 'all' && s.cat !== state.siteCat) return;
+      counts[s.region] = (counts[s.region] || 0) + 1;
+    });
+    var html = '<button class="chip' + (state.siteRegion === 'all' ? ' active' : '') + '" data-sr="all">전체 지역</button>';
+    regions.forEach(function (r) {
+      if (!counts[r]) return;
+      html += '<button class="chip' + (state.siteRegion === r ? ' active' : '') + '" data-sr="' + esc(r) + '">' +
+        esc(r) + ' <span class="cnt">' + counts[r] + '</span></button>';
+    });
+    host.innerHTML = html;
+    var btns = host.querySelectorAll('.chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var r = this.getAttribute('data-sr');
+        state.siteRegion = (state.siteRegion === r) ? 'all' : r;
+        renderSites();
+      });
+    }
+  }
+
+  function renderSites() {
+    var q = state.siteQ.trim().toLowerCase();
+    var list = SITES.filter(function (s) {
+      if (state.siteCat !== 'all' && s.cat !== state.siteCat) return false;
+      if (state.siteRegion !== 'all' && s.region !== state.siteRegion) return false;
+      if (q && (s.name + ' ' + s.note + ' ' + s.region).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    $('siteCount').textContent = list.length;
+    var host = $('siteList');
+    if (!list.length) {
+      host.innerHTML = '<div class="card empty-card">조건에 맞는 사이트가 없어요. 분류나 지역을 넓혀 보세요.</div>';
+      renderSiteRegionChips();
+      return;
+    }
+    var html = '';
+    list.forEach(function (s) {
+      var host2 = s.url.replace(/^https?:\/\//, '').split('/')[0];
+      html += '<a class="site-card" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
+        '<span class="site-mark">' + (CAT_MARK[s.cat] || '🔗') + '</span>' +
+        '<span class="site-body">' +
+          '<span class="site-name">' + esc(s.name) +
+            ' <span class="cat-badge ' + (CAT_CLASS[s.cat] || '') + '">' + esc(CAT_LABEL[s.cat] || '') + '</span>' +
+          '</span>' +
+          '<span class="site-note">' + esc(s.note) + '</span>' +
+          '<span class="site-host">' + esc(s.region) + ' · ' + esc(host2) + '</span>' +
+        '</span>' +
+        '<span class="site-go">↗</span>' +
+      '</a>';
+    });
+    host.innerHTML = html;
+    renderSiteRegionChips();
+  }
+
+  function bindSites() {
+    var btns = $('siteCatChips').querySelectorAll('.chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        for (var k = 0; k < btns.length; k++) btns[k].classList.remove('active');
+        this.classList.add('active');
+        state.siteCat = this.getAttribute('data-cat');
+        state.siteRegion = 'all';
+        renderSites();
+      });
+    }
+    var input = $('siteSearch');
+    var clear = $('siteSearchClear');
+    input.addEventListener('input', function () {
+      state.siteQ = input.value;
+      clear.classList.toggle('show', !!input.value);
+      renderSites();
+    });
+    clear.addEventListener('click', function () {
+      input.value = '';
+      state.siteQ = '';
+      clear.classList.remove('show');
+      renderSites();
+      input.focus();
+    });
+  }
+
+  /* =========================================================
+     진로 · 서류
+     ========================================================= */
+
+  var CAREERS = [
+    { req: ['kinder'], group: '원내', title: '국공립·병설·사립유치원 정교사 / 기간제 교사', desc: '만 3~5세 반 담임. 시·도 교육청 일자리포털과 사립유치원 채용을 한 번에 확인하세요.', badge: '유치원 정교사' },
+    { req: ['care2', 'care1'], group: '원내', title: '어린이집 담임 · 보조 · 연장보육 · 대체교사', desc: '종일 8시간(담임)부터 하루 4시간(보조·연장반), 단기 파견(대체교사)까지 근무시간 선택 가능.', badge: '보육교사' },
+    { req: ['kinder', 'care2', 'care1'], group: '원내', title: '유치원 방과후과정 운영인력 / 에듀케어 강사', desc: '유치원 정교사 우선 공고와 보육교사도 함께 허용하는 공고를 필터로 구분해 드려요.', badge: '공고별 확인' },
+    { req: ['special'], group: '원내', title: '장애영유아 보육교사 · 특수교사', desc: '보육교사 2급 + 특수·재활 8과목(24학점) 이수 시 국공립·통합 어린이집 의무배치 및 수당 우대.', badge: '수당 우대' },
+    { req: ['care1'], exp3: true, group: '원내', title: '가정·일반 어린이집 원장 자격 경로', desc: '보육교사 1급 취득 후 경력 1년(가정) · 3년(일반) 충족 시 원장 자격 취득 가능.', badge: '경력 달성' },
+    { req: ['kinder', 'care2', 'care1'], group: '공공', title: '초등돌봄전담사 · 늘봄학교 돌봄인력', desc: '시·도 교육청 교육공무직. 보육교사 2급 이상 또는 교원자격증으로 지원 가능합니다.', badge: '인기 대안' },
+    { req: ['kinder', 'care2', 'care1'], group: '공공', title: '정부 아이돌보미 (가정 방문 1:1 돌봄)', desc: '보육교사·유치원 정교사 자격 소지 시 80시간 표준 이론교육 면제 특례 적용.', badge: '교육 면제' },
+    { req: ['care2', 'care1'], group: '공공', title: '육아종합지원센터 · 다함께돌봄센터 · 지역아동센터', desc: '대체교사·다함께돌봄 교사로 지원 가능(시간제 보육교사는 경력 3년+영아 직무교육 등 별도 확인).', badge: '공공·복지' },
+    { req: ['kinder', 'care2', 'care1', 'special'], group: '민간', title: '방문 놀이돌봄(째깍악어·자란다) & 문화센터·도안 제작', desc: '시급제 방문 수업, 백화점 문화센터 오감 강사, 루나놀이터 같은 유아교육 도안·PPT 제작.', badge: 'N잡·프리' }
+  ];
+
+  var CHECKLIST = [
+    { id: 'c1', title: '장기 미종사자 직무교육 여부 확인', sub: '만 2년 이상 보육 공백이 있다면 어린이집 임용 전 필수 이수' },
+    { id: 'c2', title: '보수교육(일반·승급) 이수증 준비', sub: '보육교직원 국가자격증 포털에서 이수 내역 확인' },
+    { id: 'c3', title: '경력증명서 및 자격증 사본 스캔', sub: '호봉 산정을 위해 이전 원 경력증명서 미리 발급' },
+    { id: 'c4', title: '성범죄 · 아동학대 경력조회 동의서', sub: '최종 합격 단계에서 모든 기관 공통 제출' },
+    { id: 'c5', title: '채용신체검사서 (보건증 포함 여부)', sub: '어린이집·유치원 급식 지도 시 보건증 요구 여부 확인' }
+  ];
+
+  function renderCareers() {
+    $('gapAlert').style.display = state.gap === 'yes' ? 'block' : 'none';
+    var wrap = $('careerResults');
+    wrap.innerHTML = '';
+    var matches = CAREERS.filter(function (item) {
+      if (item.exp3 && !state.exp3) return false;
+      return item.req.some(function (r) { return state.certs.indexOf(r) >= 0; });
+    });
+    matches.forEach(function (m) {
+      var div = document.createElement('div');
+      div.className = 'career-item';
+      div.innerHTML = '<h4><span>[' + esc(m.group) + '] ' + esc(m.title) + '</span>' +
+        '<span class="' + (m.badge === '공고별 확인' ? 'tag-tip' : 'tag-ok') + '">' + esc(m.badge) + '</span></h4>' +
+        '<p>' + esc(m.desc) + '</p>';
+      wrap.appendChild(div);
+    });
+  }
+
+  function renderChecklist() {
+    var wrap = $('checklistWrap');
+    wrap.innerHTML = '';
+    CHECKLIST.forEach(function (item) {
+      var done = localStorage.getItem('chk_' + item.id) === '1';
+      var row = document.createElement('div');
+      row.className = 'check-row' + (done ? ' done' : '');
+      row.innerHTML = '<div class="check-box">' + (done ? '✓' : '') + '</div>' +
+        '<div class="check-text"><strong>' + esc(item.title) + '</strong><span>' + esc(item.sub) + '</span></div>';
+      row.addEventListener('click', function () {
+        if (localStorage.getItem('chk_' + item.id) === '1') localStorage.removeItem('chk_' + item.id);
+        else localStorage.setItem('chk_' + item.id, '1');
+        renderChecklist();
+      });
+      wrap.appendChild(row);
+    });
+  }
+
+  function updateCalc() {
+    var step = Number($('calcStep').value);
+    var type = $('calcType').value;
+    if (type === 'part') {
+      $('calcSalary').textContent = '약 114만원+';
+    } else {
+      var base = 218 + (step - 1) * 7;
+      $('calcSalary').textContent = '약 ' + base + '만원';
+    }
+  }
+
+  /* =========================================================
+     스크랩
+     ========================================================= */
+
+  function renderSaved() {
+    var tokens = queryTokens();
+    var saved = JOBS.filter(function (j) {
+      return localStorage.getItem('star_' + j.id) === '1' && matchesText(j, tokens);
+    });
+    $('savedCount').textContent = saved.length;
+    var wrap = $('savedList');
+    wrap.innerHTML = '';
+    if (!saved.length) {
+      wrap.innerHTML = '<div class="card empty-card">아직 스크랩한 공고가 없어요. ‘공고’ 탭에서 ☆ 버튼을 눌러 담아 보세요.</div>';
+      return;
+    }
+    saved.forEach(function (j) { wrap.appendChild(makeJobCard(j)); });
+  }
+
+  /* =========================================================
+     탭 · 초기화
+     ========================================================= */
+
+  function switchTab(tabId) {
+    var btns = document.querySelectorAll('.nav-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tabId);
+    }
+    var panels = document.querySelectorAll('.panel');
+    for (var k = 0; k < panels.length; k++) panels[k].classList.remove('active');
+    $(tabId).classList.add('active');
+    window.scrollTo(0, 0);
+    if (tabId === 'tab-saved') renderSaved();
+    if (tabId === 'tab-sites') renderSites();
+    if (tabId === 'tab-sub') renderSub();
+  }
+
+  function bindNav() {
+    var btns = document.querySelectorAll('.nav-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { switchTab(this.getAttribute('data-tab')); });
+    }
+  }
+
+  function bindJobControls() {
+    var roleChips = $('roleChips').querySelectorAll('.chip');
+    for (var i = 0; i < roleChips.length; i++) {
+      roleChips[i].addEventListener('click', function () {
+        for (var k = 0; k < roleChips.length; k++) roleChips[k].classList.remove('active');
+        this.classList.add('active');
+        state.role = this.getAttribute('data-role');
+        renderJobs();
+      });
+    }
+    $('hoursFilter').addEventListener('change', function () { state.hours = this.value; renderJobs(); });
+    $('brandFilter').addEventListener('change', function () { state.brand = this.value; renderJobs(); });
+
+    $('btnList').addEventListener('click', function () {
+      state.view = 'list';
+      this.classList.add('active');
+      $('btnMap').classList.remove('active');
+      $('mapContainer').style.display = 'none';
+    });
+    $('btnMap').addEventListener('click', function () {
+      state.view = 'map';
+      this.classList.add('active');
+      $('btnList').classList.remove('active');
+      $('mapContainer').style.display = 'block';
+      renderMap(filteredJobs());
+    });
+
+    $('sortDeadline').addEventListener('click', function () {
+      state.sort = 'deadline';
+      this.classList.add('active');
+      $('sortLatest').classList.remove('active');
+      renderJobs();
+    });
+    $('sortLatest').addEventListener('click', function () {
+      state.sort = 'latest';
+      this.classList.add('active');
+      $('sortDeadline').classList.remove('active');
+      renderJobs();
+    });
+  }
+
+  function bindTools() {
+    var btns = $('toolsSeg').querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        var v = this.getAttribute('data-tool');
+        state.toolView = v;
+        for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('active', btns[k] === this);
+        $('toolViewCareer').style.display = v === 'career' ? 'block' : 'none';
+        $('toolViewDocs').style.display = v === 'docs' ? 'block' : 'none';
+      });
+    }
+    var certs = $('certButtons').querySelectorAll('.pick-btn');
+    for (var c = 0; c < certs.length; c++) {
+      certs[c].addEventListener('click', function () {
+        var key = this.getAttribute('data-cert');
+        var idx = state.certs.indexOf(key);
+        if (idx >= 0 && state.certs.length > 1) {
+          state.certs.splice(idx, 1);
+          this.classList.remove('on');
+        } else if (idx < 0) {
+          state.certs.push(key);
+          this.classList.add('on');
+        }
+        renderCareers();
+      });
+    }
+    $('btnGap').addEventListener('click', function () {
+      state.gap = 'no';
+      this.classList.add('on');
+      $('btnGapYes').classList.remove('on');
+      renderCareers();
+    });
+    $('btnGapYes').addEventListener('click', function () {
+      state.gap = 'yes';
+      this.classList.add('on');
+      $('btnGap').classList.remove('on');
+      renderCareers();
+    });
+    $('btnExp3').addEventListener('click', function () {
+      state.exp3 = !state.exp3;
+      this.classList.toggle('on', state.exp3);
+      renderCareers();
+    });
+    $('calcStep').addEventListener('change', updateCalc);
+    $('calcType').addEventListener('change', updateCalc);
+  }
+
+  function init() {
+    bindNav();
+    bindJobControls();
+    bindSearch();
+    bindModal();
+    bindSub();
+    bindSites();
+    bindTools();
+    renderJobs();
+    renderCareers();
+    renderChecklist();
+    updateCalc();
+    renderSaved();
+    renderSites();
+    renderCal('op');
+    renderCal('tc');
+    setMode(null);
+    if (INITIAL) {
+      applySubPayload(INITIAL);
+      sub.samples = false;
+    }
+    renderSub();
+    probeServer();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
