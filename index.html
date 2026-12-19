@@ -111,6 +111,17 @@
     white-space: nowrap; flex-shrink: 0;
     margin-left: 44px;
   }
+  .top-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: 100%; }
+  .visit {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 9px; border: 1px solid var(--border); border-radius: 999px;
+    background: var(--surface); color: var(--ink-2);
+    font-size: 10.5px; font-weight: 500; line-height: 1.45; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .visit[hidden] { display: none; }
+  .visit b { font-weight: 700; color: var(--ink); }
+  .visit .sep { opacity: .45; margin: 0 1px; }
 
   main { padding: 12px 14px; }
 
@@ -557,7 +568,10 @@
         <p>유치원·어린이집 정교사·보조·대체교사 전국 한눈에</p>
       </div>
     </div>
-    <span class="proto-badge">12.19 21:38 업데이트</span>
+    <div class="top-meta">
+      <span class="proto-badge">12.19 21:38 업데이트</span>
+      <span class="visit" id="visitStat" hidden>오늘 <b id="vToday">–</b><span class="sep">·</span>누적 <b id="vTotal">–</b></span>
+    </div>
   </header>
 
   <main>
@@ -2307,6 +2321,47 @@ const DATA = {"JOBS": [{"id": "j211", "role": "정교사", "brand": "국공립",
     }
     renderSub();
     probeServer();
+    initVisitorCount();
+  }
+
+  /* ── 방문자 수 카운터 (공개 웹에서만) ───────────
+     무료 공개 카운터 abacus.jasoncameron.dev 를 쓴다.
+     - 누적 키: total
+     - 오늘 키: 한국 시간(Asia/Seoul) 기준 dYYYYMMDD
+     같은 세션에서는 하루에 한 번만 /hit 로 올리고, 새로고침은 /get 으로 읽기만 한다.
+     실패하거나 피클 미니앱 내부에서 열면 조용히 숨긴다. */
+  var VISIT_NS = 'lunaplay-jobs';
+  var VISIT_API = 'https://abacus.jasoncameron.dev';
+  function visitDateKey() {
+    var k = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return 'd' + k.getUTCFullYear() + ('0' + (k.getUTCMonth() + 1)).slice(-2) + ('0' + k.getUTCDate()).slice(-2);
+  }
+  function initVisitorCount() {
+    if (!STATIC_HOST) return;   // 피클 미니앱 등에서는 숨김
+    var box = $('visitStat');
+    if (!box) return;
+    var todayKey = visitDateKey();
+    var seen = '';
+    try { seen = sessionStorage.getItem('lunaplay_visit_day_jobs') || ''; } catch (e) {}
+    var firstToday = seen !== todayKey;
+    function call(act, key) {
+      return fetch(VISIT_API + '/' + act + '/' + VISIT_NS + '/' + key + '?t=' + Date.now())
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (j) { var n = Number(j && j.value); return isFinite(n) ? n : null; })
+        .catch(function () { return null; });
+    }
+    var pTotal = firstToday ? call('hit', 'total') : call('get', 'total');
+    var pToday = firstToday ? call('hit', todayKey) : call('get', todayKey);
+    Promise.all([pTotal, pToday]).then(function (v) {
+      var total = v[0], today = v[1];
+      if (firstToday && (total !== null || today !== null)) {
+        try { sessionStorage.setItem('lunaplay_visit_day_jobs', todayKey); } catch (e) {}
+      }
+      if (total === null && today === null) return;   // 실패 → 숨김 유지
+      $('vToday').textContent = today === null ? '0' : today;
+      $('vTotal').textContent = total === null ? '–' : total;
+      box.hidden = false;
+    });
   }
 
   if (document.readyState === 'loading') {
