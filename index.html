@@ -979,7 +979,7 @@ const DATA = {"JOBS": [{"id": "j202", "role": "연장·방과후", "brand": "국
 
   function jobHaystack(j) {
     return [
-      j.org, j.title, j.loc, j.cert, j.workTime, j.source, j.desc, j.role,
+      j.org, j.title, j.loc, j.cert, j.workTime, j.desc, j.role,
       j.typeLabel, j.brand || '', j.pay, j.region
     ].join(' ').toLowerCase();
   }
