@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>루나놀이터 전국 채용 공고 한눈에</title>
 <style>
+  @font-face {
+    font-family: 'OwnglyphMeetme';
+    src: url('OwnglyphMeetme.woff2') format('woff2'),
+         url('OwnglyphMeetme.woff') format('woff');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
   :root {
+    --font-title: 'OwnglyphMeetme', 'Jua', 'Pretendard', sans-serif;
     --bg: #FAF8F4;
     --surface: #FFFFFF;
     --surface-2: #F2EFE8;
@@ -89,9 +96,9 @@
   }
   .brand-text { min-width: 0; }
   .brand-text h1 {
-    margin: 0; font-family: Jua, Pretendard, sans-serif;
-    font-size: 16px; font-weight: 400; letter-spacing: -0.01em;
-    line-height: 1.25; word-break: keep-all;
+    margin: 0; font-family: var(--font-title);
+    font-size: 18px; font-weight: 400; letter-spacing: -0.005em;
+    line-height: 1.22; word-break: keep-all;
   }
   .brand-text p {
     margin: 0; font-size: 11.5px; color: var(--ink-2);
@@ -243,7 +250,10 @@
     white-space: nowrap; flex-shrink: 0;
   }
   .dday.soon { color: #C2410C; }
-  .job-title { margin: 2px 0 4px; font-size: 15.5px; font-weight: 700; line-height: 1.35; }
+  .job-title {
+    margin: 2px 0 4px; font-family: var(--font-title);
+    font-size: 17.5px; font-weight: 400; letter-spacing: -0.005em; line-height: 1.32;
+  }
   .job-org { font-size: 12.5px; color: var(--ink-2); margin-bottom: 9px; }
 
   .summary-3 {
@@ -269,7 +279,8 @@
   }
 
   .section-title {
-    font-family: Jua, Pretendard, sans-serif; font-size: 16.5px; font-weight: 400;
+    font-family: var(--font-title); font-size: 19px; font-weight: 400;
+    letter-spacing: -0.005em;
     margin: 16px 0 8px; display: flex; align-items: center; gap: 6px;
   }
   .section-title .sub { font-family: Pretendard, sans-serif; font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
@@ -293,9 +304,9 @@
     background: var(--surface-2);
   }
   .site-body { min-width: 0; flex: 1; }
-  .site-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-  .site-note { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
-  .site-host { font-size: 10.5px; color: var(--ink-3); margin-top: 3px; word-break: break-all; }
+  .site-name { font-family: var(--font-title); font-size: 16px; font-weight: 400; letter-spacing: -0.005em; line-height: 1.3; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .site-note { display: block; font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+  .site-host { display: block; font-size: 10.5px; color: var(--ink-3); margin-top: 3px; word-break: break-all; }
   .site-go { font-size: 15px; color: var(--ink-3); flex-shrink: 0; align-self: center; }
   .cat-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px; }
   .c-edu { background: var(--blue-soft); color: var(--blue); }
@@ -344,7 +355,7 @@
   }
   .sub-card.mine { border-color: var(--primary); }
   .sub-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .sub-who { font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .sub-who { font-family: var(--font-title); font-size: 16.5px; font-weight: 400; line-height: 1.3; }
   .sub-meta { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
   .date-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
   .date-chip {
@@ -372,7 +383,7 @@
   /* ---------- 달력 ---------- */
   .cal-wrap { background: var(--surface-2); border-radius: 12px; padding: 9px; margin-top: 6px; }
   .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-  .cal-title { font-size: 13px; font-weight: 700; }
+  .cal-title { font-family: var(--font-title); font-size: 15px; font-weight: 400; }
   .cal-nav {
     border: 1px solid var(--border); background: var(--surface); color: var(--ink);
     width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font-size: 12px;
@@ -449,7 +460,7 @@
   .career-item {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
   }
-  .career-item h4 { margin: 0 0 3px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .career-item h4 { margin: 0 0 3px; font-family: var(--font-title); font-size: 16px; font-weight: 400; line-height: 1.3; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .career-item p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
   .tag-ok { font-size: 10.5px; padding: 2px 6px; border-radius: 6px; background: var(--primary-soft); color: var(--primary-ink); white-space: nowrap; }
   .tag-tip { font-size: 10.5px; padding: 2px 6px; border-radius: 6px; background: var(--amber-soft); color: var(--amber); white-space: nowrap; }
@@ -488,7 +499,7 @@
     background: linear-gradient(135deg, var(--primary) 0%, #2C8C6D 100%);
     color: #fff; border-radius: var(--radius); padding: 15px; margin-top: 14px;
   }
-  .luna-banner h3 { margin: 0 0 6px; font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 17px; }
+  .luna-banner h3 { margin: 0 0 6px; font-family: var(--font-title); font-weight: 400; font-size: 19px; }
   .luna-banner p { margin: 0 0 11px; font-size: 12.5px; opacity: 0.92; }
   .cta-link {
     display: inline-block; background: #fff; color: #134A38; font-weight: 700;
@@ -506,8 +517,8 @@
     flex: 1 1 0; min-width: 0;
     border: 0; background: transparent; color: var(--ink-3);
     display: flex; flex-direction: column; align-items: center; gap: 1px;
-    font-size: 10px; font-weight: 600; padding: 5px 1px; cursor: pointer;
-    border-radius: 9px; font-family: inherit; line-height: 1.2;
+    font-size: 11.5px; font-weight: 400; padding: 5px 1px; cursor: pointer;
+    border-radius: 9px; font-family: var(--font-title); line-height: 1.2;
   }
   .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
   .nav-btn .ico { font-size: 17px; line-height: 1.1; }
@@ -861,7 +872,7 @@
         </div>
       </div>
 
-      <div class="section-title">⭐ 스크랩한 공고 (<span id="savedCount">0</span>)</div>
+      <div class="section-title">⭐ 스크랩한 공고 <span class="sub">(<span id="savedCount">0</span>)</span></div>
       <div class="job-grid" id="savedList"></div>
 
       <div class="luna-banner">
@@ -886,7 +897,7 @@
     <div class="modal-head">
       <div>
         <div class="badges" id="mBadges"></div>
-        <h3 id="mTitle" style="margin:6px 0 2px; font-size:17px;"></h3>
+        <h3 id="mTitle" style="margin:6px 0 2px; font-size:20px; font-weight:400; font-family:var(--font-title);"></h3>
         <div id="mOrg" style="font-size:12.5px; color:var(--ink-2);"></div>
       </div>
       <button class="close-btn" id="closeModal">✕</button>
