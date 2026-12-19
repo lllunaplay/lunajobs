@@ -301,6 +301,24 @@
     text-align: center; color: var(--ink-2); font-size: 13px; padding: 22px 14px;
   }
 
+  /* ---------- 쿠팡 파트너스 추천 카드 ---------- */
+  .cbanner{
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+    padding: 11px 13px; box-shadow: var(--shadow);
+  }
+  .cbanner:active { transform: scale(.996); }
+  .cbanner .ad{
+    flex: 0 0 auto; align-self: flex-start; font-size: 8.5px; font-weight: 800; letter-spacing: .1em;
+    color: #fff; background: #E52528; border-radius: 4px; padding: 2px 5px; line-height: 1.2;
+  }
+  .cbanner .cb-body{ min-width: 0; flex: 1 1 auto; display: block; }
+  .cbanner .cb-t{ display: block; font-family: var(--font-title); font-weight: 400; font-size: 17px; line-height: 1.3; letter-spacing: -.005em; color: var(--ink); }
+  .cbanner .cb-d{ display: block; font-size: 11.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.35; }
+  .cbanner .cb-disc{ display: block; font-size: 9px; color: var(--ink-3); opacity: .85; margin-top: 4px; line-height: 1.35; }
+  .cbanner .cb-go{ flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--primary); white-space: nowrap; }
+
   /* ---------- 공식 사이트 ---------- */
   .site-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
   @media (min-width: 720px) { .site-grid { grid-template-columns: 1fr 1fr; } }
@@ -569,7 +587,7 @@
       </div>
     </div>
     <div class="top-meta">
-      <span class="proto-badge">12.19 21:38 업데이트</span>
+      <span class="proto-badge">12.19 23:38 업데이트</span>
       <span class="visit" id="visitStat" hidden>오늘 <b id="vToday">–</b><span class="sep">·</span>누적 <b id="vTotal">–</b></span>
     </div>
   </header>
@@ -966,6 +984,53 @@ const DATA = {"JOBS": [{"id": "j211", "role": "정교사", "brand": "국공립",
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+
+  /* 체험단 찾기 목록처럼 공고 6개마다 한 번씩 끼우는 쿠팡 파트너스 카드.
+     url 은 미소 님 쿠팡 파트너스 계정(partners.coupang.com)의 '간편 링크 만들기'로
+     뽑은 단축 링크다. 페이지를 열 때마다 6개 순서를 섞어 공고 6개마다 순서대로 보여 준다. */
+  var COUPANG_EVERY = 6;
+  var COUPANG_DISCLOSURE = true;
+  var COUPANG_DISCLOSURE_TEXT = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+  var COUPANG_CARDS = [
+    { badge: "쿠팡", title: "겨울 교실용 퍼 실내화",
+      desc: "발 따뜻한 노르디 퍼 밴딩 슬리퍼", cta: "보기 ↗",
+      url: "https://link.coupang.com/a/jB4mZzmkDc" },
+    { badge: "쿠팡", title: "목 보호 무선 미니 마이크",
+      desc: "수업용 UHF 마이크 + 블루투스 앰프 세트", cta: "보기 ↗",
+      url: "https://link.coupang.com/a/jB4rbMjY96" },
+    { badge: "쿠팡", title: "교구 정리 무선 라벨프린터",
+      desc: "이름표·교구 라벨을 바로 뽑는 님봇 라벨기", cta: "보기 ↗",
+      url: "https://link.coupang.com/a/jB4s3zyHLw" },
+    { badge: "쿠팡", title: "대용량 캔버스 에코백",
+      desc: "교재·준비물이 넉넉히 들어가는 멀티 포켓 토트백", cta: "보기 ↗",
+      url: "https://link.coupang.com/a/jB4xTelSMu" },
+    { badge: "쿠팡", title: "퇴근 후 목·어깨 온열 마사지기",
+      desc: "무선 충전식 온열 목 어깨 안마기", cta: "보기 ↗",
+      url: "https://link.coupang.com/a/jB4uJW7oiq" },
+    { badge: "쿠팡", title: "보습 핸드크림",
+      desc: "손이 자주 마르는 선생님 위한 카밀 핸드크림", cta: "보기 ↗",
+      url: "https://link.coupang.com/a/jB4wqIWV2q" }
+  ];
+  function shuffleCoupangCards() {
+    for (var i = COUPANG_CARDS.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = COUPANG_CARDS[i]; COUPANG_CARDS[i] = COUPANG_CARDS[j]; COUPANG_CARDS[j] = t;
+    }
+  }
+  shuffleCoupangCards();
+
+  function coupangHTML(idx) {
+    if (!COUPANG_CARDS.length) return '';
+    var c = COUPANG_CARDS[idx % COUPANG_CARDS.length];
+    return '<a class="cbanner" target="_blank" rel="noopener sponsored" href="' + esc(c.url) + '">' +
+      '<span class="ad">' + esc(c.badge || '쿠팡') + '</span>' +
+      '<span class="cb-body"><span class="cb-t">' + esc(c.title) + '</span>' +
+        (c.desc ? '<span class="cb-d">' + esc(c.desc) + '</span>' : '') +
+        (COUPANG_DISCLOSURE ? '<span class="cb-disc">' + esc(COUPANG_DISCLOSURE_TEXT) + '</span>' : '') +
+      '</span>' +
+      '<span class="cb-go">' + esc(c.cta || '보기 ↗') + '</span>' +
+      '</a>';
+  }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function md(dateStr) { return dateStr.slice(5).replace('-', '/'); }
@@ -1325,7 +1390,12 @@ const DATA = {"JOBS": [{"id": "j211", "role": "정교사", "brand": "국공립",
     if (!list.length) {
       host.innerHTML = '<div class="card empty-card">조건에 맞는 공고가 없어요.<br>검색어나 지역 필터를 넓혀 보세요.</div>';
     } else {
-      list.forEach(function (j) { host.appendChild(makeJobCard(j)); });
+      list.forEach(function (j, idx) {
+        host.appendChild(makeJobCard(j));
+        if ((idx + 1) % COUPANG_EVERY === 0 && idx + 1 < list.length) {
+          host.insertAdjacentHTML('beforeend', coupangHTML(Math.floor(idx / COUPANG_EVERY)));
+        }
+      });
     }
 
     renderProvinceChips();
