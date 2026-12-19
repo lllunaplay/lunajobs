@@ -261,7 +261,29 @@
     font-size: 13.5px; font-weight: 700; color: var(--accent);
     white-space: nowrap; flex-shrink: 0;
   }
-  .dday.soon { color: #C2410C; }
+  .dday.dday-plain { color: var(--ink-2); }
+  .dday-box { display: inline-flex; align-items: center; gap: 5px; }
+  .dday-pill {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 12.5px; font-weight: 800; line-height: 1; letter-spacing: 0.02em;
+    padding: 4px 7px; border-radius: 7px;
+    background: var(--primary-soft); color: var(--primary-ink);
+  }
+  .dday-pill.today {
+    background: #DC2626; color: #fff;
+    box-shadow: 0 1px 5px rgba(220, 38, 38, 0.32);
+  }
+  .dday-pill.soon {
+    background: var(--accent-soft); color: var(--accent);
+    box-shadow: inset 0 0 0 1px rgba(217, 107, 56, 0.4);
+  }
+  .dday-pill.normal { background: var(--primary-soft); color: var(--primary-ink); }
+  .dday-pill.closed { background: var(--surface-2); color: var(--ink-3); }
+  .dday-txt {
+    font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+  }
+  .dday-txt.closed { color: var(--ink-3); text-decoration: line-through; }
   .job-title {
     margin: 2px 0 4px; font-family: var(--font-title);
     font-size: 17.5px; font-weight: 400; letter-spacing: -0.005em; line-height: 1.32;
@@ -570,6 +592,8 @@
     .modal-sheet { border-radius: 20px; }
   }
   .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .modal-head > div { min-width: 0; }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .close-btn {
     border: 0; background: var(--surface-2); color: var(--ink); width: 32px; height: 32px;
     border-radius: 50%; font-size: 15px; cursor: pointer; flex-shrink: 0;
@@ -931,7 +955,10 @@
   <div class="modal-sheet">
     <div class="modal-head">
       <div>
-        <div class="badges" id="mBadges"></div>
+        <div class="modal-top">
+          <div class="badges" id="mBadges"></div>
+          <span id="mDday"></span>
+        </div>
         <h3 id="mTitle" style="margin:6px 0 2px; font-size:20px; font-weight:400; font-family:var(--font-title);"></h3>
         <div id="mOrg" style="font-size:12.5px; color:var(--ink-2);"></div>
       </div>
@@ -1044,16 +1071,103 @@ const DATA = {"JOBS": [{"id": "j211", "role": "정교사", "brand": "국공립",
      공고 목록
      ========================================================= */
 
-  function deadlineKey(dday) {
+  /* 한국 시간(Asia/Seoul) 기준 오늘 자정(UTC 밀리초) */
+  function seoulTodayUTC() {
+    var now = new Date();
+    var y = 0, m = 0, d = 0;
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric'
+      }).formatToParts(now);
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === 'year') y = Number(parts[i].value);
+        else if (parts[i].type === 'month') m = Number(parts[i].value);
+        else if (parts[i].type === 'day') d = Number(parts[i].value);
+      }
+    } catch (e) {}
+    if (!y || !m || !d) {
+      var k = new Date(now.getTime() + 9 * 3600000);
+      y = k.getUTCFullYear(); m = k.getUTCMonth() + 1; d = k.getUTCDate();
+    }
+    return Date.UTC(y, m - 1, d);
+  }
+
+  /* j.dday 문자열에서 실제 마감일(UTC 자정)을 뽑는다.
+     - '12/20 마감', '1/3 마감' → 그 날짜 (한국 시간 오늘보다 30일 넘게 지났으면 다음 해)
+     - '12/18~21', '12/28~1/31' → 기간의 종료일
+     - '2027-01-17' → 그 날짜
+     - '상시', '수시', '채용시 마감', '채용중' 등 날짜 없는 문구 → null */
+  function parseDeadline(dday) {
     if (!dday) return null;
-    if (/수시|채용시|상시|협의|월 수시|월말/.test(dday)) return null;
-    var m = String(dday).match(/(\d{1,2})\/(\d{1,2})/);
-    if (!m) return null;
-    var mm = Number(m[1]);
-    var dd = Number(m[2]);
-    if (!mm || !dd) return null;
-    var year = mm >= 7 ? 2026 : 2027;
-    return year * 10000 + mm * 100 + dd;
+    var s = String(dday).trim();
+    if (!s) return null;
+    if (/수시|채용시|상시|협의|월말|채용중|미정/.test(s)) return null;
+    var ym = s.match(/(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
+    if (ym) {
+      var um = Number(ym[2]), ud = Number(ym[3]);
+      if (!um || !ud || um > 12 || ud > 31) return null;
+      var utc0 = Date.UTC(Number(ym[1]), um - 1, ud);
+      var d0 = new Date(utc0);
+      return { utc: utc0, y: d0.getUTCFullYear(), m: d0.getUTCMonth() + 1, d: d0.getUTCDate() };
+    }
+    var re = /(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*[~\-\u2013]\s*(?:(\d{1,2})\s*\/\s*)?(\d{1,2}))?/g;
+    var matches = [];
+    var mm;
+    while ((mm = re.exec(s))) matches.push(mm);
+    if (!matches.length) return null;
+    var startM = Number(matches[0][1]), startD = Number(matches[0][2]);
+    if (!startM || !startD || startM > 12 || startD > 31) return null;
+    var todayUTC = seoulTodayUTC();
+    var td = new Date(todayUTC);
+    var ty = td.getUTCFullYear();
+    var startUTC = Date.UTC(ty, startM - 1, startD);
+    if (startUTC < todayUTC - 30 * 86400000) startUTC = Date.UTC(ty + 1, startM - 1, startD);
+    var sd = new Date(startUTC);
+    var sY = sd.getUTCFullYear(), sM = sd.getUTCMonth() + 1, sD = sd.getUTCDate();
+    var endY = sY, endM = sM, endD = sD;
+    var last = matches[matches.length - 1];
+    if (matches.length > 1 || last[4] !== undefined) {
+      var em = last[3] !== undefined ? Number(last[3]) : sM;
+      var ed = Number(last[4]);
+      if (em && ed && em <= 12 && ed <= 31) {
+        endY = sY; endM = em; endD = ed;
+        if (endM < sM || (endM === sM && endD < sD)) endY = sY + 1;
+      }
+    }
+    var endUTC = Date.UTC(endY, endM - 1, endD);
+    var ed2 = new Date(endUTC);
+    return { utc: endUTC, y: ed2.getUTCFullYear(), m: ed2.getUTCMonth() + 1, d: ed2.getUTCDate() };
+  }
+
+  function deadlineKey(dday) {
+    var d = parseDeadline(dday);
+    if (!d) return null;
+    return d.y * 10000 + d.m * 100 + d.d;
+  }
+
+  /* D-day 계산: diff = 마감일 - 한국 시간 오늘 (일).
+     diff < 0 → '마감', diff === 0 → 'D-Day', diff > 0 → 'D-{diff}' */
+  function ddayInfo(dday) {
+    var d = parseDeadline(dday);
+    if (!d) return null;
+    var diff = Math.round((d.utc - seoulTodayUTC()) / 86400000);
+    var cls, label;
+    if (diff < 0) { cls = 'closed'; label = '마감'; }
+    else if (diff === 0) { cls = 'today'; label = 'D-Day'; }
+    else if (diff <= 3) { cls = 'soon'; label = 'D-' + diff; }
+    else { cls = 'normal'; label = 'D-' + diff; }
+    return { diff: diff, cls: cls, label: label };
+  }
+
+  function ddayHTML(dday) {
+    var s = String(dday === null || dday === undefined ? '' : dday);
+    var info = ddayInfo(s);
+    if (!info) return '<span class="dday">' + esc(s) + '</span>';
+    var txt = info.diff < 0 ? (s.replace(/\s*마감$/, '').trim() || s) : s;
+    return '<span class="dday dday-box">' +
+      '<span class="dday-pill ' + info.cls + '">' + esc(info.label) + '</span>' +
+      '<span class="dday-txt' + (info.cls === 'closed' ? ' closed' : '') + '">' + esc(txt) + '</span>' +
+    '</span>';
   }
 
   function jobHaystack(j) {
@@ -1153,14 +1267,8 @@ const DATA = {"JOBS": [{"id": "j211", "role": "정교사", "brand": "국공립",
   }
 
   function isSoon(j) {
-    var k = deadlineKey(j.dday);
-    if (k === null) return false;
-    var mm = Math.floor((k % 10000) / 100);
-    var dd = k % 100;
-    var year = Math.floor(k / 10000);
-    var target = new Date(year, mm - 1, dd);
-    var diff = Math.round((target - today()) / 86400000);
-    return diff >= 0 && diff <= 2;
+    var info = ddayInfo(j.dday);
+    return !!info && info.diff >= 0 && info.diff <= 3;
   }
 
   function makeJobCard(j) {
@@ -1173,7 +1281,7 @@ const DATA = {"JOBS": [{"id": "j211", "role": "정교사", "brand": "국공립",
           '<span class="badge ' + badgeClass(j.type) + '">' + esc(j.typeLabel) + '</span>' +
           '<span class="badge b-soft">' + esc(j.role) + '</span>' +
         '</div>' +
-        '<span class="dday' + (isSoon(j) ? ' soon' : '') + '">' + esc(j.dday) + '</span>' +
+        ddayHTML(j.dday) +
       '</div>' +
       '<h3 class="job-title">' + esc(j.title) + '</h3>' +
       '<div class="job-org">' + esc(j.org) + ' · ' + esc(j.loc) + '</div>' +
@@ -1442,7 +1550,8 @@ const DATA = {"JOBS": [{"id": "j211", "role": "정교사", "brand": "국공립",
     state.modalId = id;
     $('mBadges').innerHTML = '<span class="badge ' + badgeClass(j.type) + '">' + esc(j.typeLabel) + '</span>';
     $('mTitle').textContent = j.title;
-    $('mOrg').textContent = j.org + ' · ' + j.loc + ' · ' + j.dday;
+    $('mOrg').textContent = j.org + ' · ' + j.loc;
+    $('mDday').innerHTML = ddayHTML(j.dday);
     $('mSummary').innerHTML =
       '<div><span class="lbl">자격</span><span class="val">' + esc(j.cert) + '</span></div>' +
       '<div><span class="lbl">근무</span><span class="val">' + esc(j.workTime) + '</span></div>' +
