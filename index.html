@@ -21192,32 +21192,35 @@ const DATA = {
   }
 
   /* 체험단 찾기 목록처럼 공고 6개마다 한 번씩 끼우는 쿠팡 파트너스 카드.
-     url 은 미소 님 쿠팡 파트너스 계정(partners.coupang.com)의 '간편 링크 만들기'로
-     'lunajobs' 채널 아이디를 골라 뽑은 단축 링크다. (루나놀이터 채용 공고 전용)
+     모든 카드는 미소 님 쿠팡 인플루언서 '루나놀이터' 내 스토어
+     (https://influencers.coupang.com/s/lllunaplay) 첫 화면으로 연결한다.
+     (12/31까지 최대 9% 프로모션 수수료 적용)
      페이지를 열 때마다 6개 순서를 섞어 공고 6개마다 순서대로 보여 준다. */
   var COUPANG_EVERY = 6;
   var COUPANG_DISCLOSURE = true;
   var COUPANG_DISCLOSURE_TEXT = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+  var COUPANG_STORE_URL = "https://influencers.coupang.com/s/lllunaplay";
   var COUPANG_CARDS = [
-    { badge: "쿠팡", title: "겨울 교실용 퍼 실내화",
-      desc: "발 따뜻한 노르디 퍼 밴딩 슬리퍼", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jFn1oZQjC0" },
-    { badge: "쿠팡", title: "목 보호 무선 미니 마이크",
-      desc: "수업용 UHF 마이크 + 블루투스 앰프 세트", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jFn24OouR2" },
-    { badge: "쿠팡", title: "교구 정리 무선 라벨프린터",
-      desc: "이름표·교구 라벨을 바로 뽑는 님봇 라벨기", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jFn4JBydyu" },
-    { badge: "쿠팡", title: "대용량 캔버스 에코백",
-      desc: "교재·준비물이 넉넉히 들어가는 멀티 포켓 토트백", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jFn5VGhX8m" },
-    { badge: "쿠팡", title: "퇴근 후 목·어깨 온열 마사지기",
-      desc: "무선 충전식 온열 목 어깨 안마기", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jFn7pIRG7o" },
-    { badge: "쿠팡", title: "보습 핸드크림",
-      desc: "손이 자주 마르는 선생님 위한 카밀 핸드크림", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jFn8XlS5M4" }
+    { badge: "쿠팡", title: "루나놀이터 스토어 · 선생님 문구·제작 템",
+      desc: "코팅기·라벨테이프 등 선생님 문구 모음", cta: "스토어 보기 ↗",
+      url: COUPANG_STORE_URL },
+    { badge: "쿠팡", title: "루나놀이터 스토어 · 교실 만들기 재료",
+      desc: "색종이·색연필 등 교실 꾸미기 재료", cta: "스토어 보기 ↗",
+      url: COUPANG_STORE_URL },
+    { badge: "쿠팡", title: "루나놀이터 스토어 · 선생님·엄마 인기 추천",
+      desc: "선생님과 엄마들이 많이 찾는 아이템", cta: "스토어 보기 ↗",
+      url: COUPANG_STORE_URL },
+    { badge: "쿠팡", title: "루나놀이터 스토어 · 살림에 좋은 생활용품",
+      desc: "수납함·멀티탭 등 생활용품 모아 보기", cta: "스토어 보기 ↗",
+      url: COUPANG_STORE_URL },
+    { badge: "쿠팡", title: "루나놀이터 스토어 · 엄마의 육아 템",
+      desc: "물티슈·빨대컵 등 육아 인기 아이템", cta: "스토어 보기 ↗",
+      url: COUPANG_STORE_URL },
+    { badge: "쿠팡", title: "루나놀이터 스토어 · 오늘의 추천",
+      desc: "루나놀이터가 고른 추천 아이템 모아 보기", cta: "스토어 보기 ↗",
+      url: COUPANG_STORE_URL }
   ];
+
   function shuffleCoupangCards() {
     for (var i = COUPANG_CARDS.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
