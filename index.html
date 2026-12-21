@@ -629,6 +629,7 @@
 
       <div class="chip-strip" id="roleChips">
         <button class="chip active" data-role="all">전체</button>
+        <button class="chip" data-role="긴급구인">🔥 긴급구인</button>
         <button class="chip" data-role="유치원">유치원(정교사·병설)</button>
         <button class="chip" data-role="직장어린이집">직장·삼성/한솔/푸르니</button>
         <button class="chip" data-role="정교사">정교사·담임</button>
@@ -19533,6 +19534,7 @@ const DATA = {
     if (key === '유치원') return j.kind === 'kinder';
     if (key === '초등돌봄·늘봄') return j.role === '초등돌봄·늘봄' || j.role === '돌봄·프리랜서';
     if (key === '연장·방과후') return j.role === '연장·방과후' || j.role === '방과후·돌봄';
+    if (key === '긴급구인') return ((j.title || '') + (j.desc || '') + (j.org || '')).indexOf('긴급') >= 0;
     return j.role === key;
   }
 
