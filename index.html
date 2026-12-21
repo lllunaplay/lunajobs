@@ -1023,29 +1023,30 @@ const DATA = {"JOBS":[{"id":"j357","role":"대체교사","brand":"국공립","wo
 
   /* 체험단 찾기 목록처럼 공고 6개마다 한 번씩 끼우는 쿠팡 파트너스 카드.
      url 은 미소 님 쿠팡 파트너스 계정(partners.coupang.com)의 '간편 링크 만들기'로
-     뽑은 단축 링크다. 페이지를 열 때마다 6개 순서를 섞어 공고 6개마다 순서대로 보여 준다. */
+     'lunajobs' 채널 아이디를 골라 뽑은 단축 링크다. (루나놀이터 채용 공고 전용)
+     페이지를 열 때마다 6개 순서를 섞어 공고 6개마다 순서대로 보여 준다. */
   var COUPANG_EVERY = 6;
   var COUPANG_DISCLOSURE = true;
   var COUPANG_DISCLOSURE_TEXT = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
   var COUPANG_CARDS = [
     { badge: "쿠팡", title: "겨울 교실용 퍼 실내화",
       desc: "발 따뜻한 노르디 퍼 밴딩 슬리퍼", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jB4mZzmkDc" },
+      url: "https://link.coupang.com/a/jFn1oZQjC0" },
     { badge: "쿠팡", title: "목 보호 무선 미니 마이크",
       desc: "수업용 UHF 마이크 + 블루투스 앰프 세트", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jB4rbMjY96" },
+      url: "https://link.coupang.com/a/jFn24OouR2" },
     { badge: "쿠팡", title: "교구 정리 무선 라벨프린터",
       desc: "이름표·교구 라벨을 바로 뽑는 님봇 라벨기", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jB4s3zyHLw" },
+      url: "https://link.coupang.com/a/jFn4JBydyu" },
     { badge: "쿠팡", title: "대용량 캔버스 에코백",
       desc: "교재·준비물이 넉넉히 들어가는 멀티 포켓 토트백", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jB4xTelSMu" },
+      url: "https://link.coupang.com/a/jFn5VGhX8m" },
     { badge: "쿠팡", title: "퇴근 후 목·어깨 온열 마사지기",
       desc: "무선 충전식 온열 목 어깨 안마기", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jB4uJW7oiq" },
+      url: "https://link.coupang.com/a/jFn7pIRG7o" },
     { badge: "쿠팡", title: "보습 핸드크림",
       desc: "손이 자주 마르는 선생님 위한 카밀 핸드크림", cta: "보기 ↗",
-      url: "https://link.coupang.com/a/jB4wqIWV2q" }
+      url: "https://link.coupang.com/a/jFn8XlS5M4" }
   ];
   function shuffleCoupangCards() {
     for (var i = COUPANG_CARDS.length - 1; i > 0; i--) {
